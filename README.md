@@ -3,7 +3,7 @@
 Kod va tizimlar (Kafka va boshqalar) qanday ishlashini jonli vizualizatsiya va
 simulyatsiya orqali o'rganish uchun web vosita. To'liq frontend, backend talab qilinmaydi.
 
-Reja: [docs/ROADMAP.md](docs/ROADMAP.md) · Dvigatel: [docs/ENGINE.md](docs/ENGINE.md)
+Reja: [docs/ROADMAP.md](docs/ROADMAP.md) · Dvigatel: [docs/ENGINE.md](docs/ENGINE.md) · Kafka modeli: [docs/KAFKA_MODEL.md](docs/KAFKA_MODEL.md)
 
 ## Ishga tushirish
 
