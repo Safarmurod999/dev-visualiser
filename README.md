@@ -3,7 +3,7 @@
 Kod va tizimlar (Kafka va boshqalar) qanday ishlashini jonli vizualizatsiya va
 simulyatsiya orqali o'rganish uchun web vosita. To'liq frontend, backend talab qilinmaydi.
 
-Reja: [docs/ROADMAP.md](docs/ROADMAP.md)
+Reja: [docs/ROADMAP.md](docs/ROADMAP.md) · Dvigatel: [docs/ENGINE.md](docs/ENGINE.md)
 
 ## Ishga tushirish
 
@@ -28,6 +28,9 @@ npm run dev        # http://localhost:5173
 ```
 src/
   app/        layout, routing
+  engine/     deterministik simulyatsiya dvigateli (UI'siz)
+  player/     pleyer hook'lari va boshqaruv komponentlari
+  visualisations/  har bir vizualizatsiya (model + UI) va registry
   catalog/    vizualizatsiyalar ro'yxati (yangisini shu yerga qo'shing)
   pages/      sahifalar
   store/      Zustand store'lar
