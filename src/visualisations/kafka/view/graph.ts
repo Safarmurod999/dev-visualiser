@@ -1,5 +1,5 @@
 import type { Edge, Node } from '@xyflow/react'
-import { groupLag, type KafkaState } from '../model'
+import { groupLag, LAG_CRITICAL, LAG_WARN, type KafkaState } from '../model'
 import type { Selection, SelectFn } from './selection'
 
 /** Diagramma o'lchamlari (px). */
@@ -34,9 +34,6 @@ export interface FlowEdgeData extends Record<string, unknown> {
   label?: string
 }
 
-/** Lag shu qiymatdan oshsa qizil. */
-export const LAG_CRITICAL = 500
-export const LAG_WARN = 50
 
 export function buildGraph(ctx: GraphContext): { nodes: Node[]; edges: Edge<FlowEdgeData>[] } {
   const { state: s } = ctx

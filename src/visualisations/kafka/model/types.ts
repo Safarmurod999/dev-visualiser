@@ -225,3 +225,14 @@ export type KafkaInput =
   | { type: 'restartBroker'; brokerId: number }
   | { type: 'setBrokerSlow'; brokerId: number; slow: boolean }
   | { type: 'addPartitions'; topic: string; count: number }
+  | { type: 'setTopic'; topic: string; patch: Partial<Pick<TopicConfig, 'retentionMessages'>> }
+  | { type: 'setCluster'; patch: Partial<Pick<KafkaConfig, ClusterSetting>> }
+
+/** Simulyatsiya davomida o'zgartirish mumkin bo'lgan klaster sozlamalari. */
+export type ClusterSetting =
+  | 'minInsyncReplicas'
+  | 'replicaFetchRate'
+  | 'replicaLagMaxTicks'
+  | 'sessionTimeoutTicks'
+  | 'maxPollIntervalTicks'
+  | 'rebalanceTicks'

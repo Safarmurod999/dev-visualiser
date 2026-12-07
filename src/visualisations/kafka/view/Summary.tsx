@@ -1,19 +1,27 @@
-import { idleConsumers, offlinePartitions, ratePerSecond, TICK_MS, totalLag, underReplicatedPartitions, type KafkaState } from '../model'
+import { useState } from 'react'
+import { computeAlerts, ratePerSecond, TICK_MS, type AlertSeverity, type KafkaState } from '../model'
+
+const SEVERITY: Record<AlertSeverity, { icon: string; label: string; cls: string }> = {
+  critical: {
+    icon: '⛔',
+    label: 'Kritik',
+    cls: 'border-rose-200 bg-rose-50 text-rose-900 dark:border-rose-900 dark:bg-rose-950/50 dark:text-rose-100',
+  },
+  warning: {
+    icon: '⚠️',
+    label: 'Ogohlantirish',
+    cls: 'border-amber-200 bg-amber-50 text-amber-900 dark:border-amber-900 dark:bg-amber-950/50 dark:text-amber-100',
+  },
+  info: {
+    icon: 'ℹ️',
+    label: 'Ma’lumot',
+    cls: 'border-sky-200 bg-sky-50 text-sky-900 dark:border-sky-900 dark:bg-sky-950/50 dark:text-sky-100',
+  },
+}
 
 export function Summary({ state: s }: { state: KafkaState }) {
-  const alerts: { tone: 'bad' | 'warn'; text: string }[] = []
-  const offline = offlinePartitions(s)
-  if (offline.length) alerts.push({ tone: 'bad', text: `Offline partition’lar: ${offline.join(', ')}` })
-  const under = underReplicatedPartitions(s)
-  if (under.length) alerts.push({ tone: 'warn', text: `Under-replicated: ${under.length} ta partition` })
-  for (const g of Object.values(s.groups)) {
-    if (g.phase === 'Rebalancing') alerts.push({ tone: 'warn', text: `${g.config.id}: rebalance ketmoqda` })
-    const idle = idleConsumers(g)
-    if (idle.length) alerts.push({ tone: 'warn', text: `${g.config.id}: ${idle.length} ta bo‘sh consumer` })
-    const lag = totalLag(s, g)
-    if (lag > 500) alerts.push({ tone: 'bad', text: `${g.config.id}: lag kritik (${lag})` })
-  }
-  for (const p of Object.values(s.producers)) if (p.blocked) alerts.push({ tone: 'bad', text: `${p.config.id} bloklangan` })
+  const alerts = computeAlerts(s)
+  const [open, setOpen] = useState<string | null>(null)
 
   const stats = [
     ['Yuborildi', s.totals.produced],
@@ -35,20 +43,27 @@ export function Summary({ state: s }: { state: KafkaState }) {
           </div>
         ))}
       </dl>
-      <div className="mt-3 flex flex-wrap gap-2" aria-live="polite">
+      <div className="mt-3 flex flex-wrap items-start gap-2" aria-live="polite">
         {alerts.length === 0 && <span className="text-xs text-emerald-600 dark:text-emerald-400">✓ Klaster sog‘lom</span>}
-        {alerts.map((a) => (
-          <span
-            key={a.text}
-            className={`rounded-md px-2 py-1 text-xs font-medium ${
-              a.tone === 'bad'
-                ? 'bg-rose-100 text-rose-800 dark:bg-rose-900/50 dark:text-rose-200'
-                : 'bg-amber-100 text-amber-800 dark:bg-amber-900/50 dark:text-amber-200'
-            }`}
-          >
-            {a.text}
-          </span>
-        ))}
+        {alerts.map((a) => {
+          const sev = SEVERITY[a.severity]
+          const expanded = open === a.id
+          return (
+            <button
+              key={a.id}
+              onClick={() => setOpen(expanded ? null : a.id)}
+              className={`max-w-md rounded-md border px-2 py-1 text-left text-xs ${sev.cls}`}
+              aria-expanded={expanded}
+              title="Batafsil"
+            >
+              <span className="font-semibold">
+                <span aria-hidden>{sev.icon}</span> <span className="sr-only">{sev.label}: </span>
+                {a.title}
+              </span>
+              {expanded && <span className="mt-1 block font-normal opacity-90">{a.detail}</span>}
+            </button>
+          )
+        })}
       </div>
     </div>
   )

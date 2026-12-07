@@ -9,7 +9,9 @@ import { usePlayer } from '@/player/usePlayer'
 import { DEFAULT_KAFKA_CONFIG, kafkaModel, TICK_MS } from '../model'
 import { FlowEdge } from './FlowEdge'
 import { buildGraph } from './graph'
+import { ControlPanel } from './ControlPanel'
 import { Inspector } from './Inspector'
+import { MetricsCharts } from './MetricsCharts'
 import { nodeTypes } from './nodeTypes'
 import type { Selection } from './selection'
 import { Summary } from './Summary'
@@ -25,7 +27,11 @@ export default function KafkaView() {
   }, [engine])
   const player = usePlayer(engine, { ticksPerSecond: 1000 / TICK_MS })
   const [selection, setSelection] = useState<Selection>(null)
-  const onSelect = useCallback((s: Selection) => setSelection(s), [])
+  const [tab, setTab] = useState<'controls' | 'inspector'>('controls')
+  const onSelect = useCallback((s: Selection) => {
+    setSelection(s)
+    if (s) setTab('inspector')
+  }, [])
 
   const state = engine.state
   const graph = buildGraph({ state, selection, onSelect, playing: player.playing })
@@ -54,10 +60,36 @@ export default function KafkaView() {
             <Controls showInteractive={false} />
           </ReactFlow>
         </div>
-        <aside className="max-h-[640px] overflow-auto rounded-xl border border-slate-200 bg-white p-4 dark:border-slate-800 dark:bg-slate-900">
-          <Inspector state={state} selection={selection} />
+        <aside className="flex max-h-[640px] flex-col overflow-hidden rounded-xl border border-slate-200 bg-white dark:border-slate-800 dark:bg-slate-900">
+          <div role="tablist" className="flex border-b border-slate-200 dark:border-slate-800">
+            {(
+              [
+                ['controls', 'Boshqaruv'],
+                ['inspector', 'Inspector'],
+              ] as const
+            ).map(([id, label]) => (
+              <button
+                key={id}
+                role="tab"
+                aria-selected={tab === id}
+                onClick={() => setTab(id)}
+                className={`flex-1 px-3 py-2 text-sm font-medium ${
+                  tab === id
+                    ? 'border-b-2 border-sky-600 text-sky-700 dark:text-sky-300'
+                    : 'text-slate-500 hover:text-slate-800 dark:hover:text-slate-200'
+                }`}
+              >
+                {label}
+              </button>
+            ))}
+          </div>
+          <div className="flex-1 overflow-auto p-4">
+            {tab === 'controls' ? <ControlPanel engine={engine} /> : <Inspector state={state} selection={selection} />}
+          </div>
         </aside>
       </div>
+
+      <MetricsCharts state={state} />
 
       <EventLog entries={engine.log} limit={80} />
     </div>
