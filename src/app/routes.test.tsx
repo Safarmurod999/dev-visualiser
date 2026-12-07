@@ -43,3 +43,13 @@ describe('kafka page', () => {
     expect(screen.getByText('Inspector')).toBeInTheDocument()
   })
 })
+
+describe('js stepper page', () => {
+  it('runs the default sample and steps through it', async () => {
+    renderAt('/viz/js-stepper')
+    expect(await screen.findByLabelText('Namuna')).toBeInTheDocument()
+    expect(screen.getAllByText('Call stack', { exact: false }).length).toBeGreaterThan(0)
+    screen.getByTitle('Bir qadam oldinga').click()
+    expect(await screen.findByText(/^1 \/ \d+ qadam$/)).toBeInTheDocument()
+  })
+})

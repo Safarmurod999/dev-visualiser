@@ -6,7 +6,7 @@ brauzerda ishlaydi, saqlash localStorage/JSON fayl va URL orqali.
 
 **Stek:** React 19 + TypeScript + Vite, React Router, Zustand, Tailwind CSS,
 React Flow (diagrammalar), Framer Motion (animatsiya), Recharts/D3 (grafiklar),
-Monaco (kod muharriri), acorn (JS parser), Vitest (testlar).
+CodeMirror (kod muharriri), acorn (JS parser), Vitest (testlar).
 
 **Ish tartibi:** har bir qadam alohida PR. Qadam tugagach, keyingisiga ruxsat so'raladi.
 
@@ -61,8 +61,8 @@ Monaco (kod muharriri), acorn (JS parser), Vitest (testlar).
 - **Natija:** "nima bo'ladi agar..." savollariga jonli javob
 
 ## 7-qadam. JavaScript kodni qadamma-qadam bajarish
-- Monaco muharriri, acorn bilan parsing
-- Xavfsiz interpretator (Web Worker'da, qadamlar limiti bilan) trace yaratadi
+- CodeMirror muharriri (Monaco'dan ancha yengil), acorn bilan parsing
+- Xavfsiz interpretator (eval'siz, o'zimizning AST interpretatori; qadamlar va chaqiruv chuqurligi limiti bilan) trace yaratadi
 - Joriy qator, o'zgaruvchilar (scope'lar), call stack, heap (obyekt/massivlar strelkalar bilan)
 - Pleyer (2-qadam) bilan oldinga/orqaga yurish
 - **Natija:** "Python Tutor" uslubidagi JS vizualizator
