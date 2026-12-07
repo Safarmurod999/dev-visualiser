@@ -131,6 +131,20 @@ export const kafkaModel: SimulationModel<KafkaState, KafkaConfig, KafkaInput> = 
         ctx.log(input.frozen ? `${m.id} muzladi (poll qilmayapti)` : `${m.id} qayta ishlay boshladi`, input.frozen ? 'warn' : 'info')
         return
       }
+      case 'burst': {
+        const p = s.producers[input.producerId]
+        if (!p) return
+        p.burstFactor = Math.max(1, input.factor)
+        p.burstUntil = ctx.tick + input.durationTicks
+        ctx.log(`${p.config.id}: trafik portlashi ×${p.burstFactor} (${input.durationTicks} tick)`, 'warn')
+        return
+      }
+      case 'injectPoison': {
+        const p = s.producers[input.producerId]
+        if (!p) return
+        p.poisonQueued += input.count ?? 1
+        return
+      }
       case 'killBroker':
         killBroker(s, input.brokerId, ctx)
         return
@@ -216,6 +230,9 @@ function createProducer(config: ProducerConfig): ProducerState {
     pending: [],
     blocked: false,
     lastError: null,
+    burstUntil: 0,
+    burstFactor: 1,
+    poisonQueued: 0,
   }
 }
 
@@ -236,6 +253,8 @@ function createGroup(_s: KafkaState, config: GroupConfig): GroupState {
     duplicates: 0,
     skipped: 0,
     rebalances: 0,
+    deadLettered: 0,
+    poisonCrashes: 0,
   }
   for (let i = 0; i < config.consumers; i++) g.members.push(createMember(g, config.processingRate))
   return g
@@ -309,7 +328,9 @@ function resolveAcks(s: KafkaState, ctx: SimContext) {
     const still = []
     for (const req of prod.pending) {
       const p = s.partitions[req.partition]
-      if (p && p.leader !== null && p.highWatermark > req.offset) {
+      const ready = ctx.tick >= req.readyAt
+      const durable = !req.needsHw || (p !== undefined && p.leader !== null && p.highWatermark > req.offset)
+      if (p && ready && durable) {
         ack(s, prod, ctx.tick - req.sentAt)
       } else if (!p || ctx.tick - req.sentAt > s.config.requestTimeoutTicks) {
         fail(s, prod, 'request timeout')
@@ -345,7 +366,8 @@ function choosePartition(prod: ProducerState, partitions: number, ctx: SimContex
 function produce(s: KafkaState, prod: ProducerState, ctx: SimContext) {
   const topic = s.topics[prod.config.topic]
   if (!topic) return
-  prod.credit += perTick(prod.config.rate)
+  const factor = ctx.tick < prod.burstUntil ? prod.burstFactor : 1
+  prod.credit += perTick(prod.config.rate * factor)
   const n = Math.floor(prod.credit)
   prod.credit -= n
   const wasBlocked = prod.blocked
@@ -371,7 +393,19 @@ function produce(s: KafkaState, prod: ProducerState, ctx: SimContext) {
     }
 
     const offset = p.leo[p.leader]
-    p.messages.push({ offset, key, producer: prod.config.id, producedAt: ctx.tick, size: prod.config.messageSize })
+    const poison = prod.poisonQueued > 0
+    if (poison) {
+      prod.poisonQueued--
+      ctx.log(`${prod.config.id}: poison xabar ${p.id}@${offset} ga yozildi`, 'warn')
+    }
+    p.messages.push({
+      offset,
+      key,
+      producer: prod.config.id,
+      producedAt: ctx.tick,
+      size: prod.config.messageSize,
+      ...(poison ? { poison: true } : {}),
+    })
     p.leo[p.leader] = offset + 1
     p.bytes += prod.config.messageSize
     if (p.isr.length === 1) updateHighWatermark(p)
@@ -379,9 +413,18 @@ function produce(s: KafkaState, prod: ProducerState, ctx: SimContext) {
     s.tickStats.produced++
     bumpFlow(s, `p:${prod.config.id}>${p.id}`)
 
+    const latency = s.config.networkLatencyTicks
     if (prod.config.acks === 0) ack(s, prod, 0)
-    else if (prod.config.acks === 1) ack(s, prod, 1)
-    else prod.pending.push({ partition: p.id, offset, sentAt: ctx.tick })
+    else if (prod.config.acks === 1 && latency === 0) ack(s, prod, 1)
+    else {
+      prod.pending.push({
+        partition: p.id,
+        offset,
+        sentAt: ctx.tick,
+        readyAt: ctx.tick + 1 + 2 * latency,
+        needsHw: prod.config.acks === 'all',
+      })
+    }
   }
 
   if (prod.blocked && !wasBlocked) {
@@ -582,6 +625,17 @@ function consumeOne(s: KafkaState, g: GroupState, m: MemberState, ctx: SimContex
       continue
     }
     const msg = p.messages[pos - p.logStartOffset]
+    if (msg?.poison) {
+      if (g.config.poisonHandling === 'crash') {
+        m.alive = false
+        m.troubleSince = ctx.tick
+        g.poisonCrashes++
+        ctx.log(`${m.id} ${pid}@${pos} poison xabarda yiqildi! (offset commit qilinmagan)`, 'error')
+        return false
+      }
+      g.deadLettered++
+      ctx.log(`${g.config.id}: ${pid}@${pos} poison xabar DLQ’ga yuborildi`, 'warn')
+    }
     g.position[pid] = pos + 1
     if (pos < (g.processedUpTo[pid] ?? 0)) g.duplicates++
     else g.processedUpTo[pid] = pos + 1

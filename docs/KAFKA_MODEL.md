@@ -34,3 +34,27 @@ ack kechikishi, produce→consume kechikishi. Qo'shimcha hisob-kitoblar `selecto
 Kafka'ning to'liq protokoli emas, o'rganish uchun model: batch/linger yo'q, retention vaqt emas
 xabar soni bo'yicha, controller va ZooKeeper/KRaft alohida modellashtirilmagan, unclean leader
 election o'chiq, cooperative rebalance yo'q (eager).
+
+## Ssenariylar
+
+`src/visualisations/kafka/scenarios` — tayyor ssenariylar (`presets.ts`), JSON formati va tekshiruvi
+(`validate.ts`), localStorage va fayl eksporti (`storage.ts`).
+
+Format (`dev-visualiser/scenario@1`):
+
+```json
+{
+  "format": "dev-visualiser/scenario@1",
+  "model": "kafka",
+  "id": "my-scenario",
+  "title": "Mening ssenariym",
+  "seed": "abc",
+  "config": { "brokers": 3, "topics": [ ... ], "producers": [ ... ], "groups": [ ... ], ... },
+  "script": [{ "tick": 80, "input": { "type": "killBroker", "brokerId": 0 } }],
+  "narrative": [{ "tick": 80, "text": "Broker 0 yiqildi..." }],
+  "durationTicks": 450
+}
+```
+
+`script` dagi input'lar o'z tick'ida avtomatik qo'llanadi; foydalanuvchi aralashsa ham skript o'chmaydi.
+Har bir tayyor ssenariyning asosiy natijasi `presets.test.ts` da tekshiriladi.

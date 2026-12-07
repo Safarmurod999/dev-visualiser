@@ -34,7 +34,8 @@ export function Inspector({ state: s, selection }: { state: KafkaState; selectio
         <Section title="Belgilar">
           <Row k="★" v="partition leader" />
           <Row k="och rang kataklar" v="HW’dan keyin (hali tasdiqlanmagan)" />
-          <Row k="▲ yashil/qizil" v="guruhning commit offset’i" />
+          <Row k="▲ yashil" v="guruhning commit offset’i" />
+          <Row k="▲ sariq / qizil" v="oynadan orqada / retention o‘chirgan" />
           <Row k="qizil katak" v="hot key (key=0)" />
         </Section>
       </div>

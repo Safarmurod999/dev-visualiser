@@ -148,3 +148,36 @@ describe('SimulationEngine', () => {
     expect(() => e.step()).toThrow(/limit/)
   })
 })
+
+describe('SimulationEngine scripts', () => {
+  const script = [
+    { tick: 30, input: { type: 'setRate' as const, value: 0 } },
+    { tick: 10, input: { type: 'setRate' as const, value: 1 } },
+  ]
+
+  it('applies scripted inputs at their ticks', () => {
+    const e = make()
+    e.load({ rate: 0.5 }, 'seed', script)
+    e.step(9)
+    expect(e.state.rate).toBe(0.5)
+    e.step(1)
+    expect(e.state.rate).toBe(1)
+    e.step(20)
+    expect(e.state.rate).toBe(0)
+  })
+
+  it('keeps the script when the user intervenes or resets', () => {
+    const e = make()
+    e.load({ rate: 0.5 }, 'seed', script)
+    e.step(20)
+    e.seek(5)
+    e.dispatch({ type: 'setRate', value: 0.2 })
+    e.step(10)
+    expect(e.state.rate).toBe(1)
+    e.step(20)
+    expect(e.state.rate).toBe(0)
+    e.reset()
+    expect(e.recordedInputs.every((r) => r.scripted)).toBe(true)
+    expect(e.recordedInputs).toHaveLength(2)
+  })
+})

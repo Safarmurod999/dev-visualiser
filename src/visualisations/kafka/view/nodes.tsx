@@ -93,10 +93,11 @@ function LogStrip({ p, state, topic }: { p: PartitionState; state: KafkaState; t
       {groups.map((g, gi) => {
         const pos = g.committed[p.id] ?? p.logStartOffset
         const cx = Math.max(0, x(pos))
+        const lost = pos < p.logStartOffset
         const behind = pos < leo - LOG_CELLS
         return (
           <g key={g.config.id}>
-            <path d={`M${cx - 4},${30 - gi * 3} L${cx + 4},${30 - gi * 3} L${cx},${23 - gi * 3} z`} className={behind ? 'fill-rose-500' : 'fill-emerald-500'} />
+            <path d={`M${cx - 4},${30 - gi * 3} L${cx + 4},${30 - gi * 3} L${cx},${23 - gi * 3} z`} className={lost ? 'fill-rose-500' : behind ? 'fill-amber-500' : 'fill-emerald-500'} />
           </g>
         )
       })}

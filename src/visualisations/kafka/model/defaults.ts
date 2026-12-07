@@ -31,6 +31,7 @@ export function groupDefaults(id: string, topic: string, over: Partial<GroupConf
     processingRate: 25,
     assignor: 'range',
     commitIntervalTicks: 10,
+    poisonHandling: 'crash',
     ...over,
   }
 }
@@ -44,6 +45,7 @@ export const DEFAULT_KAFKA_CONFIG: KafkaConfig = {
   maxPollIntervalTicks: 300,
   rebalanceTicks: 30,
   requestTimeoutTicks: 300,
+  networkLatencyTicks: 0,
   topics: [{ name: 'orders', partitions: 6, replicationFactor: 3, retentionMessages: 2000 }],
   producers: [producerDefaults('producer-1', 'orders')],
   groups: [groupDefaults('billing', 'orders')],

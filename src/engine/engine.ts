@@ -146,11 +146,28 @@ export class SimulationEngine<S, C, I = never> {
     this.notify()
   }
 
-  /** Boshidan boshlash (ixtiyoriy yangi config/seed bilan). Input'lar o'chiriladi. */
+  /**
+   * Boshidan boshlash (ixtiyoriy yangi config/seed bilan). Foydalanuvchi
+   * input'lari o'chiriladi, ssenariy skripti saqlanadi.
+   */
   reset(config: C = this.config, seed: string | number = this.seed): void {
     this.config = config
     this.seed = seed
-    this.inputs = []
+    this.inputs = this.inputs.filter((r) => r.scripted)
+    this.initialise()
+    this.notify()
+  }
+
+  /**
+   * Ssenariyni yuklash: yangi config/seed va vaqt bo'yicha rejalashtirilgan
+   * input'lar (skript). Skript input'lari o'z tick'ida avtomatik qo'llanadi.
+   */
+  load(config: C, seed: string | number, script: readonly RecordedInput<I>[] = []): void {
+    this.config = config
+    this.seed = seed
+    this.inputs = [...script]
+      .map((r) => ({ tick: Math.max(0, Math.floor(r.tick)), input: r.input, scripted: true }))
+      .sort((a, b) => a.tick - b.tick)
     this.initialise()
     this.notify()
   }
@@ -240,7 +257,7 @@ export class SimulationEngine<S, C, I = never> {
 
   private truncateFuture(): void {
     if (this._maxTick === this._tick) return
-    this.inputs = this.inputs.filter((r) => r.tick <= this._tick)
+    this.inputs = this.inputs.filter((r) => r.scripted || r.tick <= this._tick)
     this.snapshots = this.snapshots.filter((s) => s.tick <= this._tick)
     this._maxTick = this._tick
   }
