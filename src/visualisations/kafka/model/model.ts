@@ -39,6 +39,7 @@ export const kafkaModel: SimulationModel<KafkaState, KafkaConfig, KafkaInput> = 
       groups: {},
       totals: { produced: 0, acked: 0, failed: 0, consumed: 0, lost: 0, expired: 0 },
       tickStats: emptyTickStats(),
+      flows: {},
       history: [],
     }
     for (const t of config.topics) createTopic(state, t)
@@ -162,7 +163,7 @@ export const kafkaModel: SimulationModel<KafkaState, KafkaConfig, KafkaInput> = 
 // ---------------------------------------------------------------- yaratish
 
 function emptyTickStats() {
-  return { produced: 0, consumed: 0, ackLatencySum: 0, ackCount: 0, e2eSum: 0, e2eCount: 0 }
+  return { flows: {}, produced: 0, consumed: 0, ackLatencySum: 0, ackCount: 0, e2eSum: 0, e2eCount: 0 }
 }
 
 function createTopic(s: KafkaState, config: TopicConfig) {
@@ -365,6 +366,7 @@ function produce(s: KafkaState, prod: ProducerState, ctx: SimContext) {
     if (p.isr.length === 1) updateHighWatermark(p)
     s.totals.produced++
     s.tickStats.produced++
+    bumpFlow(s, `p:${prod.config.id}>${p.id}`)
 
     if (prod.config.acks === 0) ack(s, prod, 0)
     else if (prod.config.acks === 1) ack(s, prod, 1)
@@ -576,6 +578,7 @@ function consumeOne(s: KafkaState, g: GroupState, m: MemberState, ctx: SimContex
     g.consumed++
     s.totals.consumed++
     s.tickStats.consumed++
+    bumpFlow(s, `c:${g.config.id}:${pid}`)
     if (msg) {
       s.tickStats.e2eSum += ctx.tick - msg.producedAt
       s.tickStats.e2eCount++
@@ -598,7 +601,23 @@ export function groupLag(s: KafkaState, g: GroupState): Record<string, number> {
   return out
 }
 
+function bumpFlow(s: KafkaState, key: string) {
+  s.tickStats.flows[key] = (s.tickStats.flows[key] ?? 0) + 1
+}
+
+const FLOW_SMOOTHING = 0.15
+
+function updateFlows(s: KafkaState) {
+  const keys = new Set([...Object.keys(s.flows), ...Object.keys(s.tickStats.flows)])
+  for (const k of keys) {
+    const v = (s.flows[k] ?? 0) * (1 - FLOW_SMOOTHING) + (s.tickStats.flows[k] ?? 0) * FLOW_SMOOTHING
+    if (v < 0.001) delete s.flows[k]
+    else s.flows[k] = v
+  }
+}
+
 function recordMetrics(s: KafkaState, ctx: SimContext) {
+  updateFlows(s)
   const t = s.tickStats
   const lag: Record<string, number> = {}
   for (const g of Object.values(s.groups)) {
