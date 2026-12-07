@@ -1,6 +1,6 @@
 import { Background, Controls, ReactFlow } from '@xyflow/react'
 import '@xyflow/react/dist/style.css'
-import { useCallback, useState } from 'react'
+import { useCallback, useEffect, useState } from 'react'
 import { SimulationEngine } from '@/engine'
 import { EventLog } from '@/player/EventLog'
 import { PlayerControls } from '@/player/PlayerControls'
@@ -20,7 +20,9 @@ export default function KafkaView() {
   const [engine] = useState(() => new SimulationEngine(kafkaModel, DEFAULT_KAFKA_CONFIG, { seed: 'kafka' }))
   useEngine(engine)
   // Dev rejimida konsoldan sinash uchun: window.__kafka.dispatch({ type: 'killBroker', brokerId: 0 })
-  if (import.meta.env.DEV) (window as unknown as { __kafka: typeof engine }).__kafka = engine
+  useEffect(() => {
+    if (import.meta.env.DEV) Object.assign(window, { __kafka: engine })
+  }, [engine])
   const player = usePlayer(engine, { ticksPerSecond: 1000 / TICK_MS })
   const [selection, setSelection] = useState<Selection>(null)
   const onSelect = useCallback((s: Selection) => setSelection(s), [])
