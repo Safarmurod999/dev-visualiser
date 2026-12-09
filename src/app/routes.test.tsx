@@ -142,6 +142,15 @@ describe('step 9 pages', () => {
     fireEvent.click(screen.getByRole('button', { name: '2-qadamni yuqoriga' }))
     await waitFor(() => expect(screen.getByRole('button', { name: 'Asl tartib' })).toBeInTheDocument())
   })
+
+  it('btree renders the tree and inserts a key', async () => {
+    renderAt('/viz/btree')
+    expect(await screen.findByRole('region', { name: 'B-tree' })).toBeInTheDocument()
+    fireEvent.change(screen.getByRole('textbox', { name: 'Kalit' }), { target: { value: '7' } })
+    fireEvent.click(screen.getByRole('button', { name: 'Qo‘shish' }))
+    await waitFor(() => expect(screen.getAllByText('INSERT 7').length).toBeGreaterThan(0))
+    expect(screen.getByRole('region', { name: 'Seq scan va index scan' })).toBeInTheDocument()
+  })
 })
 
 describe('learning and sharing', () => {

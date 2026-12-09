@@ -170,7 +170,7 @@ export const VISUALISATIONS: VisualisationMeta[] = [
     summary:
       "B-tree'ga qo'shish va tugun bo'linishi, qidiruv yo'li, index scan va seq scan farqi.",
     category: 'system',
-    status: 'planned',
+    status: 'available',
     roadmapStep: 16,
     section: 'database',
     tags: ['postgresql', 'index', 'b-tree'],

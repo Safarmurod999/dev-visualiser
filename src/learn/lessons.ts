@@ -634,6 +634,57 @@ export const LESSONS: Lesson[] = [
       },
     ],
   },
+  {
+    id: 'btree-index',
+    vizId: 'btree',
+    title: 'B-tree indeks: qanday ishlaydi va qachon yordam bermaydi',
+    summary: 'Tugun bo‘linishi, qidiruv yo‘li, diapazon va seq scan bilan taqqoslash.',
+    level: 'boshlang‘ich',
+    minutes: 10,
+    steps: [
+      {
+        title: 'Bo‘linish va o‘sish',
+        body: 'Har tugun — bitta sahifa. To‘lgan tugun ikkiga bo‘linadi va bitta kalit yuqoriga ko‘tariladi. Ildiz bo‘linganda daraxt **yuqoridan** bir qavat o‘sadi.',
+        state: { sc: 'sequential' },
+        question: {
+          kind: 'quiz',
+          question: 'Nega B-tree’da barcha barglar doim bir xil chuqurlikda?',
+          options: ['Har insert’dan keyin daraxt qayta quriladi', 'Daraxt faqat ildiz bo‘linganda — hamma yo‘l uchun birdan — o‘sadi', 'Barglar soni doim teng', 'Bu faqat ketma-ket kalitlarda shunday'],
+          answer: 1,
+          explain: 'Yangi qavat faqat ildiz ustiga qo‘shiladi, shuning uchun ildizdan har bir bargacha masofa bir xil oshadi. Bu qidiruvni doim O(log n) qiladi.',
+        },
+      },
+      {
+        title: 'Nuqtaviy qidiruv',
+        body: 'Qidiruv ildizdan bargacha bitta yo‘l: har sathda bitta sahifa. Oxirgi qadamlarni → bilan yuring va “Oxirgi amal” ko‘rsatkichini kuzating.',
+        state: { sc: 'point-lookup', t: 30 },
+        question: {
+          kind: 'what-if',
+          question: 'Kalitlar soni 1000 baravar oshsa (sahifaga ~300 kalit sig‘adi), nuqtaviy qidiruvda o‘qiladigan sahifalar qancha oshadi?',
+          options: ['1000 baravar', '~30 baravar', '1–2 ta sahifaga', 'O‘zgarmaydi'],
+          answer: 2,
+          explain: 'Balandlik log₃₀₀(n) bo‘yicha o‘sadi: 1000 baravar ko‘p kalit — taxminan +1 qavat. Shuning uchun indeks qidiruvi katta jadvalda ham tez.',
+        },
+      },
+      {
+        title: 'Diapazon',
+        body: 'Diapazon uchun daraxtdan bir marta tushiladi, keyin barglar **zanjiri** bo‘ylab yuriladi.',
+        state: { sc: 'range-scan' },
+      },
+      {
+        title: 'Qachon indeks yutqazadi',
+        body: 'Planner panelida selektivlikni oshiring. Index scan har topilgan qator uchun jadvalning tasodifiy sahifasini o‘qiydi; seq scan esa hammasini ketma-ket o‘qiydi.',
+        state: { sc: 'low-selectivity' },
+        question: {
+          kind: 'quiz',
+          question: '(city, age) indeksi bor. Qaysi so‘rov undan samarali foydalana olmaydi?',
+          options: ["WHERE city = 'Toshkent'", "WHERE city = 'Toshkent' AND age = 30", 'WHERE age = 30', "WHERE city = 'Toshkent' AND age > 30"],
+          answer: 2,
+          explain: 'Composite indeks avval birinchi ustun bo‘yicha tartiblangan. Faqat ikkinchi ustun bo‘yicha shart yozuvlarni ketma-ket diapazonda topa olmaydi — pastdagi panelda ko‘ring.',
+        },
+      },
+    ],
+  },
 ]
 
 export function lessonsFor(vizId: string): Lesson[] {
