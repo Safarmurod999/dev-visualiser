@@ -212,6 +212,7 @@ va foizlik (percentile) metrikalar. Ularni bir marta yozamiz.
 - **Ssenariylar (5):** sovuq kesh (to'liq zanjir), iliq kesh (resolver javobi), TTL tugashi,
   CNAME (CDN'ga yo'naltirish, 22-qadamga ko'prik), DNS o'zgarishi va eski TTL tufayli kechikish.
 - **Qabul mezonlari:** kesh hit/miss mantig'i testlarda; TTL vaqt bo'yicha kamayadi va tugaydi.
+- **Holat:** tayyor (6 ssenariy, 5 qadamli dars), batafsil: [DNS.md](DNS.md).
 
 ## 22-qadam. CDN — `/viz/cdn`
 

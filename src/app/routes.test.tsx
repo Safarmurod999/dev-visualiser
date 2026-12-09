@@ -30,14 +30,14 @@ describe('routes', () => {
   })
 
   it('shows a placeholder for a planned simulation', () => {
-    renderAt('/viz/dns')
-    expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('DNS resolution')
-    expect(screen.getByText(/21-qadamida/)).toBeInTheDocument()
+    renderAt('/viz/cdn')
+    expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('CDN')
+    expect(screen.getByText(/22-qadamida/)).toBeInTheDocument()
   })
 
   it('keeps planned simulations off the home page', () => {
     renderAt('/')
-    expect(screen.queryByRole('heading', { name: 'DNS resolution' })).not.toBeInTheDocument()
+    expect(screen.queryByRole('heading', { name: 'CDN' })).not.toBeInTheDocument()
     expect(screen.getByText(/ta simulyatsiya rejada/)).toBeInTheDocument()
   })
 
@@ -185,6 +185,14 @@ describe('step 9 pages', () => {
     fireEvent.click(screen.getByRole('radio', { name: 'HTTP/2' }))
     await waitFor(() => expect(screen.getByRole('radio', { name: 'HTTP/2' })).toHaveAttribute('aria-checked', 'true'))
     expect(screen.getByText('/index.html')).toBeInTheDocument()
+  })
+
+  it('dns renders the chain and the caches', async () => {
+    renderAt('/viz/dns')
+    expect(await screen.findByRole('region', { name: 'Resolver keshi' })).toBeInTheDocument()
+    expect(screen.getByRole('img', { name: 'DNS so‘rovlari zanjiri' })).toBeInTheDocument()
+    fireEvent.click(screen.getByRole('button', { name: 'Qo‘shish' }))
+    await waitFor(() => expect(screen.getByRole('region', { name: 'So‘rovlar tarixi' })).toHaveTextContent('www.example.uz'))
   })
 })
 

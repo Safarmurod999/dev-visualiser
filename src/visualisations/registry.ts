@@ -18,4 +18,5 @@ export const VISUALISATION_COMPONENTS: Partial<Record<string, LazyExoticComponen
   sharding: lazy(() => import('./sharding/view/ShardingView')),
   raft: lazy(() => import('./raft/view/RaftView')),
   http: lazy(() => import('./http/view/HttpView')),
+  dns: lazy(() => import('./dns/view/DnsView')),
 }
