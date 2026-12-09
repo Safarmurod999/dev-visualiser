@@ -32,6 +32,16 @@ export const STATUS_LABELS: Record<VisualisationStatus, string> = {
 
 export const VISUALISATIONS: VisualisationMeta[] = [
   {
+    id: 'queue-demo',
+    title: 'Navbat (dvigatel demosi)',
+    summary:
+      "Producer navbatga ish qo'shadi, worker'lar bajaradi. Parametrlarni o'zgartiring, vaqtda orqaga qayting va qayta o'ynating.",
+    category: 'system',
+    status: 'available',
+    roadmapStep: 2,
+    tags: ['queue', 'engine', 'demo'],
+  },
+  {
     id: 'kafka',
     title: 'Apache Kafka',
     summary:

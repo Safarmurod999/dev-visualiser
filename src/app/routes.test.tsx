@@ -24,3 +24,14 @@ describe('routes', () => {
     expect(screen.getByText('404')).toBeInTheDocument()
   })
 })
+
+describe('queue demo page', () => {
+  it('renders the player and steps the simulation', async () => {
+    const { findByRole, getByTitle, getByText } = renderAt('/viz/queue-demo')
+    const play = await findByRole('button', { name: 'Ijro' })
+    expect(play).toBeInTheDocument()
+    getByTitle('Bir qadam oldinga').click()
+    expect(await screen.findByText('1 / 1 tick')).toBeInTheDocument()
+    expect(getByText('Parametrlar')).toBeInTheDocument()
+  })
+})
