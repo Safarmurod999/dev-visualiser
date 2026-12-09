@@ -35,3 +35,11 @@ describe('queue demo page', () => {
     expect(getByText('Parametrlar')).toBeInTheDocument()
   })
 })
+
+describe('kafka page', () => {
+  it('renders the cluster summary and inspector', async () => {
+    renderAt('/viz/kafka')
+    expect(await screen.findByText('Klaster sog‘lom', { exact: false })).toBeInTheDocument()
+    expect(screen.getByText('Inspector')).toBeInTheDocument()
+  })
+})

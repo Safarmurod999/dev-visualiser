@@ -47,7 +47,7 @@ export const VISUALISATIONS: VisualisationMeta[] = [
     summary:
       "Producer, topic/partition, consumer group, offset va lag. Ssenariylar: consumer lag, rebalance, broker yiqilishi, hot partition.",
     category: 'system',
-    status: 'in-progress',
+    status: 'available',
     roadmapStep: 3,
     tags: ['messaging', 'streaming', 'distributed'],
   },

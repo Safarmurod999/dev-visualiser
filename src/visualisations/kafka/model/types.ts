@@ -172,6 +172,8 @@ export interface MetricsPoint {
 }
 
 export interface TickStats {
+  /** Shu tick'dagi oqimlar soni (flows kalitlari bilan). */
+  flows: Record<string, number>
   produced: number
   consumed: number
   ackLatencySum: number
@@ -200,6 +202,11 @@ export interface KafkaState {
   groups: Record<string, GroupState>
   totals: KafkaTotals
   tickStats: TickStats
+  /**
+   * Oqimlar tezligi (xabar/tick, eksponensial o'rtacha) vizualizatsiya uchun.
+   * Kalitlar: `p:<producerId>><partitionId>` va `c:<groupId>:<partitionId>`.
+   */
+  flows: Record<string, number>
   history: MetricsPoint[]
 }
 
