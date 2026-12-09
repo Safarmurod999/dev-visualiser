@@ -18,7 +18,7 @@ id'lari haqiqatan mavjudligini, to'g'ri javob indeksi chegarada ekanini tekshira
 
 | Vizualizatsiya | Holat |
 | --- | --- |
-| kafka, rabbitmq, redis, queue-demo, load-balancer, resilience | `{ sc: 'ssenariy-id', play?: true }` yoki to'liq: `{ sc, cfg, seed, in, t }` |
+| kafka, rabbitmq, redis, queue-demo, load-balancer, resilience, rate-limiter | `{ sc: 'ssenariy-id', play?: true }` yoki to'liq: `{ sc, cfg, seed, in, t }` |
 | js-stepper, event-loop | `{ sample: 'namuna-id' }` yoki `{ code, t }` |
 | code-graph | `{ sample \| code, tab: 'flow' \| 'calls', graph?: 'funksiya-id' }` |
 

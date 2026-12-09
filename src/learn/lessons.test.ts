@@ -7,6 +7,7 @@ import { RABBIT_SCENARIOS } from '@/visualisations/rabbitmq/presets'
 import { REDIS_SCENARIOS } from '@/visualisations/redis/presets'
 import { LB_SCENARIOS } from '@/visualisations/load-balancer/presets'
 import { RESILIENCE_SCENARIOS } from '@/visualisations/resilience/presets'
+import { RATE_LIMITER_SCENARIOS } from '@/visualisations/rate-limiter/presets'
 import { VISUALISATION_COMPONENTS } from '@/visualisations/registry'
 import { answerKey, useLearnStore } from './learnStore'
 import { LESSONS } from './lessons'
@@ -18,6 +19,7 @@ const SCENARIO_IDS: Record<string, string[]> = {
   redis: REDIS_SCENARIOS.map((s) => s.id),
   'load-balancer': LB_SCENARIOS.map((s) => s.id),
   resilience: RESILIENCE_SCENARIOS.map((s) => s.id),
+  'rate-limiter': RATE_LIMITER_SCENARIOS.map((s) => s.id),
 }
 const SAMPLE_IDS: Record<string, string[]> = {
   'js-stepper': SAMPLES.map((s) => s.id),

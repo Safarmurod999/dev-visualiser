@@ -148,7 +148,7 @@ export const VISUALISATIONS: VisualisationMeta[] = [
     summary:
       "Token bucket, leaky bucket, fixed va sliding window algoritmlarini yonma-yon taqqoslash.",
     category: 'system',
-    status: 'planned',
+    status: 'available',
     roadmapStep: 14,
     section: 'distributed',
     tags: ['rate limiting', 'api'],

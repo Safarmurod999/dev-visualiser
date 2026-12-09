@@ -501,6 +501,75 @@ export const LESSONS: Lesson[] = [
       },
     ],
   },
+  {
+    id: 'rate-limiting',
+    vizId: 'rate-limiter',
+    title: 'Rate limiting: beshta algoritm',
+    summary: 'Fixed va sliding window, token va leaky bucket, har klientga limit va taqsimlangan hisoblagich.',
+    level: 'o‘rta',
+    minutes: 10,
+    steps: [
+      {
+        title: 'Oyna chegarasi',
+        body:
+          'Limit: 10 so‘rov / 1 s. Bir xil so‘rovlar oqimi uchta algoritmga bir vaqtda beriladi.\n\n' +
+          'O‘ynating: 2.8 va 3.0 soniyada 10 tadan so‘rov keladi. Har yo‘lakdagi **“Eng ko‘p (1 s oynada)”** ko‘rsatkichini solishtiring.',
+        state: { sc: 'window-boundary' },
+        question: {
+          kind: 'quiz',
+          question: 'Fixed window (10 / 1 s) qisqa vaqt ichida eng ko‘pi bilan nechta so‘rov o‘tkazishi mumkin?',
+          options: ['10', '15', '20 (oyna oxiri + yangi oyna boshi)', 'Cheksiz'],
+          answer: 2,
+          explain: 'Oyna tugashidan oldin 10 ta va yangi oyna boshida yana 10 ta: bir necha millisekund ichida 20 ta. Sliding log buni aniq 10 bilan cheklaydi.',
+        },
+      },
+      {
+        title: 'Token bucket va leaky bucket',
+        body:
+          '**Token bucket** tokenlarni yig‘ib qo‘yadi va jim turgandan keyin portlashni darhol o‘tkazadi. **Leaky bucket** so‘rovlarni navbatga oladi va bir xil tezlikda chiqaradi.\n\n' +
+          'Vaqt chizig‘ida 3-soniyadagi portlashga qarang.',
+        state: { sc: 'token-burst' },
+        question: {
+          kind: 'what-if',
+          question: 'Pastdagi xizmat bir vaqtda faqat bitta so‘rovni ko‘tara oladi. Qaysi algoritm uni portlashdan himoya qiladi?',
+          options: ['Token bucket', 'Leaky bucket', 'Fixed window', 'Hech biri'],
+          answer: 1,
+          explain: 'Leaky bucket chiqishni tekislaydi: har 100 ms da bittadan. Token bucket esa to‘plangan tokenlar sonicha so‘rovni birdan o‘tkazadi.',
+        },
+      },
+      {
+        title: 'Har klientga limit',
+        body:
+          '0-klient trafikning 70% ini yuboradi. Umumiy limitda u boshqalarning kvotasini ham yeydi. Har yo‘lak ostidagi klientlar jadvalini solishtiring.',
+        state: { sc: 'per-client' },
+        question: {
+          kind: 'quiz',
+          question: 'Umumiy limitda kichik klientlarning ham so‘rovlari rad etilmoqda. Nega?',
+          options: [
+            'Ular limitdan oshgan',
+            'Kvota birinchi kelganga beriladi, shovqinli klient uni tugatib qo‘yadi',
+            'Algoritm xato ishlayapti',
+            'Kichik klientlar sekin',
+          ],
+          answer: 1,
+          explain: 'Bitta umumiy hisoblagichda kim ko‘p so‘rasa, o‘sha ko‘p oladi. Har klientga kalit (API key, user ID, IP) adolatni tiklaydi.',
+        },
+      },
+      {
+        title: 'Taqsimlangan limit',
+        body:
+          '3 ta API instance. Har biri limitni **o‘zi** hisoblasa, jami limit 3 baravar oshib ketishi mumkin. Umumiy hisoblagich (Redis) aniq, lekin har so‘rovga tarmoq chaqiruvi qo‘shadi.',
+        state: { sc: 'distributed' },
+        question: {
+          kind: 'what-if',
+          question: 'Lokal hisoblagichli 5 ta instance bo‘lsa va har birida limit 10 r/s bo‘lsa, eng yomon holatda jami nechta o‘tadi?',
+          options: ['10 r/s', '20 r/s', '50 r/s', '2 r/s'],
+          answer: 2,
+          explain: 'Har instance o‘z 10 r/s ini beradi: 5 × 10 = 50. Bo‘lingan limit (10 / 5 = 2 har biriga) jamini to‘g‘ri saqlaydi, lekin trafik notekis bo‘lsa adolatsiz.',
+        },
+      },
+    ],
+  },
 ]
 
 export function lessonsFor(vizId: string): Lesson[] {
