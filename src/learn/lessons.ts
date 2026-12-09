@@ -1030,6 +1030,62 @@ export const LESSONS: Lesson[] = [
       },
     ],
   },
+  {
+    id: 'docker-layers',
+    vizId: 'docker',
+    title: 'Docker: qatlamlar, build kesh va multi-stage',
+    summary: 'Dockerfile tartibi build vaqtiga qanday ta’sir qiladi va image’ni qanday kichraytirish mumkin.',
+    level: 'boshlang‘ich',
+    minutes: 10,
+    steps: [
+      {
+        title: 'Noto‘g‘ri tartib',
+        body: '`COPY . .` `npm ci` dan oldin turibdi. Ikkinchi build’da qaysi qatlamlar qayta qurilganini ko‘ring.',
+        state: { sc: 'wrong-order' },
+        question: {
+          kind: 'quiz',
+          question: 'Faqat src/app.js o‘zgardi. Nega npm ci qayta ishladi?',
+          options: ['npm keshi eskirgan', 'COPY . . qatlami o‘zgardi, undan keyingi hamma qatlam kalitlari ham o‘zgaradi', 'Docker har safar npm ci ni qayta ishlatadi', 'package.json o‘zgargan'],
+          answer: 1,
+          explain: 'Qatlam kaliti oldingi qatlamga bog‘liq. Bitta qatlam kesh miss bo‘lsa, undan pastdagi hamma qatlamlar ham qayta quriladi.',
+        },
+      },
+      {
+        title: 'To‘g‘ri tartib',
+        body: 'Avval faqat package*.json, keyin npm ci, oxirida kod. Build vaqtlarini jadvalda solishtiring.',
+        state: { sc: 'right-order' },
+        question: {
+          kind: 'what-if',
+          question: 'Endi package.json’ga yangi paket qo‘shilsa nima bo‘ladi?',
+          options: ['Hech narsa qayta qurilmaydi', 'COPY package*.json va undan keyingi qatlamlar qayta quriladi', 'Faqat oxirgi COPY . . qayta quriladi', 'FROM qatlami ham qayta yuklanadi'],
+          answer: 1,
+          explain: 'Bog‘liqliklar o‘zgarganda npm ci qayta ishlashi kerak — bu to‘g‘ri xatti-harakat. FROM va WORKDIR keshdan olinadi.',
+        },
+      },
+      {
+        title: 'Multi-stage build',
+        body: 'Builder bosqichi katta, yakuniy image esa faqat nginx va dist papkasi.',
+        state: { sc: 'multi-stage' },
+        question: {
+          kind: 'quiz',
+          question: 'Yakuniy image’ga nima kiradi?',
+          options: ['Ikkala bosqichning barcha qatlamlari', 'Faqat oxirgi bosqich qatlamlari (nginx:alpine + COPY --from bilan olingan dist)', 'Faqat builder bosqichi', 'node_modules va dist'],
+          answer: 1,
+          explain: 'Oldingi bosqichlar faqat build uchun. Yakuniy image — oxirgi FROM dan boshlangan qatlamlar.',
+        },
+      },
+      {
+        title: '.dockerignore',
+        body: '.dockerignore yo‘q: kontekst hajmi, image hajmi va maxfiy fayllar sonini kuzating. Keyin katakchani yoqing.',
+        state: { sc: 'no-dockerignore' },
+      },
+      {
+        title: 'Bazaviy image yangilanishi',
+        body: 'FROM qatlami o‘zgarsa butun zanjir qayta quriladi.',
+        state: { sc: 'base-update' },
+      },
+    ],
+  },
 ]
 
 export function lessonsFor(vizId: string): Lesson[] {

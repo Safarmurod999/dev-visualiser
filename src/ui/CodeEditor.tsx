@@ -31,6 +31,8 @@ export function CodeEditor({
   errorLine,
   onCursorLine,
   scrollToActive = false,
+  language = 'javascript',
+  label = 'JavaScript kodi',
 }: {
   value: string
   onChange: (v: string) => void
@@ -42,13 +44,17 @@ export function CodeEditor({
   onCursorLine?: (line: number) => void
   /** Belgilangan qator ko'rinmasa, unga aylantirish. */
   scrollToActive?: boolean
+  /** `plain` — sintaksis ajratilmaydi (masalan, Dockerfile). */
+  language?: 'javascript' | 'plain'
+  /** Ekran o'quvchilar uchun nom. */
+  label?: string
 }) {
   const dark = useUiStore((s) => s.theme === 'dark')
   const viewRef = useRef<EditorView | null>(null)
 
   const extensions = useMemo(
     () => [
-      javascript(),
+      ...(language === 'javascript' ? [javascript()] : []),
       theme,
       lineHighlight(activeLine, activeEndLine, 'active'),
       lineHighlight(errorLine, errorLine, 'error'),
@@ -57,7 +63,7 @@ export function CodeEditor({
         onCursorLine?.(u.state.doc.lineAt(u.state.selection.main.head).number)
       }),
     ],
-    [activeLine, activeEndLine, errorLine, onCursorLine],
+    [activeLine, activeEndLine, errorLine, onCursorLine, language],
   )
 
   useEffect(() => {
@@ -77,7 +83,7 @@ export function CodeEditor({
       theme={dark ? 'dark' : 'light'}
       height="100%"
       basicSetup={{ highlightActiveLine: false, foldGutter: false, autocompletion: false }}
-      aria-label="JavaScript kodi"
+      aria-label={label}
       className="h-full"
     />
   )

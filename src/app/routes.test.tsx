@@ -4,7 +4,7 @@ import { routes } from '@/app/routes'
 import { useLearnStore } from '@/learn/learnStore'
 import { encodeShare } from '@/share/codec'
 
-const DOCKER_TITLE = 'Docker qatlamlari'
+const K8S_TITLE = 'Kubernetes'
 
 function renderAt(path: string) {
   const router = createMemoryRouter(routes, { initialEntries: [path] })
@@ -32,14 +32,14 @@ describe('routes', () => {
   })
 
   it('shows a placeholder for a planned simulation', () => {
-    renderAt('/viz/docker')
-    expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent(DOCKER_TITLE)
-    expect(screen.getByText(/23-qadamida/)).toBeInTheDocument()
+    renderAt('/viz/kubernetes')
+    expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent(K8S_TITLE)
+    expect(screen.getByText(/24-qadamida/)).toBeInTheDocument()
   })
 
   it('keeps planned simulations off the home page', () => {
     renderAt('/')
-    expect(screen.queryByRole('heading', { name: DOCKER_TITLE })).not.toBeInTheDocument()
+    expect(screen.queryByRole('heading', { name: K8S_TITLE })).not.toBeInTheDocument()
     expect(screen.getByText(/ta simulyatsiya rejada/)).toBeInTheDocument()
   })
 
@@ -203,6 +203,14 @@ describe('step 9 pages', () => {
     expect(screen.getByRole('group', { name: 'Toshkent edge' })).toBeInTheDocument()
     fireEvent.click(screen.getByRole('checkbox', { name: 'Origin shield' }))
     await waitFor(() => expect(screen.getByRole('group', { name: 'Origin shield' })).toBeInTheDocument())
+  })
+
+  it('docker renders the Dockerfile and the layer stack', async () => {
+    renderAt('/viz/docker')
+    expect(await screen.findByRole('region', { name: 'Qatlamlar' })).toBeInTheDocument()
+    expect(screen.getByRole('region', { name: 'Dockerfile' })).toBeInTheDocument()
+    fireEvent.click(screen.getByRole('button', { name: 'Build qo‘shish' }))
+    await waitFor(() => expect(screen.getByRole('region', { name: 'Build’lar' })).toHaveTextContent('2'))
   })
 })
 

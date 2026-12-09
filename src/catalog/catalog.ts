@@ -247,7 +247,7 @@ export const VISUALISATIONS: VisualisationMeta[] = [
     summary:
       "Dockerfile qatlamlari, build kesh va multi-stage build.",
     category: 'system',
-    status: 'planned',
+    status: 'available',
     roadmapStep: 23,
     section: 'infra',
     tags: ['docker', 'image', 'build cache'],
