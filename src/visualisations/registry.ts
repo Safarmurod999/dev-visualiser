@@ -9,4 +9,5 @@ export const VISUALISATION_COMPONENTS: Partial<Record<string, LazyExoticComponen
   'event-loop': lazy(() => import('./event-loop/EventLoopView')),
   rabbitmq: lazy(() => import('./rabbitmq/view/RabbitView')),
   redis: lazy(() => import('./redis/view/RedisView')),
+  'load-balancer': lazy(() => import('./load-balancer/view/LoadBalancerView')),
 }

@@ -126,7 +126,7 @@ export const VISUALISATIONS: VisualisationMeta[] = [
     summary:
       "Round-robin, least-conn va ip-hash, health check, server yiqilishi va limit_req bilan rate limiting.",
     category: 'system',
-    status: 'planned',
+    status: 'available',
     roadmapStep: 12,
     section: 'network',
     tags: ['nginx', 'load balancing', 'proxy'],

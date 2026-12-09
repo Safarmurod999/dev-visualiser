@@ -34,8 +34,8 @@ describe('catalog sections and planned entries', () => {
     for (const v of VISUALISATIONS) expect(Boolean(VISUALISATION_COMPONENTS[v.id]), v.id).toBe(v.status === 'available')
   })
 
-  it('lists the 13 planned simulations of docs/ROADMAP_SYSTEMS.md (steps 12–24)', () => {
-    const planned = VISUALISATIONS.filter((v) => v.status === 'planned')
-    expect(planned.map((v) => v.roadmapStep).sort((a, b) => a - b)).toEqual(Array.from({ length: 13 }, (_, i) => 12 + i))
+  it('covers every simulation of docs/ROADMAP_SYSTEMS.md (steps 12–24) exactly once', () => {
+    const steps = VISUALISATIONS.filter((v) => v.roadmapStep >= 12).map((v) => v.roadmapStep)
+    expect(steps.sort((a, b) => a - b)).toEqual(Array.from({ length: 13 }, (_, i) => 12 + i))
   })
 })

@@ -1,4 +1,5 @@
 import { currentNote, type NarrativeNote } from '@/engine'
+import { RichText } from '@/learn/RichText'
 
 /** Ssenariy izohi: joriy tick uchun tushuntirish va izohlar bo'ylab sakrash. */
 export function NarrativeBanner({
@@ -44,7 +45,7 @@ export function NarrativeBanner({
           ))}
         </div>
       </div>
-      <p className="text-sm leading-relaxed text-sky-950 dark:text-sky-50">{note ? note.text : 'Ijro tugmasini bosing.'}</p>
+      <RichText className="text-sm leading-relaxed text-sky-950 dark:text-sky-50" text={note ? note.text : 'Ijro tugmasini bosing.'} />
     </div>
   )
 }
