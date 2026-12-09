@@ -237,6 +237,7 @@ va foizlik (percentile) metrikalar. Ularni bir marta yozamiz.
   to'g'ri tartib, multi-stage (hajm kamayishi), `.dockerignore` yo'q, bazaviy image yangilanishi.
 - **Qabul mezonlari:** kesh invalidatsiyasi testlarda (o'zgargan qatlamdan keyingi hammasi qayta
   quriladi); noto'g'ri sintaksis uchun aniq xato xabari.
+- **Holat:** tayyor (5 ssenariy, 5 qadamli dars), batafsil: [DOCKER.md](DOCKER.md).
 
 ## 24-qadam. Kubernetes — `/viz/kubernetes`
 
