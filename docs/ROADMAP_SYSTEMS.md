@@ -175,6 +175,7 @@ va foizlik (percentile) metrikalar. Ularni bir marta yozamiz.
   issiq kalit, tugun yiqilishi.
 - **Qabul mezonlari:** ko'chgan kalitlar ulushi testda: modulo ~ (N/(N+1)), consistent ~ 1/(N+1)
   (tolerantlik bilan); virtual tugunlar ko'payganda yuk dispersiyasi kamayadi.
+- **Holat:** tayyor (5 ssenariy, 4 qadamli dars), batafsil: [SHARDING.md](SHARDING.md).
 
 ## 19-qadam. Raft consensus — `/viz/raft`
 

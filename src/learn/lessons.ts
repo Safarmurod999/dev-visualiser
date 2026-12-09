@@ -748,6 +748,57 @@ export const LESSONS: Lesson[] = [
       },
     ],
   },
+  {
+    id: 'sharding-hashing',
+    vizId: 'sharding',
+    title: 'Sharding: hash % N, consistent hashing va hot shard',
+    summary: 'Tugun qo‘shilganda nechta kalit ko‘chadi, virtual tugunlar, ketma-ket ID va issiq kalit.',
+    level: 'o‘rta',
+    minutes: 10,
+    steps: [
+      {
+        title: 'hash % N',
+        body: 'Kalit egasi = hash(key) % N. Tugun qo‘shilganda “A’zolik o‘zgarishlari” jadvalida nechta kalit ko‘chganiga qarang.',
+        state: { sc: 'modulo-vs-consistent', play: true },
+        question: {
+          kind: 'what-if',
+          question: '4 ta shard’dan 5 taga o‘tilsa, hash % N da kalitlarning taxminan qancha qismi ko‘chadi?',
+          options: ['~20%', '~50%', '~80%', '100%'],
+          answer: 2,
+          explain: 'Kalit joyida qolishi uchun hash % 4 va hash % 5 bir xil bo‘lishi kerak — bu taxminan 1/5 ehtimol. Demak ~4/5 = 80% kalit ko‘chadi.',
+        },
+      },
+      {
+        title: 'Consistent hashing',
+        body: 'Halqada har tugun bir nechta nuqtaga ega. Yangi tugun faqat o‘z nuqtalari oldidagi yoylarni oladi.',
+        state: { sc: 'modulo-vs-consistent', t: 470 },
+        question: {
+          kind: 'quiz',
+          question: 'Consistent hashing’da 5 tugundan 6 taga o‘tilsa, qaysi kalitlar ko‘chadi?',
+          options: ['Hammasi', 'Taxminan 1/6 qismi va faqat yangi tugunga', 'Faqat eng katta shard’dagilar', 'Hech biri'],
+          answer: 1,
+          explain: 'Yangi tugun halqadagi yoylarning ~1/6 qismini oladi. Boshqa tugunlar orasida hech narsa ko‘chmaydi.',
+        },
+      },
+      {
+        title: 'Virtual tugunlar',
+        body: 'Bitta nuqtali halqada yoylar notekis. Virtual tugunlar soni oshganda yuk tekislanadi.',
+        state: { sc: 'virtual-nodes' },
+      },
+      {
+        title: 'Hot shard va issiq kalit',
+        body: 'Ketma-ket ID’lar diapazon sharding’da oxirgi shard’ni qizdiradi. Bitta mashhur kalit esa hash’da ham bitta shard’da qoladi.',
+        state: { sc: 'range-hot-shard' },
+        question: {
+          kind: 'quiz',
+          question: 'Bitta kalitga so‘rovlarning 45% tushmoqda. Qaysi chora yordam beradi?',
+          options: ['Shard’lar sonini ikki baravar oshirish', 'Virtual tugunlarni ko‘paytirish', 'Kalitni keshlash yoki bir nechta kalitga bo‘lish (salting)', 'Range sharding’ga o‘tish'],
+          answer: 2,
+          explain: 'Sharding yukni kalitlar orasida taqsimlaydi. Bitta kalitning yuki bitta shard’da qoladi — uni kesh, replikalar yoki kalitni bo‘lish bilan tarqatish kerak.',
+        },
+      },
+    ],
+  },
 ]
 
 export function lessonsFor(vizId: string): Lesson[] {
