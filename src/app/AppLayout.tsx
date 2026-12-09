@@ -6,6 +6,7 @@ const NAV = [
   { to: '/', label: 'Bosh sahifa', end: true },
   { to: '/systems', label: 'Tizim simulyatsiyalari', end: false },
   { to: '/code', label: 'Kod vizualizatsiyasi', end: false },
+  { to: '/learn', label: 'Darslar', end: false },
 ]
 
 export function AppLayout() {

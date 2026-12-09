@@ -7,7 +7,9 @@ import { PlayerControls } from '@/player/PlayerControls'
 import { useEngine } from '@/player/useEngine'
 import { usePlayer } from '@/player/usePlayer'
 import { Panel, Select, Slider } from '@/ui/controls'
-import { dbLatencyTicks, hitRatio, redisModel, TICK_MS, TICKS_PER_SECOND, type EvictionPolicy, type RedisInput, type RedisState } from '../model'
+import { useVizAdapter } from '@/share/bridge'
+import { applyEngine, captureEngine } from '@/share/engineShare'
+import { DEFAULT_REDIS_CONFIG, dbLatencyTicks, hitRatio, redisModel, TICK_MS, TICKS_PER_SECOND, type EvictionPolicy, type RedisInput, type RedisState } from '../model'
 import { REDIS_SCENARIOS, type RedisScenario } from '../presets'
 
 const card = 'rounded-xl border border-slate-200 bg-white dark:border-slate-800 dark:bg-slate-900'
@@ -138,7 +140,7 @@ function perSecond(s: RedisState) {
 }
 
 export default function RedisView() {
-  const [scenario, setScenario] = useState<RedisScenario>(REDIS_SCENARIOS[0])
+  const [scenario, setScenario] = useState<RedisScenario | null>(REDIS_SCENARIOS[0])
   const [engine] = useState(() => {
     const sc = REDIS_SCENARIOS[0]
     const e = new SimulationEngine(redisModel, sc.config, { seed: sc.seed })
@@ -155,6 +157,14 @@ export default function RedisView() {
     },
     [engine, player],
   )
+  useVizAdapter({
+    capture: () => captureEngine(engine, scenario?.id ?? null),
+    apply: (d) => {
+      player.pause()
+      setScenario(applyEngine(engine, d, REDIS_SCENARIOS, { config: DEFAULT_REDIS_CONFIG, seed: 'redis' }))
+      if (d.play === true) player.play()
+    },
+  })
   const send = (i: RedisInput) => engine.dispatch(i)
   const s = engine.state
   const c = s.config
@@ -167,11 +177,11 @@ export default function RedisView() {
         {REDIS_SCENARIOS.map((sc) => (
           <button
             key={sc.id}
-            aria-pressed={sc.id === scenario.id}
+            aria-pressed={sc.id === scenario?.id}
             title={sc.summary}
             onClick={() => load(sc)}
             className={`rounded-full border px-3 py-1 text-xs font-medium ${
-              sc.id === scenario.id
+              sc.id === scenario?.id
                 ? 'border-sky-600 bg-sky-600 text-white'
                 : 'border-slate-200 text-slate-700 hover:bg-slate-100 dark:border-slate-700 dark:text-slate-200 dark:hover:bg-slate-800'
             }`}

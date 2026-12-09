@@ -6,8 +6,10 @@ import { EventLog } from '@/player/EventLog'
 import { PlayerControls } from '@/player/PlayerControls'
 import { useEngine } from '@/player/useEngine'
 import { usePlayer } from '@/player/usePlayer'
-import { kafkaModel, TICK_MS } from '../model'
-import { getKafkaScenario, type KafkaScenario } from '../scenarios'
+import { applyEngine, captureEngine } from '@/share/engineShare'
+import { useVizAdapter } from '@/share/bridge'
+import { DEFAULT_KAFKA_CONFIG, kafkaModel, TICK_MS } from '../model'
+import { getKafkaScenario, isKafkaConfig, isKafkaInput, KAFKA_SCENARIOS, type KafkaScenario } from '../scenarios'
 import { ChaosPanel } from './ChaosPanel'
 import { NarrativeBanner } from '@/player/NarrativeBanner'
 import { ScenarioPanel } from './ScenarioPanel'
@@ -60,6 +62,21 @@ export default function KafkaView() {
     },
     [engine, player],
   )
+
+  useVizAdapter({
+    capture: () => captureEngine(engine, scenario?.id ?? null),
+    apply: (d) => {
+      player.pause()
+      const sc = applyEngine(engine, d, KAFKA_SCENARIOS, { config: DEFAULT_KAFKA_CONFIG, seed: 'kafka' }, {
+        config: isKafkaConfig,
+        input: isKafkaInput,
+      })
+      setScenario(sc)
+      setSelection(null)
+      setTab('scenarios')
+      if (d.play === true) player.play()
+    },
+  })
 
   const state = engine.state
   const graph = buildGraph({ state, selection, onSelect, playing: player.playing })

@@ -1,5 +1,6 @@
 import { useState, type ReactNode } from 'react'
 import { PlayerControls } from '@/player/PlayerControls'
+import { resolveCode, sharedTick, useVizAdapter } from '@/share/bridge'
 import { useEngine } from '@/player/useEngine'
 import { usePlayer } from '@/player/usePlayer'
 import { CodeEditor } from '@/ui/CodeEditor'
@@ -47,6 +48,7 @@ function TaskChip({ t, tone }: { t: Task; tone: string }) {
 
 export default function EventLoopView() {
   const [code, setCode] = useState(LOOP_SAMPLES[0].code)
+  const [sampleId, setSampleId] = useState(LOOP_SAMPLES[0].id)
   const [ranCode, setRanCode] = useState<string | null>(null)
   const [error, setError] = useState<{ message: string; line: number | null } | null>(null)
   const [runner] = useState(() => {
@@ -71,6 +73,19 @@ export default function EventLoopView() {
     runner.load(makeEngine(c.program))
   }
 
+  useVizAdapter({
+    capture: () =>
+      code === LOOP_SAMPLES.find((x) => x.id === sampleId)?.code ? { sample: sampleId, t: runner.tick } : { code, t: runner.tick },
+    apply: (d) => {
+      const r = resolveCode(d, LOOP_SAMPLES)
+      if (!r) return
+      setCode(r.code)
+      setSampleId(r.sampleId ?? '')
+      run(r.code)
+      runner.seek(Math.min(sharedTick(d), runner.maxTick))
+    },
+  })
+
   const s: Readonly<EventLoopState> = runner.state
   const stale = ranCode !== null ? code !== ranCode : code !== LOOP_SAMPLES[0].code
   const stack = [...s.stack].reverse()
@@ -84,14 +99,16 @@ export default function EventLoopView() {
           <select
             aria-label="Namuna"
             className="rounded-md border border-slate-200 bg-white px-2 py-1.5 text-sm dark:border-slate-700 dark:bg-slate-900"
-            defaultValue={LOOP_SAMPLES[0].id}
+            value={sampleId}
             onChange={(e) => {
               const sample = LOOP_SAMPLES.find((x) => x.id === e.target.value)
               if (!sample) return
+              setSampleId(sample.id)
               setCode(sample.code)
               run(sample.code)
             }}
           >
+            {sampleId === '' && <option value="">Ulashilgan kod</option>}
             {LOOP_SAMPLES.map((x) => (
               <option key={x.id} value={x.id}>
                 {x.title}

@@ -1,6 +1,8 @@
-import { fireEvent, render, screen } from '@testing-library/react'
+import { fireEvent, render, screen, waitFor } from '@testing-library/react'
 import { createMemoryRouter, RouterProvider } from 'react-router'
 import { routes } from '@/app/routes'
+import { useLearnStore } from '@/learn/learnStore'
+import { encodeShare } from '@/share/codec'
 
 function renderAt(path: string) {
   const router = createMemoryRouter(routes, { initialEntries: [path] })
@@ -11,7 +13,8 @@ describe('routes', () => {
   it('renders the home page with catalog cards', () => {
     renderAt('/')
     expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('Kod va tizimlar')
-    expect(screen.getByText('Apache Kafka')).toBeInTheDocument()
+    expect(screen.getByRole('heading', { name: 'Apache Kafka' })).toBeInTheDocument()
+    expect(screen.getByRole('heading', { name: 'Darslar' })).toBeInTheDocument()
   })
 
   it('renders a visualisation placeholder', () => {
@@ -87,5 +90,49 @@ describe('step 9 pages', () => {
     renderAt('/viz/redis')
     expect(await screen.findByRole('img', { name: 'Kesh holati' })).toBeInTheDocument()
     expect(screen.getByText('maxmemory-policy')).toBeInTheDocument()
+  })
+})
+
+describe('learning and sharing', () => {
+  afterEach(() => {
+    window.location.hash = ''
+    useLearnStore.setState({ answers: {}, completed: {} })
+  })
+
+  it('lists lessons on /learn', () => {
+    renderAt('/learn')
+    expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('Darslar')
+    expect(screen.getByText('Kafka asoslari: partition, consumer group va lag')).toBeInTheDocument()
+  })
+
+  it('runs a lesson: loads step state, answers a quiz and moves on', async () => {
+    renderAt('/viz/rabbitmq?lesson=rabbitmq-routing')
+    expect(await screen.findByRole('region', { name: 'Dars' })).toBeInTheDocument()
+    // 1-qadam "direct" ssenariysini yuklaydi
+    await waitFor(() =>
+      expect(screen.getByRole('button', { name: 'Direct exchange: kalit bo‘yicha yo‘naltirish' })).toHaveAttribute('aria-pressed', 'true'),
+    )
+    fireEvent.click(screen.getByRole('radio', { name: /Unroutable/ }))
+    expect(await screen.findByText('To‘g‘ri!')).toBeInTheDocument()
+    fireEvent.click(screen.getByRole('button', { name: 'Keyingi →' }))
+    await waitFor(() =>
+      expect(screen.getByRole('button', { name: 'Fanout: hammaga tarqatish (pub/sub)' })).toHaveAttribute('aria-pressed', 'true'),
+    )
+    expect(screen.getByText('Savollar: 1/3 · 2/5 qadam')).toBeInTheDocument()
+  })
+
+  it('restores shared code and position from the #s= link', async () => {
+    const code = 'let x = 1\nx = x + 41\nconsole.log(x)\n'
+    window.location.hash = `#s=${await encodeShare('js-stepper', { code, t: 2 })}`
+    renderAt('/viz/js-stepper')
+    expect(await screen.findByText('Ulashilgan holat yuklandi.')).toBeInTheDocument()
+    expect(screen.getByLabelText('Namuna')).toHaveValue('')
+    expect(screen.getByText(/^2 \/ \d+ qadam$/)).toBeInTheDocument()
+  })
+
+  it('reports a link for another visualisation', async () => {
+    window.location.hash = `#s=${await encodeShare('redis', { sc: 'hot-key' })}`
+    renderAt('/viz/kafka')
+    expect(await screen.findByRole('alert')).toHaveTextContent('boshqa vizualizatsiyaga')
   })
 })
