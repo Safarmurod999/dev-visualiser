@@ -1,4 +1,5 @@
 export { SimulationEngine, type EngineOptions } from './engine'
 export { EventQueue } from './eventQueue'
 export { createRng, hashSeed, type Rng } from './rng'
+export { currentNote, parseScenario, ScenarioError, SCENARIO_FORMAT, type NarrativeNote, type Scenario } from './scenario'
 export type { LogEntry, LogLevel, RecordedInput, SimContext, SimEvent, SimulationModel } from './types'

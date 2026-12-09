@@ -41,6 +41,8 @@ export interface GroupConfig {
   assignor: AssignorName
   /** Offset auto-commit oralig'i (tick). */
   commitIntervalTicks: number
+  /** Qayta ishlab bo'lmaydigan ("poison") xabarga duch kelganda: crash yoki dead-letter queue'ga yuborish. */
+  poisonHandling: 'crash' | 'dlq'
 }
 
 export interface KafkaConfig {
@@ -59,6 +61,8 @@ export interface KafkaConfig {
   rebalanceTicks: number
   /** acks=all javobi shuncha tick ichida kelmasa xato. */
   requestTimeoutTicks: number
+  /** Client ↔ broker tarmoq kechikishi (tick); ack'lar shuncha kechroq keladi. */
+  networkLatencyTicks: number
   topics: TopicConfig[]
   producers: ProducerConfig[]
   groups: GroupConfig[]
@@ -71,6 +75,8 @@ export interface Message {
   producer: string
   producedAt: number
   size: number
+  /** Consumer qayta ishlay olmaydigan xabar. */
+  poison?: boolean
 }
 
 export interface PartitionState {
@@ -106,6 +112,10 @@ export interface PendingAck {
   partition: string
   offset: number
   sentAt: number
+  /** Tarmoq kechikishi tufayli javob shu tick'dan oldin kelmaydi. */
+  readyAt: number
+  /** true: acks=all (HW kutiladi), false: acks=1 (faqat tarmoq kechikishi). */
+  needsHw: boolean
 }
 
 export interface ProducerState {
@@ -120,6 +130,11 @@ export interface ProducerState {
   pending: PendingAck[]
   blocked: boolean
   lastError: string | null
+  /** Trafik portlashi: shu tick'gacha tezlik `burstFactor` marta yuqori. */
+  burstUntil: number
+  burstFactor: number
+  /** Keyingi yuboriladigan xabarlardan nechtasi poison bo'ladi. */
+  poisonQueued: number
 }
 
 export interface MemberState {
@@ -157,6 +172,10 @@ export interface GroupState {
   /** Retention o'qilmagan xabarlarni o'chirib yuborgani sababli o'tkazib yuborilganlar. */
   skipped: number
   rebalances: number
+  /** Dead-letter queue'ga yuborilgan poison xabarlar. */
+  deadLettered: number
+  /** Poison xabar sababli o'lgan consumer'lar. */
+  poisonCrashes: number
 }
 
 export interface MetricsPoint {
@@ -214,7 +233,15 @@ export type KafkaInput =
   | { type: 'setProducer'; id: string; patch: Partial<Omit<ProducerConfig, 'id' | 'topic'>> }
   | { type: 'addProducer'; config: ProducerConfig }
   | { type: 'removeProducer'; id: string }
-  | { type: 'setGroup'; id: string; patch: Partial<Pick<GroupConfig, 'processingRate' | 'assignor' | 'commitIntervalTicks'>> }
+  | {
+      type: 'setGroup'
+      id: string
+      patch: Partial<Pick<GroupConfig, 'processingRate' | 'assignor' | 'commitIntervalTicks' | 'poisonHandling'>>
+    }
+  /** Trafik portlashi: `durationTicks` davomida tezlik `factor` marta oshadi. */
+  | { type: 'burst'; producerId: string; factor: number; durationTicks: number }
+  /** Keyingi `count` ta xabar poison bo'ladi. */
+  | { type: 'injectPoison'; producerId: string; count?: number }
   | { type: 'addConsumer'; groupId: string; processingRate?: number }
   /** Toza chiqish: offset commit + darhol rebalance. */
   | { type: 'removeConsumer'; groupId: string; memberId?: string }
@@ -236,3 +263,4 @@ export type ClusterSetting =
   | 'sessionTimeoutTicks'
   | 'maxPollIntervalTicks'
   | 'rebalanceTicks'
+  | 'networkLatencyTicks'

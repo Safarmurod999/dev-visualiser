@@ -47,4 +47,6 @@ export interface SimulationModel<S, C, I = never> {
 export interface RecordedInput<I> {
   tick: number
   input: I
+  /** Ssenariy skriptidan kelgan (foydalanuvchi aralashganda o'chirilmaydi). */
+  scripted?: boolean
 }
