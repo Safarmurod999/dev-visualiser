@@ -974,6 +974,62 @@ export const LESSONS: Lesson[] = [
       },
     ],
   },
+  {
+    id: 'cdn-caching',
+    vizId: 'cdn',
+    title: 'CDN: edge kesh, shield va purge',
+    summary: 'CDN qanday qiziydi, origin yukini nima kamaytiradi va qaysi xatolar uni foydasiz qiladi.',
+    level: 'o‘rta',
+    minutes: 10,
+    steps: [
+      {
+        title: 'Sovuq start',
+        body: 'Edge keshlar bo‘sh. Hit ratio va origin yuki grafiklarini kuzating.',
+        state: { sc: 'cold-start', play: true },
+        question: {
+          kind: 'quiz',
+          question: 'Toshkentdagi foydalanuvchi uchun hit va miss orasidagi farq nimaga bog‘liq?',
+          options: ['Obyekt hajmiga', 'Edge’dan origin’gacha masofaga (RTT) va origin javob vaqtiga', 'TTL qiymatiga', 'Foydalanuvchilar soniga'],
+          answer: 1,
+          explain: 'Hit mahalliy edge’dan (~15 ms). Miss’da edge Frankfurtdagi origin’ga boradi: +RTT va origin’ning o‘z vaqti.',
+        },
+      },
+      {
+        title: 'Origin shield',
+        body: 'Avval shield’siz, keyin shield bilan sovuq start. Origin yuki cho‘qqilarini solishtiring.',
+        state: { sc: 'shield' },
+        question: {
+          kind: 'what-if',
+          question: '4 mintaqa, yangi obyekt hamma joyda so‘ralmoqda. Shield yoqilgan bo‘lsa origin’ga necha so‘rov boradi?',
+          options: ['4 ta — har mintaqadan bittadan', '1 ta — qolganlari shield’dan oladi', '0 — CDN o‘zi yaratadi', 'Har bir foydalanuvchi so‘rovi'],
+          answer: 1,
+          explain: 'Edge’lar origin o‘rniga shield’dan so‘raydi. Shield bitta miss’ni origin’ga yuboradi, qolgan edge’lar uning keshidan yoki kutayotgan so‘rovidan oladi.',
+        },
+      },
+      {
+        title: 'Purge',
+        body: 'To‘liq purge barcha keshlarni bir vaqtda bo‘shatadi.',
+        state: { sc: 'purge' },
+        question: {
+          kind: 'quiz',
+          question: 'Har deploy’da purge qilmaslik uchun nima qilish kerak?',
+          options: ['TTL’ni 0 qilish', 'Fayl nomiga versiya yoki hash qo‘shish (app.3f2a.js)', 'no-store qo‘yish', 'Shield’ni o‘chirish'],
+          answer: 1,
+          explain: 'Yangi versiya — yangi URL: eski kesh o‘zi eskiradi, yangi fayl darhol yuklanadi. Statik fayllarga uzun TTL qo‘yish mumkin.',
+        },
+      },
+      {
+        title: 'Noto‘g‘ri sarlavha',
+        body: 'Cache-Control: no-store bo‘lsa CDN hech narsa keshlamaydi.',
+        state: { sc: 'no-store' },
+      },
+      {
+        title: 'Virusli kontent',
+        body: 'Bitta obyekt so‘rovlarning yarmini oldi. Origin’ga nechta so‘rov borganini ko‘ring.',
+        state: { sc: 'viral' },
+      },
+    ],
+  },
 ]
 
 export function lessonsFor(vizId: string): Lesson[] {
