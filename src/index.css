@@ -87,6 +87,10 @@ body {
   --chart-grid: #e5e7eb;
   --chart-text: #64748b;
   --chart-surface: #ffffff;
+  /* Foizliklar (p50/p95/p99): bitta rang, och → to'q (ordinal ramp, validatordan o'tgan) */
+  --pct-50: #84b9f3;
+  --pct-95: #257de0;
+  --pct-99: #0f4a96;
 }
 .dark {
   --series-1: #338ced;
@@ -96,6 +100,9 @@ body {
   --chart-grid: #1e293b;
   --chart-text: #94a3b8;
   --chart-surface: #0f172a;
+  --pct-50: #1757ac;
+  --pct-95: #338ced;
+  --pct-99: #9dc8f7;
 }
 
 @layer base {

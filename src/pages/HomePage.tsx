@@ -1,5 +1,5 @@
 import { Link } from 'react-router'
-import { byCategory, CATEGORY_LABELS, type VisualisationCategory } from '@/catalog/catalog'
+import { byCategory, CATEGORY_LABELS, isAvailable, type VisualisationCategory } from '@/catalog/catalog'
 import { LESSONS } from '@/learn/lessons'
 import { LessonCard } from '@/pages/LearnPage'
 import { HeroIllustration } from '@/pages/HeroIllustration'
@@ -25,8 +25,9 @@ function SeeAll({ to }: { to: string }) {
 }
 
 export function HomePage() {
-  const systems = byCategory('system').length
-  const code = byCategory('code').length
+  const systems = byCategory('system').filter(isAvailable).length
+  const code = byCategory('code').filter(isAvailable).length
+  const planned = byCategory('system').filter((v) => !isAvailable(v)).length
   return (
     <div className="mx-auto max-w-6xl">
       <section className="relative mb-12 overflow-hidden rounded-2xl border border-slate-200/80 bg-white px-6 py-10 shadow-card sm:px-10 sm:py-12 dark:border-slate-800 dark:bg-slate-900/70 dark:shadow-none">
@@ -94,10 +95,20 @@ export function HomePage() {
         <section key={category} className="mb-12">
           <SectionHeader title={CATEGORY_LABELS[category]} action={<SeeAll to={to} />} />
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            {byCategory(category).map((v) => (
-              <VisualisationCard key={v.id} viz={v} />
-            ))}
+            {byCategory(category)
+              .filter(isAvailable)
+              .map((v) => (
+                <VisualisationCard key={v.id} viz={v} />
+              ))}
           </div>
+          {category === 'system' && planned > 0 && (
+            <p className="mt-4 text-sm text-slate-500 dark:text-slate-400">
+              Yana {planned} ta simulyatsiya rejada: Nginx, PostgreSQL, Raft, Kubernetes va boshqalar.{' '}
+              <Link to={to} className="font-medium text-sky-700 hover:text-sky-900 dark:text-sky-400 dark:hover:text-sky-300">
+                Ro‘yxatni ko‘rish
+              </Link>
+            </p>
+          )}
         </section>
       ))}
     </div>

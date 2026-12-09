@@ -60,6 +60,7 @@ va foizlik (percentile) metrikalar. Ularni bir marta yozamiz.
   guruhlaydi. 12–24-qadamlar katalogga `planned` holatida qo'shiladi ("Rejada" belgisi).
 - **Qabul mezonlari:** to'plam uchun testlar (percentile hisobi, timeout, navbat to'lishi);
   mavjud vizualizatsiyalar o'zgarmay ishlaydi; bosh sahifada yangi bo'limlar va "Rejada" kartalar.
+- **Holat:** tayyor, batafsil: [SIM_KIT.md](SIM_KIT.md).
 
 ## 12-qadam. Nginx / load balancer — `/viz/load-balancer`
 
