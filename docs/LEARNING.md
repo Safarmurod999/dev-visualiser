@@ -20,6 +20,7 @@ id'lari haqiqatan mavjudligini, to'g'ri javob indeksi chegarada ekanini tekshira
 | --- | --- |
 | kafka, rabbitmq, redis, queue-demo, load-balancer, resilience, rate-limiter | `{ sc: 'ssenariy-id', play?: true }` yoki to'liq: `{ sc, cfg, seed, in, t }` |
 | postgres-tx | `{ sc, iso?: 'read-committed' \| 'repeatable-read' \| 'serializable', order?: number[], t? }` |
+| btree | `{ sc, t? }` yoki o'z amallari: `{ sc: null, order, ops, t }` |
 | js-stepper, event-loop | `{ sample: 'namuna-id' }` yoki `{ code, t }` |
 | code-graph | `{ sample \| code, tab: 'flow' \| 'calls', graph?: 'funksiya-id' }` |
 

@@ -145,6 +145,7 @@ va foizlik (percentile) metrikalar. Ularni bir marta yozamiz.
   qidiruvi, past selektivlik (seq scan yutadi).
 - **Qabul mezonlari:** daraxt invariantlari testlarda (tartiblangan, barglar bir chuqurlikda,
   tugun to'lishi chegarasi); minglab tasodifiy insert'dan keyin barcha kalitlar topiladi.
+- **Holat:** tayyor (5 ssenariy, 4 qadamli dars), batafsil: [BTREE.md](BTREE.md).
 
 ## 17-qadam. Replikatsiya va failover — `/viz/replication`
 
