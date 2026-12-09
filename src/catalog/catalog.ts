@@ -225,7 +225,7 @@ export const VISUALISATIONS: VisualisationMeta[] = [
     summary:
       "Resolver, root, TLD va authoritative serverlar zanjiri, kesh va TTL.",
     category: 'system',
-    status: 'planned',
+    status: 'available',
     roadmapStep: 21,
     section: 'network',
     tags: ['dns', 'cache', 'ttl'],

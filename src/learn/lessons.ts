@@ -918,6 +918,62 @@ export const LESSONS: Lesson[] = [
       },
     ],
   },
+  {
+    id: 'dns-resolution',
+    vizId: 'dns',
+    title: 'DNS: nom qanday IP manzilga aylanadi',
+    summary: 'Resolver zanjiri, keshlar, TTL, CNAME va DNS o‘zgarishi nega darhol ko‘rinmasligi.',
+    level: 'boshlang‘ich',
+    minutes: 10,
+    steps: [
+      {
+        title: 'To‘liq zanjir',
+        body: 'Keshlar bo‘sh. Resolver root, TLD va authoritative serverlardan navbat bilan so‘raydi.',
+        state: { sc: 'cold', play: true },
+        question: {
+          kind: 'quiz',
+          question: 'Root server `www.example.uz` so‘roviga nima deb javob beradi?',
+          options: ['IP manzilni', '.uz zonasini boshqaradigan serverlar ro‘yxatini (referral)', 'NXDOMAIN', 'Hech narsa — so‘rov TLD’ga to‘g‘ridan-to‘g‘ri ketadi'],
+          answer: 1,
+          explain: 'Root faqat TLD serverlarini biladi. U javob o‘rniga “.uz ni a.dns.uz dan so‘rang” deydi — bu referral.',
+        },
+      },
+      {
+        title: 'Iliq kesh',
+        body: 'Resolver umumiy: boshqa klientlar so‘ragan nomlar keshda turadi.',
+        state: { sc: 'warm' },
+        question: {
+          kind: 'what-if',
+          question: 'Resolver `www.example.uz` ni 30 s oldin TTL 300 bilan keshlagan. OS keshiga qanday TTL yoziladi?',
+          options: ['300 s', '~270 s (qolgan vaqt)', '60 s', '0 — OS keshlamaydi'],
+          answer: 1,
+          explain: 'Resolver javobda qolgan TTL’ni beradi. Shuning uchun yozuv hamma joyda bir vaqtda eskiradi.',
+        },
+      },
+      {
+        title: 'TTL tugashi',
+        body: 'TTL 30 s. Vaqt o‘tishi bilan kesh jadvallaridagi chiziqlar qisqaradi.',
+        state: { sc: 'ttl-expiry' },
+      },
+      {
+        title: 'CNAME',
+        body: 'Taxallus boshqa zonaga olib boradi — resolver qidiruvni qaytadan boshlaydi.',
+        state: { sc: 'cname' },
+      },
+      {
+        title: 'DNS o‘zgarishi',
+        body: 'Admin IP’ni o‘zgartirdi, lekin foydalanuvchilar hali eski serverga bormoqda.',
+        state: { sc: 'change' },
+        question: {
+          kind: 'quiz',
+          question: 'Serverni ko‘chirishdan oldin nima qilish kerak?',
+          options: ['DNS keshlarini hammaga tozalatish', 'Avvaldan TTL’ni kamaytirib qo‘yish (masalan 60 s)', 'TTL’ni oshirish', 'Hech narsa — o‘zgarish darhol tarqaladi'],
+          answer: 1,
+          explain: 'Keshlar eski yozuvni TTL tugaguncha beradi. TTL’ni oldindan kamaytirsangiz, o‘tish oynasi qisqaradi.',
+        },
+      },
+    ],
+  },
 ]
 
 export function lessonsFor(vizId: string): Lesson[] {
