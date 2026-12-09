@@ -22,6 +22,25 @@ describe('routes', () => {
     expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('Apache Kafka')
   })
 
+  it('groups systems into sections and shows planned simulations', () => {
+    renderAt('/systems')
+    expect(screen.getByRole('heading', { name: 'Tarmoq' })).toBeInTheDocument()
+    expect(screen.getByRole('heading', { name: 'Infratuzilma' })).toBeInTheDocument()
+    expect(screen.getByRole('heading', { name: 'Nginx / load balancer' })).toBeInTheDocument()
+  })
+
+  it('shows a placeholder for a planned simulation', () => {
+    renderAt('/viz/raft')
+    expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('Raft consensus')
+    expect(screen.getByText(/19-qadamida/)).toBeInTheDocument()
+  })
+
+  it('keeps planned simulations off the home page', () => {
+    renderAt('/')
+    expect(screen.queryByRole('heading', { name: 'Raft consensus' })).not.toBeInTheDocument()
+    expect(screen.getByText(/ta simulyatsiya rejada/)).toBeInTheDocument()
+  })
+
   it('renders 404 for unknown visualisation', () => {
     renderAt('/viz/unknown')
     expect(screen.getByText('404')).toBeInTheDocument()

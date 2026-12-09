@@ -13,7 +13,9 @@ export function VisualisationCard({ viz }: { viz: VisualisationMeta }) {
   return (
     <Link
       to={`/viz/${viz.id}`}
-      className="card group flex flex-col p-5 transition hover:-translate-y-0.5 hover:border-sky-300 hover:shadow-md dark:hover:border-sky-500/40 dark:hover:bg-slate-900"
+      className={`card group flex flex-col p-5 transition hover:-translate-y-0.5 hover:border-sky-300 hover:shadow-md dark:hover:border-sky-500/40 dark:hover:bg-slate-900 ${
+        viz.status === 'planned' ? 'border-dashed bg-slate-50/60 shadow-none dark:bg-slate-900/30' : ''
+      }`}
     >
       <div className="mb-3 flex items-start justify-between gap-3">
         <span
