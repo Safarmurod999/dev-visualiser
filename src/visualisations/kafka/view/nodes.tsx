@@ -1,8 +1,8 @@
 import { Handle, Position, type NodeProps } from '@xyflow/react'
 import type { ReactNode } from 'react'
-import { brokerDiskBytes, groupLag, logEndOffset, type KafkaState, type PartitionState } from '../model'
+import { brokerDiskBytes, groupLag, LAG_CRITICAL, LAG_WARN, logEndOffset, type KafkaState, type PartitionState } from '../model'
 import { formatBytes, keyColor } from './colors'
-import { LAG_CRITICAL, LAG_WARN, LAYOUT } from './graph'
+import { LAYOUT } from './graph'
 import { isSelected, type Selection, type SelectFn } from './selection'
 
 interface Common {

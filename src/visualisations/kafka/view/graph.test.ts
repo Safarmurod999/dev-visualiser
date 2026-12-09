@@ -1,6 +1,7 @@
 import { SimulationEngine } from '@/engine'
 import { DEFAULT_KAFKA_CONFIG, groupDefaults, kafkaModel, producerDefaults } from '../model'
-import { buildGraph, LAG_WARN } from './graph'
+import { LAG_WARN } from '../model'
+import { buildGraph } from './graph'
 
 const make = (over = {}) => new SimulationEngine(kafkaModel, { ...DEFAULT_KAFKA_CONFIG, ...over }, { seed: 'g' })
 const graphOf = (e: ReturnType<typeof make>, playing = true) =>

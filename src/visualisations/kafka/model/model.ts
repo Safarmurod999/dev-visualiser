@@ -144,6 +144,17 @@ export const kafkaModel: SimulationModel<KafkaState, KafkaConfig, KafkaInput> = 
         ctx.log(input.slow ? `Broker ${b.id} sekinlashdi (tarmoq/disk)` : `Broker ${b.id} normal holatga qaytdi`, input.slow ? 'warn' : 'info')
         return
       }
+      case 'setTopic': {
+        const topic = s.topics[input.topic]
+        if (!topic) return
+        Object.assign(topic.config, input.patch)
+        ctx.log(`${input.topic}: ${describePatch(input.patch)}`)
+        return
+      }
+      case 'setCluster':
+        Object.assign(s.config, input.patch)
+        ctx.log(`Klaster: ${describePatch(input.patch)}`)
+        return
       case 'addPartitions': {
         const topic = s.topics[input.topic]
         if (!topic || input.count <= 0) return
