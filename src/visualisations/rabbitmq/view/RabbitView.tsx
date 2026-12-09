@@ -9,7 +9,9 @@ import { PlayerControls } from '@/player/PlayerControls'
 import { useEngine } from '@/player/useEngine'
 import { usePlayer } from '@/player/usePlayer'
 import { FlowEdge } from '@/visualisations/kafka/view/FlowEdge'
-import { rabbitModel, TICK_MS, TICKS_PER_SECOND, type RabbitState } from '../model'
+import { useVizAdapter } from '@/share/bridge'
+import { applyEngine, captureEngine } from '@/share/engineShare'
+import { DEFAULT_RABBIT_CONFIG, rabbitModel, TICK_MS, TICKS_PER_SECOND, type RabbitState } from '../model'
 import { RABBIT_SCENARIOS, type RabbitScenario } from '../presets'
 import { RabbitControls } from './Controls'
 import { buildRabbitGraph, type RabbitSelection } from './graph'
@@ -65,7 +67,7 @@ function DepthChart({ state }: { state: RabbitState }) {
 }
 
 export default function RabbitView() {
-  const [scenario, setScenario] = useState<RabbitScenario>(RABBIT_SCENARIOS[0])
+  const [scenario, setScenario] = useState<RabbitScenario | null>(RABBIT_SCENARIOS[0])
   const [engine] = useState(() => {
     const sc = RABBIT_SCENARIOS[0]
     const e = new SimulationEngine(rabbitModel, sc.config, { seed: sc.seed })
@@ -75,6 +77,8 @@ export default function RabbitView() {
   useEngine(engine)
   const player = usePlayer(engine, { ticksPerSecond: TICKS_PER_SECOND })
   const [selection, setSelection] = useState<RabbitSelection>(null)
+  /** ReactFlow har yuklashda qayta o'rnatiladi (fitView yangi topologiyaga). */
+  const [loads, setLoads] = useState(0)
 
   const load = useCallback(
     (sc: RabbitScenario) => {
@@ -82,9 +86,21 @@ export default function RabbitView() {
       engine.load(sc.config, sc.seed, sc.script)
       setScenario(sc)
       setSelection(null)
+      setLoads((n) => n + 1)
     },
     [engine, player],
   )
+
+  useVizAdapter({
+    capture: () => captureEngine(engine, scenario?.id ?? null),
+    apply: (d) => {
+      player.pause()
+      setScenario(applyEngine(engine, d, RABBIT_SCENARIOS, { config: DEFAULT_RABBIT_CONFIG, seed: 'rabbitmq' }))
+      setSelection(null)
+      setLoads((n) => n + 1)
+      if (d.play === true) player.play()
+    },
+  })
 
   const s = engine.state
   const graph = buildRabbitGraph(s, { selection, onSelect: setSelection }, player.playing)
@@ -96,11 +112,11 @@ export default function RabbitView() {
         {RABBIT_SCENARIOS.map((sc) => (
           <button
             key={sc.id}
-            aria-pressed={sc.id === scenario.id}
+            aria-pressed={sc.id === scenario?.id}
             title={sc.summary}
             onClick={() => load(sc)}
             className={`rounded-full border px-3 py-1 text-xs font-medium ${
-              sc.id === scenario.id
+              sc.id === scenario?.id
                 ? 'border-sky-600 bg-sky-600 text-white'
                 : 'border-slate-200 text-slate-700 hover:bg-slate-100 dark:border-slate-700 dark:text-slate-200 dark:hover:bg-slate-800'
             }`}
@@ -124,7 +140,7 @@ export default function RabbitView() {
       <div className="grid gap-4 xl:grid-cols-[1fr_320px]">
         <div className="h-[600px] overflow-hidden rounded-xl border border-slate-200 bg-slate-50 dark:border-slate-800 dark:bg-slate-950">
           <ReactFlow
-            key={scenario.id}
+            key={`${scenario?.id ?? 'custom'}-${loads}`}
             nodes={graph.nodes}
             edges={graph.edges}
             nodeTypes={rabbitNodeTypes}

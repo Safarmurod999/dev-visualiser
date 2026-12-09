@@ -1,6 +1,7 @@
 import { Background, Controls, ReactFlow, ReactFlowProvider, useReactFlow, type Edge, type Node } from '@xyflow/react'
 import '@xyflow/react/dist/style.css'
 import { useDeferredValue, useEffect, useMemo, useRef, useState } from 'react'
+import { useVizAdapter, resolveCode } from '@/share/bridge'
 import { CodeEditor } from '@/ui/CodeEditor'
 import { analyzeCode } from './analysis/analyze'
 import type { CodeAnalysis } from './analysis/types'
@@ -38,6 +39,7 @@ function FitOnChange({ token }: { token: string }) {
 
 export default function CodeGraph() {
   const [code, setCode] = useState(GRAPH_SAMPLES[0].code)
+  const [sampleId, setSampleId] = useState(GRAPH_SAMPLES[0].id)
   const deferred = useDeferredValue(code)
   const [lastGood, setLastGood] = useState<CodeAnalysis>(() => analyzeCode(GRAPH_SAMPLES[0].code))
   const current = useMemo(() => analyzeCode(deferred), [deferred])
@@ -62,6 +64,7 @@ export default function CodeGraph() {
   const loadSample = (id: string) => {
     const s = GRAPH_SAMPLES.find((x) => x.id === id)
     if (!s) return
+    setSampleId(s.id)
     setCode(s.code)
     setGraphId('main')
     setSelected(null)
@@ -93,6 +96,25 @@ export default function CodeGraph() {
     }
   }
 
+  useVizAdapter({
+    capture: () => ({
+      ...(code === GRAPH_SAMPLES.find((x) => x.id === sampleId)?.code ? { sample: sampleId } : { code }),
+      tab,
+      graph: graphId,
+    }),
+    apply: (d) => {
+      const r = resolveCode(d, GRAPH_SAMPLES)
+      if (r) {
+        setCode(r.code)
+        setSampleId(r.sampleId ?? '')
+      }
+      setTab(d.tab === 'calls' ? 'calls' : 'flow')
+      setGraphId(typeof d.graph === 'string' ? d.graph : 'main')
+      setSelected(null)
+      setHighlight(null)
+    },
+  })
+
   const fitToken = `${tab}:${flow?.id}:${showExternal}:${deferred.length}:${elements.nodes.length}`
 
   return (
@@ -103,9 +125,10 @@ export default function CodeGraph() {
           <select
             aria-label="Namuna"
             className="rounded-md border border-slate-200 bg-white px-2 py-1.5 text-sm dark:border-slate-700 dark:bg-slate-900"
-            defaultValue={GRAPH_SAMPLES[0].id}
+            value={sampleId}
             onChange={(e) => loadSample(e.target.value)}
           >
+            {sampleId === '' && <option value="">Ulashilgan kod</option>}
             {GRAPH_SAMPLES.map((s) => (
               <option key={s.id} value={s.id}>
                 {s.title}

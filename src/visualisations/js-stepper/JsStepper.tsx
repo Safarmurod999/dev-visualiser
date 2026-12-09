@@ -1,5 +1,6 @@
 import { useMemo, useState } from 'react'
 import { PlayerControls } from '@/player/PlayerControls'
+import { resolveCode, sharedTick, useVizAdapter } from '@/share/bridge'
 import { useEngine } from '@/player/useEngine'
 import { usePlayer } from '@/player/usePlayer'
 import { CodeEditor } from '@/ui/CodeEditor'
@@ -16,6 +17,7 @@ const KIND_LABEL = { stmt: 'Qadam', call: 'Chaqiruv', return: 'Qaytish', error: 
 
 export default function JsStepper() {
   const [code, setCode] = useState(SAMPLES[0].code)
+  const [sampleId, setSampleId] = useState(SAMPLES[0].id)
   const [ranCode, setRanCode] = useState(SAMPLES[0].code)
   const [tp] = useState(() => new TracePlayer(interpret(SAMPLES[0].code)))
   useEngine(tp)
@@ -26,6 +28,18 @@ export default function JsStepper() {
     tp.load(interpret(source))
     setRanCode(source)
   }
+
+  useVizAdapter({
+    capture: () => (code === SAMPLES.find((x) => x.id === sampleId)?.code ? { sample: sampleId, t: tp.tick } : { code, t: tp.tick }),
+    apply: (d) => {
+      const r = resolveCode(d, SAMPLES)
+      if (!r) return
+      setCode(r.code)
+      setSampleId(r.sampleId ?? '')
+      run(r.code)
+      tp.seek(Math.min(sharedTick(d), tp.maxTick))
+    },
+  })
 
   const trace = tp.data
   const step = tp.current
@@ -44,12 +58,14 @@ export default function JsStepper() {
             onChange={(e) => {
               const s = SAMPLES.find((x) => x.id === e.target.value)
               if (!s) return
+              setSampleId(s.id)
               setCode(s.code)
               run(s.code)
             }}
-            defaultValue={SAMPLES[0].id}
+            value={sampleId}
             aria-label="Namuna"
           >
+            {sampleId === '' && <option value="">Ulashilgan kod</option>}
             {SAMPLES.map((s) => (
               <option key={s.id} value={s.id}>
                 {s.title}

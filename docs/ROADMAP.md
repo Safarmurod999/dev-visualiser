@@ -80,9 +80,9 @@ CodeMirror (kod muharriri), acorn (JS parser), Vitest (testlar).
 - **Natija:** dvigatel qayta ishlatilishi isbotlanadi, kontent boyiydi
 
 ## 10-qadam. O'rganish rejimi, ulashish va deploy
-- Yo'naltirilgan darslar (guided tour), kvizlar, "nima bo'ladi agar" savollari
-- Ssenariyni URL orqali ulashish (siqilgan holat linkda), PNG/GIF eksport
-- Vercel/Netlify'ga deploy, PWA (oflayn ishlash)
+- Yo'naltirilgan darslar (guided tour), kvizlar, "nima bo'ladi agar" savollari — tayyor: 6 ta dars, `/learn` sahifasi ([LEARNING.md](LEARNING.md))
+- Ssenariyni URL orqali ulashish (siqilgan holat linkda), PNG eksport — tayyor. GIF eksport keyinroqqa qoldirildi
+- Vercel/Netlify'ga deploy, PWA (oflayn ishlash) — sozlamalar va PWA tayyor, deploy qadamlari: [DEPLOY.md](DEPLOY.md)
 - **Natija:** ommaga tayyor MVP
 
 ---

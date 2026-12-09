@@ -4,6 +4,8 @@ import { EventLog } from '@/player/EventLog'
 import { PlayerControls } from '@/player/PlayerControls'
 import { useEngine } from '@/player/useEngine'
 import { usePlayer } from '@/player/usePlayer'
+import { useVizAdapter } from '@/share/bridge'
+import { applyEngine, captureEngine } from '@/share/engineShare'
 import { DEFAULT_QUEUE_CONFIG, queueModel, type QueueState } from './model'
 
 const card = 'rounded-xl border border-slate-200 bg-white p-4 dark:border-slate-800 dark:bg-slate-900'
@@ -12,6 +14,14 @@ export default function QueueDemo() {
   const [engine] = useState(() => new SimulationEngine(queueModel, DEFAULT_QUEUE_CONFIG, { seed: 'demo' }))
   useEngine(engine)
   const player = usePlayer(engine, { ticksPerSecond: 8 })
+  useVizAdapter({
+    capture: () => captureEngine(engine, null),
+    apply: (d) => {
+      player.pause()
+      applyEngine(engine, d, [], { config: DEFAULT_QUEUE_CONFIG, seed: 'demo' })
+      if (d.play === true) player.play()
+    },
+  })
   const s = engine.state
 
   return (

@@ -1,0 +1,362 @@
+import type { Lesson } from './types'
+
+/**
+ * Darslar ro'yxati. Har qadamdagi `state` vizualizatsiyaga ulashish havolasi bilan bir xil
+ * formatda yuklanadi (docs/LEARNING.md). Yangi dars qo'shish uchun shu massivga yozuv qo'shing.
+ */
+export const LESSONS: Lesson[] = [
+  {
+    id: 'kafka-basics',
+    vizId: 'kafka',
+    title: 'Kafka asoslari: partition, consumer group va lag',
+    summary: 'Xabar producer’dan consumer’gacha qanday yetadi va nega lag paydo bo‘ladi.',
+    level: 'boshlang‘ich',
+    minutes: 10,
+    steps: [
+      {
+        title: 'Sog‘lom klaster',
+        body:
+          'Producer xabarlarni **topic**’ka yozadi. Topic 6 ta **partition**’ga bo‘lingan, har biri 3 ta broker’da nusxalanadi.\n\n' +
+          '▶ tugmasini bosing va xabarlar oqimini kuzating. Partition’ni bossangiz, inspector LEO, high watermark va commit offset’ni ko‘rsatadi.',
+        state: { sc: 'healthy' },
+      },
+      {
+        title: 'Consumer group',
+        body:
+          'Bitta guruhdagi consumer’lar partition’larni **bo‘lishib oladi**: har partition’ni guruhda faqat bitta consumer o‘qiydi. ' +
+          'Shu sababli partition soni guruh parallelligining chegarasi.',
+        question: {
+          kind: 'quiz',
+          question: 'Topic’da 6 ta partition bor. Guruhga 8 ta consumer qo‘shilsa, nechtasi xabar o‘qiydi?',
+          options: ['8 tasi ham', '6 tasi, 2 tasi bo‘sh turadi', '4 tasi', 'Bittasi, qolganlari zaxira'],
+          answer: 1,
+          explain:
+            'Partition guruh ichida faqat bitta consumer’ga beriladi. 6 partition — ko‘pi bilan 6 ta faol consumer. “Consumer’lar partition’dan ko‘p” ssenariysida buni ko‘rasiz.',
+        },
+      },
+      {
+        title: 'Consumer lag',
+        body:
+          'Endi producer 150 msg/s yozadi, consumer’lar esa jami 75 msg/s o‘qiydi. **Lag** = high watermark − commit offset.\n\n' +
+          'O‘ynating va lag grafigini kuzating.',
+        state: { sc: 'consumer-lag' },
+        question: {
+          kind: 'what-if',
+          question: 'Nima bo‘ladi agar consumer’lar soni yozish tezligiga aynan tenglashtirilsa (150 = 150)?',
+          options: [
+            'Lag asta-sekin nolga tushadi',
+            'Lag o‘sishdan to‘xtaydi, lekin to‘plangani kamaymaydi',
+            'Lag yanada tez o‘sadi',
+            'Kafka eski xabarlarni o‘chirib, lag’ni nolga tushiradi',
+          ],
+          answer: 1,
+          explain:
+            'Kirish = chiqish bo‘lsa, lag o‘zgarmaydi. To‘plangan lag’ni yopish uchun o‘qish tezligi yozishdan ANCHA yuqori bo‘lishi kerak. 42-soniyadagi izohga qarang.',
+        },
+      },
+      {
+        title: 'Broker yiqilishi',
+        body:
+          'Broker 0 ikki partition’ning **leader**’i. 8-soniyada u yiqiladi: ISR’dagi boshqa replika leader bo‘ladi.\n\n' +
+          'Hodisalar logini va “ISR 2/3” belgilarini kuzating.',
+        state: { sc: 'broker-failure' },
+        question: {
+          kind: 'what-if',
+          question: 'RF=3, min.insync.replicas=2, acks=all. Nima bo‘ladi agar ikkinchi broker ham yiqilsa?',
+          options: [
+            'Hech narsa o‘zgarmaydi',
+            'acks=all yozuvlar rad etiladi (NotEnoughReplicas)',
+            'Xabarlar jimgina yo‘qoladi',
+            'Consumer’lar o‘qishni to‘xtatadi',
+          ],
+          answer: 1,
+          explain:
+            'ISR 1 ga tushadi, bu min.insync=2 dan kam. Kafka yozuvni rad etadi: ma’lumot yo‘qolmaydi, lekin mavjudlik pasayadi. “min.insync.replicas” ssenariysida buni ko‘rish mumkin.',
+        },
+      },
+      {
+        title: 'acks=1 va acks=all',
+        body:
+          'Ikki producer bir xil tezlikda yozadi, faqat **acks** sozlamasi farq qiladi. 10-soniyada leader yiqiladi.\n\n' +
+          '“Yo‘qolgan” hisoblagichini solishtiring.',
+        state: { sc: 'acks-durability' },
+        question: {
+          kind: 'quiz',
+          question: 'Qaysi producer tasdiqlangan (“OK” olgan) xabarlarni yo‘qotishi mumkin?',
+          options: ['acks=all', 'acks=1', 'Ikkalasi ham', 'Hech biri'],
+          answer: 1,
+          explain:
+            'acks=1 faqat leader’ni kutadi. Follower’lar yetib olmasdan leader yiqilsa, yangi leader’da bu xabarlar yo‘q. acks=all esa xato qaytaradi va producer qayta yuboradi.',
+        },
+      },
+    ],
+  },
+
+  {
+    id: 'rabbitmq-routing',
+    vizId: 'rabbitmq',
+    title: 'RabbitMQ: exchange turlari va dead-letter',
+    summary: 'Direct, fanout va topic yo‘naltirish, ack va DLQ.',
+    level: 'boshlang‘ich',
+    minutes: 8,
+    steps: [
+      {
+        title: 'Direct exchange',
+        body:
+          'Producer xabarni navbatga emas, **exchange**’ga yuboradi. Direct exchange routing key’ni binding bilan **aynan** solishtiradi.',
+        state: { sc: 'direct' },
+        question: {
+          kind: 'quiz',
+          question: '“order.refund” kalitli xabar uchun hech qanday binding yo‘q. Unga nima bo‘ladi?',
+          options: ['Hamma navbatga tushadi', 'Birinchi navbatga tushadi', 'Unroutable: tashlab yuboriladi', 'Producer’ga qaytadi va qayta yuboriladi'],
+          answer: 2,
+          explain: 'Mos binding bo‘lmasa, xabar hech qayerga bormaydi (mandatory flag’siz). Pastdagi “unroutable” hisoblagichiga qarang.',
+        },
+      },
+      {
+        title: 'Fanout: hammaga',
+        body: 'Fanout exchange routing key’ga qaramaydi: har xabar **barcha** bog‘langan navbatlarga nusxa bo‘lib tushadi.',
+        state: { sc: 'fanout' },
+      },
+      {
+        title: 'Topic: naqshlar',
+        body: '`*` — aynan bitta so‘z, `#` — nol yoki ko‘p so‘z. Kalit nuqtalar bilan ajratiladi.',
+        state: { sc: 'topic' },
+        question: {
+          kind: 'quiz',
+          question: '“db.slow.query” kalitli xabar qaysi binding’ga mos keladi?',
+          options: ['*.error', 'db.#', 'Ikkalasiga', 'Hech qaysiga'],
+          answer: 1,
+          explain: '“*.error” faqat ikki so‘zli, oxiri “error” bo‘lgan kalitlarga mos. “db.#” esa “db.” bilan boshlangan har qanday kalitga mos.',
+        },
+      },
+      {
+        title: 'Poison xabar',
+        body:
+          'Har doim xato beradigan xabar `nack(requeue=true)` bilan navbat boshiga qaytadi va yana shu consumer’ga keladi.',
+        state: { sc: 'poison-requeue' },
+        question: {
+          kind: 'what-if',
+          question: 'Nima bo‘ladi agar requeue o‘chirilib, navbatga DLQ ulansa?',
+          options: [
+            'Xabar abadiy aylanishda davom etadi',
+            'Xabar reject qilinib DLQ’ga ketadi, navbat yana harakatlanadi',
+            'Consumer yiqiladi',
+            'Butun navbat tozalanadi',
+          ],
+          answer: 1,
+          explain: 'Reject qilingan xabar dead-letter exchange orqali DLQ’ga tushadi. Uni keyin alohida tekshirish mumkin, boshqa xabarlar esa tiqilmaydi.',
+        },
+      },
+      {
+        title: 'TTL va max-length',
+        body: 'Eskirgan (TTL) va navbatga sig‘magan (max-length) xabarlar ham DLQ’ga tushadi. Navbatdagi “→ DLQ” belgisini kuzating.',
+        state: { sc: 'ttl-dlq' },
+      },
+    ],
+  },
+
+  {
+    id: 'redis-cache',
+    vizId: 'redis',
+    title: 'Redis: kesh, eviction va stampede',
+    summary: 'Cache-aside, hit ratio, eviction siyosatlari va kesh bo‘shaganda DB’ga bosim.',
+    level: 'o‘rta',
+    minutes: 8,
+    steps: [
+      {
+        title: 'Cache-aside',
+        body:
+          'Ilova avval Redis’dan so‘raydi. **Miss** bo‘lsa — DB’dan o‘qiydi va natijani TTL bilan keshga yozadi.\n\n' +
+          'O‘ynating: hit ratio qanday o‘sishini kuzating.',
+        state: { sc: 'cache-aside' },
+        question: {
+          kind: 'quiz',
+          question: 'Keshga 200 kalitdan atigi 80 tasi sig‘adi. Nega hit ratio ~40% emas, ~75% atrofida?',
+          options: [
+            'Redis ma’lumotni siqadi',
+            'So‘rovlar Zipf taqsimotida: oz sonli issiq kalitlar ko‘p so‘raladi',
+            'DB ham keshlaydi',
+            'TTL hit ratio’ni oshiradi',
+          ],
+          answer: 1,
+          explain: 'Trafik notekis: eng ommabop kalitlar keshda qoladi va so‘rovlarning katta qismini ular oladi.',
+        },
+      },
+      {
+        title: 'Eviction siyosatlari',
+        body:
+          'Kesh atigi 30 kalit. To‘lganda Redis bir nechta tasodifiy kalitni olib, siyosat bo‘yicha bittasini o‘chiradi. ' +
+          'Ssenariy random → LRU → LFU ga o‘tadi.',
+        state: { sc: 'eviction-policies' },
+        question: {
+          kind: 'what-if',
+          question: 'Nima bo‘ladi agar siyosat noeviction bo‘lsa va xotira to‘lsa?',
+          options: ['Eng eski kalit o‘chadi', 'Yangi yozuvlar OOM xatosi bilan rad etiladi', 'Redis qayta ishga tushadi', 'TTL’lar qisqaradi'],
+          answer: 1,
+          explain: 'noeviction hech narsani o‘chirmaydi: yozish buyruqlari xato qaytaradi. “noeviction” ssenariysida buni ko‘rasiz.',
+        },
+      },
+      {
+        title: 'Cache stampede',
+        body: 'FLUSHALL’dan keyin kesh birdan bo‘shaydi: har so‘rov miss bo‘lib, DB’ga yuguradi. DB kechikishi grafigiga qarang.',
+        state: { sc: 'stampede' },
+        question: {
+          kind: 'quiz',
+          question: 'Stampede’ni kamaytirishning yaxshi usuli qaysi?',
+          options: [
+            'TTL’ni hamma kalitga bir xil qilish',
+            'Keshni tez-tez FLUSHALL qilish',
+            'Bitta kalitni faqat bitta so‘rov qayta yuklashi (lock) va TTL’ga jitter qo‘shish',
+            'DB’ni o‘chirib qo‘yish',
+          ],
+          answer: 2,
+          explain: 'Lock (single-flight) bir xil kalit uchun DB’ga bitta so‘rov yuboradi, jitter esa kalitlarning bir vaqtda eskirishining oldini oladi.',
+        },
+      },
+      {
+        title: 'Bir vaqtda tugaydigan TTL',
+        body: 'Hamma kalitga bir xil TTL berilsa, ular bir paytda eskiradi va DB’ga davriy “to‘lqinlar” keladi.',
+        state: { sc: 'synchronized-ttl' },
+      },
+    ],
+  },
+
+  {
+    id: 'event-loop-order',
+    vizId: 'event-loop',
+    title: 'Event loop: sync, microtask va macrotask',
+    summary: 'console.log’lar qaysi tartibda chiqadi va nega.',
+    level: 'boshlang‘ich',
+    minutes: 7,
+    steps: [
+      {
+        title: 'Asosiy tartib',
+        body:
+          'Avval sinxron kod to‘liq bajariladi. Keyin **barcha** microtask’lar (Promise.then), shundan so‘ng bitta macrotask (setTimeout).',
+        state: { sample: 'basics' },
+        question: {
+          kind: 'what-if',
+          question: 'Kodni bajarmasdan bashorat qiling: konsolda qaysi tartibda chiqadi?',
+          options: ['A, B, C, D', 'A, D, B, C', 'A, D, C, B', 'A, C, D, B'],
+          answer: 2,
+          explain: 'A va D sinxron. Keyin microtask navbati (C), eng oxirida taymer (B), garchi u 0ms bo‘lsa ham.',
+        },
+      },
+      {
+        title: 'Microtask’lar taymerdan oldin',
+        body: 'Microtask ichida yangi microtask qo‘shilsa, u ham **shu** navbat bo‘shaguncha bajariladi. Taymer kutib turadi.',
+        state: { sample: 'microtask-priority' },
+        question: {
+          kind: 'quiz',
+          question: '“timeout (0ms)” qachon chiqadi?',
+          options: ['Birinchi bo‘lib', '“then 1” dan keyin', 'Eng oxirida', 'Hech qachon'],
+          answer: 2,
+          explain: 'Macrotask faqat microtask navbati butunlay bo‘shagach olinadi. Hatto zanjirdagi “then 3” ham undan oldin.',
+        },
+      },
+      {
+        title: 'async / await',
+        body: '`await` funksiyani to‘xtatadi va qolgan qismini microtask sifatida keyinga qoldiradi. Call stack bo‘shaydi.',
+        state: { sample: 'async-await' },
+      },
+      {
+        title: 'Bloklovchi kod',
+        body: 'Sinxron og‘ir ish (500ms) stack’ni band qiladi. Shu vaqt ichida taymerlar ham, UI ham ishlamaydi.',
+        state: { sample: 'blocking' },
+        question: {
+          kind: 'what-if',
+          question: 'setTimeout(…, 0) callback’i qachon bajariladi?',
+          options: ['Darhol, 0ms keyin', 'Taxminan 500ms dan keyin, og‘ir ish tugagach', '300ms taymerdan keyin', 'Hech qachon'],
+          answer: 1,
+          explain: 'Taymer muddati o‘tgan bo‘lsa ham, callback stack bo‘shamaguncha bajarila olmaydi. Kechikish ≥ 0ms, aniq 0 emas.',
+        },
+      },
+    ],
+  },
+
+  {
+    id: 'js-memory',
+    vizId: 'js-stepper',
+    title: 'JavaScript: call stack, havolalar va closure',
+    summary: 'Rekursiya stack’da qanday ko‘rinadi, massiv havolalari va closure qanday ishlaydi.',
+    level: 'boshlang‘ich',
+    minutes: 8,
+    steps: [
+      {
+        title: 'Rekursiya va call stack',
+        body: 'Har `factorial(n)` chaqiruvi stack’ga yangi **frame** qo‘shadi. ▶ yoki “Keyingi chaqiruv” bilan kuzating.',
+        state: { sample: 'factorial' },
+        question: {
+          kind: 'quiz',
+          question: 'factorial(4) eng chuqur nuqtada stack’da nechta factorial frame bo‘ladi?',
+          options: ['1', '3', '4', '5'],
+          answer: 2,
+          explain: 'factorial(4) → (3) → (2) → (1). n ≤ 1 da rekursiya to‘xtaydi: jami 4 ta frame.',
+        },
+      },
+      {
+        title: 'Havolalar',
+        body: 'Massiv **heap**’da yashaydi. `const b = a` nusxa emas, o‘sha massivga ikkinchi strelka.',
+        state: { sample: 'references' },
+        question: {
+          kind: 'what-if',
+          question: '`b.push(4)` dan keyin `a` nimaga teng?',
+          options: ['[1, 2, 3]', '[1, 2, 3, 4]', '[4]', 'Xato beradi, chunki a — const'],
+          answer: 1,
+          explain: 'a va b bitta massivni ko‘rsatadi. const faqat o‘zgaruvchini qayta tayinlashni taqiqlaydi, massiv ichini emas.',
+        },
+      },
+      {
+        title: 'Closure',
+        body: '`increment` tashqi `count`’ni eslab qoladi: makeCounter tugagan bo‘lsa ham, uning muhiti (environment) heap’da yashayveradi.',
+        state: { sample: 'closure' },
+        question: {
+          kind: 'quiz',
+          question: 'Oxirgi console.log nima chiqaradi?',
+          options: ['0', '1', '3', 'undefined'],
+          answer: 2,
+          explain: 'counter() uch marta chaqirildi, har safar bir xil count oshdi: 1, 2, 3.',
+        },
+      },
+    ],
+  },
+
+  {
+    id: 'code-graph-flow',
+    vizId: 'code-graph',
+    title: 'Koddan diagramma: shartlar, sikllar va rekursiya',
+    summary: 'Flowchart va call graph orqali kod tuzilishini o‘qish.',
+    level: 'boshlang‘ich',
+    minutes: 5,
+    steps: [
+      {
+        title: 'If/else va sikl',
+        body:
+          'Romb — shart, undan “ha” va “yo‘q” chiqadi. Sikl oxiridan boshiga qaytuvchi **orqa strelka** bo‘ladi.\n\n' +
+          'Kod qatorini bossangiz, unga mos tugun yonadi.',
+        state: { sample: 'fizzbuzz', tab: 'flow' },
+      },
+      {
+        title: 'Call graph',
+        body: 'Call graph funksiyalar bir-birini qanday chaqirishini ko‘rsatadi. O‘zini chaqiruvchi funksiyada o‘ziga qaytuvchi strelka bo‘ladi.',
+        state: { sample: 'recursion', tab: 'calls' },
+        question: {
+          kind: 'quiz',
+          question: 'Call graph’da fib tuguni o‘ziga strelka bilan qaytadi. Bu nimani bildiradi?',
+          options: ['Cheksiz sikl', 'Rekursiya', 'Xato', 'Funksiya hech qachon chaqirilmaydi'],
+          answer: 1,
+          explain: 'Funksiya o‘z tanasida o‘zini chaqiradi — bu rekursiya. To‘xtash sharti (n < 2) bo‘lmasa, cheksiz bo‘lardi.',
+        },
+      },
+    ],
+  },
+]
+
+export function lessonsFor(vizId: string): Lesson[] {
+  return LESSONS.filter((l) => l.vizId === vizId)
+}
+
+export function getLesson(id: string): Lesson | undefined {
+  return LESSONS.find((l) => l.id === id)
+}
