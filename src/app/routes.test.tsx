@@ -133,6 +133,15 @@ describe('step 9 pages', () => {
     fireEvent.click(screen.getByRole('button', { name: 'Taqsimlangan limit: lokal hisoblagich' }))
     await waitFor(() => expect(screen.getByText('Hisoblagich')).toBeInTheDocument())
   })
+
+  it('postgres-tx renders the sequence and switches isolation', async () => {
+    renderAt('/viz/postgres-tx')
+    expect(await screen.findByRole('region', { name: 'Ketma-ketlik diagrammasi' })).toBeInTheDocument()
+    fireEvent.click(screen.getByRole('radio', { name: 'Serializable' }))
+    await waitFor(() => expect(screen.getByRole('radio', { name: 'Serializable' })).toHaveAttribute('aria-checked', 'true'))
+    fireEvent.click(screen.getByRole('button', { name: '2-qadamni yuqoriga' }))
+    await waitFor(() => expect(screen.getByRole('button', { name: 'Asl tartib' })).toBeInTheDocument())
+  })
 })
 
 describe('learning and sharing', () => {

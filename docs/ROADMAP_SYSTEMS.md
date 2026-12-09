@@ -132,6 +132,7 @@ va foizlik (percentile) metrikalar. Ularni bir marta yozamiz.
   deadlock, uzun tranzaksiya VACUUM'ni to'xtatadi.
 - **Qabul mezonlari:** har anomaliya uchun test: kerakli darajada paydo bo'ladi, yuqori darajada
   yo'q; deadlock aniqlanadi va bitta tranzaksiya bekor qilinadi.
+- **Holat:** tayyor (8 ssenariy, 4 qadamli dars), batafsil: [POSTGRES_TX.md](POSTGRES_TX.md).
 
 ## 16-qadam. PostgreSQL B-tree indeks — `/viz/btree`
 
