@@ -2,15 +2,76 @@
 
 @custom-variant dark (&:where(.dark, .dark *));
 
+/* --- Shriftlar: faqat latin va latin-ext (o'zbek lotin alifbosi uchun yetarli), PWA keshi kichik qoladi --- */
+@font-face {
+  font-family: 'Inter Variable';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 900;
+  src: url('@fontsource-variable/inter/files/inter-latin-wght-normal.woff2') format('woff2-variations');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329,
+    U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Inter Variable';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 900;
+  src: url('@fontsource-variable/inter/files/inter-latin-ext-wght-normal.woff2') format('woff2-variations');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+1E00-1E9F, U+20A0-20C0, U+2C60-2C7F,
+    U+A720-A7FF;
+}
+@font-face {
+  font-family: 'JetBrains Mono Variable';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 800;
+  src: url('@fontsource-variable/jetbrains-mono/files/jetbrains-mono-latin-wght-normal.woff2') format('woff2-variations');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+2191, U+2193,
+    U+2212, U+FEFF, U+FFFD;
+}
+
 @theme {
-  --font-sans: 'Inter', ui-sans-serif, system-ui, sans-serif;
-  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+  --font-sans: 'Inter Variable', 'Inter', ui-sans-serif, system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono Variable', 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+  --shadow-xs: 0 1px 2px 0 rgb(15 23 42 / 0.05);
+  --shadow-card: 0 1px 2px 0 rgb(15 23 42 / 0.04), 0 1px 3px 0 rgb(15 23 42 / 0.06);
+  --shadow-pop: 0 10px 30px -8px rgb(15 23 42 / 0.25), 0 2px 6px -2px rgb(15 23 42 / 0.12);
+  --animate-pop-in: pop-in 0.12s ease-out;
+  --animate-fade-in: fade-in 0.2s ease-out;
+
+  @keyframes pop-in {
+    from {
+      opacity: 0;
+      transform: translateY(-4px) scale(0.98);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+  @keyframes fade-in {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
 }
 
 html,
 body,
 #root {
   height: 100%;
+}
+
+html {
+  color-scheme: light;
+  font-feature-settings: 'cv11', 'ss01';
+}
+html.dark {
+  color-scheme: dark;
 }
 
 body {
@@ -35,4 +96,173 @@ body {
   --chart-grid: #1e293b;
   --chart-text: #94a3b8;
   --chart-surface: #0f172a;
+}
+
+@layer base {
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-sky-500;
+  }
+  ::selection {
+    @apply bg-sky-200 text-slate-900 dark:bg-sky-800 dark:text-white;
+  }
+  button:not(:disabled),
+  [role='button']:not([aria-disabled='true']) {
+    cursor: pointer;
+  }
+
+  /* Ingichka, mavzuga mos scrollbar */
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: var(--color-slate-300) transparent;
+  }
+  .dark * {
+    scrollbar-color: var(--color-slate-700) transparent;
+  }
+
+  /* Range slider: brauzer standart ko'rinishi o'rniga yagona uslub */
+  input[type='range'] {
+    @apply h-4 cursor-pointer appearance-none bg-transparent;
+  }
+  input[type='range'] {
+    --track: var(--color-slate-200);
+    --fill: var(--color-sky-500);
+  }
+  .dark input[type='range'] {
+    --track: var(--color-slate-700);
+    --fill: var(--color-sky-400);
+  }
+  input[type='range']::-webkit-slider-runnable-track {
+    @apply h-1.5 rounded-full;
+    background: linear-gradient(to right, var(--fill) var(--progress, 0%), var(--track) var(--progress, 0%));
+  }
+  input[type='range']::-moz-range-track {
+    @apply h-1.5 rounded-full bg-slate-200 dark:bg-slate-700;
+  }
+  input[type='range']::-moz-range-progress {
+    @apply h-1.5 rounded-full bg-sky-500;
+  }
+  input[type='range']::-webkit-slider-thumb {
+    @apply -mt-[5px] h-4 w-4 appearance-none rounded-full border-2 border-sky-500 bg-white shadow-xs transition-transform dark:bg-slate-900;
+  }
+  input[type='range']::-moz-range-thumb {
+    @apply h-3 w-3 rounded-full border-2 border-sky-500 bg-white shadow-xs dark:bg-slate-900;
+  }
+  input[type='range']:hover::-webkit-slider-thumb {
+    @apply scale-110;
+  }
+  input[type='range']:focus-visible {
+    @apply outline-none;
+  }
+  input[type='range']:focus-visible::-webkit-slider-thumb {
+    @apply ring-4 ring-sky-500/25;
+  }
+  input[type='range']:disabled {
+    @apply cursor-not-allowed opacity-50;
+  }
+
+  input[type='checkbox'],
+  input[type='radio'] {
+    @apply accent-sky-600;
+  }
+}
+
+@layer components {
+  /* --- Tugmalar --- */
+  .btn {
+    @apply inline-flex h-8 shrink-0 items-center justify-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3 text-sm font-medium whitespace-nowrap text-slate-700 shadow-xs transition-colors select-none;
+    @apply hover:border-slate-300 hover:bg-slate-50 hover:text-slate-900 active:bg-slate-100;
+    @apply disabled:pointer-events-none disabled:opacity-40;
+    @apply dark:border-slate-700/80 dark:bg-slate-900 dark:text-slate-200 dark:hover:border-slate-600 dark:hover:bg-slate-800 dark:hover:text-white dark:active:bg-slate-700;
+  }
+  .btn-sm {
+    @apply h-7 gap-1 rounded-md px-2 text-xs;
+  }
+  .btn-xs {
+    @apply h-6 gap-1 rounded-md px-1.5 text-xs;
+  }
+  .btn-icon {
+    @apply w-8 px-0;
+  }
+  .btn-sm.btn-icon {
+    @apply w-7;
+  }
+  .btn-xs.btn-icon {
+    @apply w-6;
+  }
+  .btn-primary {
+    @apply border-sky-600 bg-sky-600 text-white hover:border-sky-700 hover:bg-sky-700 hover:text-white active:bg-sky-800;
+    @apply dark:border-sky-500 dark:bg-sky-500 dark:text-slate-950 dark:hover:border-sky-400 dark:hover:bg-sky-400 dark:hover:text-slate-950;
+  }
+  .btn-ghost {
+    @apply border-transparent bg-transparent shadow-none hover:border-transparent hover:bg-slate-100 dark:border-transparent dark:bg-transparent dark:hover:border-transparent dark:hover:bg-slate-800;
+  }
+  .btn-danger {
+    @apply text-rose-700 hover:border-rose-300 hover:bg-rose-50 hover:text-rose-800 dark:text-rose-300 dark:hover:border-rose-800 dark:hover:bg-rose-950/50 dark:hover:text-rose-200;
+  }
+
+  /* --- Yuzalar --- */
+  .card {
+    @apply rounded-xl border border-slate-200/80 bg-white shadow-card dark:border-slate-800 dark:bg-slate-900/70 dark:shadow-none;
+  }
+  .surface-muted {
+    @apply bg-slate-50 dark:bg-slate-950/60;
+  }
+
+  /* --- Maydonlar --- */
+  .field {
+    @apply h-8 rounded-lg border border-slate-200 bg-white px-2.5 text-sm text-slate-800 shadow-xs transition-colors placeholder:text-slate-400;
+    @apply hover:border-slate-300 focus:border-sky-500 focus:ring-3 focus:ring-sky-500/20 focus:outline-none;
+    @apply dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100 dark:hover:border-slate-600 dark:focus:border-sky-400;
+  }
+
+  /* --- Chip / segment --- */
+  .chip {
+    @apply inline-flex items-center gap-1 rounded-full border border-slate-200 bg-white px-3 py-1 text-xs font-medium text-slate-600 transition-colors;
+    @apply hover:border-slate-300 hover:text-slate-900 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-300 dark:hover:border-slate-600 dark:hover:text-white;
+  }
+  .chip[aria-pressed='true'],
+  .chip[aria-selected='true'],
+  .chip-active {
+    @apply border-sky-600 bg-sky-600 text-white hover:border-sky-600 hover:text-white dark:border-sky-500 dark:bg-sky-500 dark:text-slate-950 dark:hover:text-slate-950;
+  }
+  .segmented {
+    @apply inline-flex rounded-lg border border-slate-200 bg-slate-100 p-0.5 dark:border-slate-800 dark:bg-slate-950;
+  }
+  .segmented > button {
+    @apply rounded-md px-3 py-1 text-xs font-medium text-slate-500 transition-colors hover:text-slate-900 dark:text-slate-400 dark:hover:text-white;
+  }
+  .segmented > button[aria-selected='true'],
+  .segmented > button[aria-pressed='true'] {
+    @apply bg-white text-slate-900 shadow-xs dark:bg-slate-800 dark:text-white;
+  }
+
+  .kbd {
+    @apply rounded border border-slate-200 bg-slate-50 px-1 font-mono text-[10px] text-slate-500 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-400;
+  }
+
+  .eyebrow {
+    @apply text-[11px] font-semibold tracking-wider text-slate-500 uppercase dark:text-slate-400;
+  }
+}
+
+/* --- React Flow: mavzuga moslash --- */
+.react-flow {
+  --xy-background-color: transparent;
+  --xy-background-pattern-dots-color-default: var(--color-slate-300);
+  --xy-controls-button-background-color-default: #fff;
+  --xy-controls-button-background-color-hover-default: var(--color-slate-100);
+  --xy-controls-button-border-color-default: var(--color-slate-200);
+  --xy-controls-button-color-default: var(--color-slate-600);
+}
+.dark .react-flow {
+  --xy-background-color: transparent;
+  --xy-background-pattern-dots-color-default: var(--color-slate-800);
+  --xy-controls-button-background-color-default: var(--color-slate-900);
+  --xy-controls-button-background-color-hover-default: var(--color-slate-800);
+  --xy-controls-button-border-color-default: var(--color-slate-700);
+  --xy-controls-button-color-default: var(--color-slate-300);
+  --xy-controls-box-shadow-default: none;
+}
+.react-flow__controls {
+  @apply overflow-hidden rounded-lg border border-slate-200 shadow-card dark:border-slate-700;
 }

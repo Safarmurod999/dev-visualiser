@@ -18,12 +18,11 @@ import { buildRabbitGraph, type RabbitSelection } from './graph'
 import { rabbitNodeTypes } from './nodeTypes'
 
 const edgeTypes = { flow: FlowEdge }
-const card = 'rounded-xl border border-slate-200 bg-white dark:border-slate-800 dark:bg-slate-900'
 const AXIS = { stroke: 'var(--chart-grid)', tick: { fill: 'var(--chart-text)', fontSize: 11 }, tickLine: false } as const
 
 function Stat({ label, value, tone = '' }: { label: string; value: string | number; tone?: string }) {
   return (
-    <div className={`${card} px-3 py-2`}>
+    <div className={`card px-3 py-2`}>
       <div className="text-[11px] text-slate-500">{label}</div>
       <div className={`font-mono text-lg font-semibold tabular-nums ${tone}`}>{value}</div>
     </div>
@@ -40,7 +39,7 @@ function DepthChart({ state }: { state: RabbitState }) {
   const names = state.config.queues.map((q) => q.name)
   const data = state.history.filter((_, i, arr) => (arr.length - 1 - i) % 2 === 0).map((p) => ({ t: (p.tick * TICK_MS) / 1000, ...p.depth }))
   return (
-    <figure className={`${card} p-4`}>
+    <figure className={`card p-4`}>
       <figcaption className="mb-2 text-sm font-semibold">
         Navbat uzunligi (ready) <span className="ml-2 text-xs font-normal text-slate-500">oxirgi 60 s</span>
       </figcaption>
@@ -115,11 +114,7 @@ export default function RabbitView() {
             aria-pressed={sc.id === scenario?.id}
             title={sc.summary}
             onClick={() => load(sc)}
-            className={`rounded-full border px-3 py-1 text-xs font-medium ${
-              sc.id === scenario?.id
-                ? 'border-sky-600 bg-sky-600 text-white'
-                : 'border-slate-200 text-slate-700 hover:bg-slate-100 dark:border-slate-700 dark:text-slate-200 dark:hover:bg-slate-800'
-            }`}
+            className="chip"
           >
             {sc.title}
           </button>
@@ -138,7 +133,7 @@ export default function RabbitView() {
       </div>
 
       <div className="grid gap-4 xl:grid-cols-[1fr_320px]">
-        <div className="h-[600px] overflow-hidden rounded-xl border border-slate-200 bg-slate-50 dark:border-slate-800 dark:bg-slate-950">
+        <div className="h-[600px] overflow-hidden rounded-xl border border-slate-200/80 bg-slate-50/60 shadow-card dark:border-slate-800 dark:bg-slate-900/30 dark:shadow-none">
           <ReactFlow
             key={`${scenario?.id ?? 'custom'}-${loads}`}
             nodes={graph.nodes}
@@ -164,7 +159,7 @@ export default function RabbitView() {
 
       <div className="grid gap-4 lg:grid-cols-2">
         <DepthChart state={s} />
-        <div className={`${card} p-4`}>
+        <div className={`card p-4`}>
           <h3 className="mb-2 text-sm font-semibold">Hodisalar</h3>
           <EventLog entries={engine.log} limit={40} />
         </div>

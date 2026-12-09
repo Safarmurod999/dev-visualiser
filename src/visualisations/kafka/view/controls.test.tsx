@@ -19,7 +19,8 @@ describe('ControlPanel', () => {
   it('changes acks via select', () => {
     const e = make()
     render(<ControlPanel engine={e} />)
-    fireEvent.change(screen.getByRole('combobox', { name: 'Tasdiqlash' }), { target: { value: '1' } })
+    fireEvent.click(screen.getByRole('combobox', { name: 'Tasdiqlash' }))
+    fireEvent.click(screen.getByRole('option', { name: 'acks=1' }))
     expect(e.state.producers['producer-1'].config.acks).toBe(1)
   })
 

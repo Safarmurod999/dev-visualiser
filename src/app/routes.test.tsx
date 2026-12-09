@@ -60,8 +60,8 @@ describe('js stepper page', () => {
 describe('code graph page', () => {
   it('renders the flowchart, function chips and the call graph tab', async () => {
     renderAt('/viz/code-graph')
-    const select = await screen.findByLabelText('Namuna')
-    fireEvent.change(select, { target: { value: 'binary-search' } })
+    fireEvent.click(await screen.findByRole('combobox', { name: 'Namuna' }))
+    fireEvent.click(screen.getByRole('option', { name: 'Ikkilik qidiruv (while, return)' }))
     expect(await screen.findByRole('button', { name: 'ƒ binarySearch' })).toBeInTheDocument()
     fireEvent.click(screen.getByRole('tab', { name: 'Call graph' }))
     expect(screen.getByRole('tab', { name: 'Call graph' })).toHaveAttribute('aria-selected', 'true')
@@ -81,9 +81,9 @@ describe('step 9 pages', () => {
   it('rabbitmq renders scenarios and controls', async () => {
     renderAt('/viz/rabbitmq')
     expect(await screen.findByRole('button', { name: /Topic: naqsh/ })).toBeInTheDocument()
-    expect(screen.getByRole('combobox', { name: 'Turi' })).toHaveValue('direct')
+    expect(screen.getByRole('combobox', { name: 'Turi' })).toHaveAttribute('data-value', 'direct')
     fireEvent.click(screen.getByRole('button', { name: /Topic: naqsh/ }))
-    expect(screen.getByRole('combobox', { name: 'Turi' })).toHaveValue('topic')
+    expect(screen.getByRole('combobox', { name: 'Turi' })).toHaveAttribute('data-value', 'topic')
   })
 
   it('redis renders the keyspace and charts', async () => {
@@ -126,7 +126,7 @@ describe('learning and sharing', () => {
     window.location.hash = `#s=${await encodeShare('js-stepper', { code, t: 2 })}`
     renderAt('/viz/js-stepper')
     expect(await screen.findByText('Ulashilgan holat yuklandi.')).toBeInTheDocument()
-    expect(screen.getByLabelText('Namuna')).toHaveValue('')
+    expect(screen.getByRole('combobox', { name: 'Namuna' })).toHaveTextContent('Ulashilgan kod')
     expect(screen.getByText(/^2 \/ \d+ qadam$/)).toBeInTheDocument()
   })
 

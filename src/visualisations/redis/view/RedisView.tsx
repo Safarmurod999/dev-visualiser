@@ -12,8 +12,6 @@ import { applyEngine, captureEngine } from '@/share/engineShare'
 import { DEFAULT_REDIS_CONFIG, dbLatencyTicks, hitRatio, redisModel, TICK_MS, TICKS_PER_SECOND, type EvictionPolicy, type RedisInput, type RedisState } from '../model'
 import { REDIS_SCENARIOS, type RedisScenario } from '../presets'
 
-const card = 'rounded-xl border border-slate-200 bg-white dark:border-slate-800 dark:bg-slate-900'
-const smallBtn = 'rounded border border-slate-200 px-2 py-0.5 text-xs hover:bg-slate-100 dark:border-slate-700 dark:hover:bg-slate-800'
 const AXIS = { stroke: 'var(--chart-grid)', tick: { fill: 'var(--chart-text)', fontSize: 11 }, tickLine: false } as const
 const POLICIES: { value: EvictionPolicy; label: string }[] = [
   { value: 'allkeys-lru', label: 'allkeys-lru' },
@@ -25,7 +23,7 @@ const POLICIES: { value: EvictionPolicy; label: string }[] = [
 
 function Stat({ label, value, hint, tone = '' }: { label: string; value: ReactNode; hint?: string; tone?: string }) {
   return (
-    <div className={`${card} px-3 py-2`} title={hint}>
+    <div className={`card px-3 py-2`} title={hint}>
       <div className="text-[11px] text-slate-500">{label}</div>
       <div className={`font-mono text-lg font-semibold tabular-nums ${tone}`}>{value}</div>
     </div>
@@ -37,7 +35,7 @@ function Keyspace({ s }: { s: RedisState }) {
   const expired = new Set(s.expiredNow)
   const t = s.history[s.history.length - 1]?.tick ?? 0
   return (
-    <section className={`${card} p-4`}>
+    <section className={`card p-4`}>
       <header className="mb-2 flex flex-wrap items-baseline gap-x-3">
         <h3 className="text-sm font-semibold">Kalitlar ({s.config.keyspace})</h3>
         <span className="text-xs text-slate-500">chapda eng ko‘p so‘raladigan kalitlar</span>
@@ -97,7 +95,7 @@ function Keyspace({ s }: { s: RedisState }) {
 
 function Chart({ title, subtitle, data, dataKey, color, unit, domain }: { title: string; subtitle: string; data: object[]; dataKey: string; color: string; unit: string; domain?: [number, number] }) {
   return (
-    <figure className={`${card} p-4`}>
+    <figure className={`card p-4`}>
       <figcaption className="mb-2 text-sm font-semibold">
         {title} <span className="ml-2 text-xs font-normal text-slate-500">{subtitle}</span>
       </figcaption>
@@ -180,11 +178,7 @@ export default function RedisView() {
             aria-pressed={sc.id === scenario?.id}
             title={sc.summary}
             onClick={() => load(sc)}
-            className={`rounded-full border px-3 py-1 text-xs font-medium ${
-              sc.id === scenario?.id
-                ? 'border-sky-600 bg-sky-600 text-white'
-                : 'border-slate-200 text-slate-700 hover:bg-slate-100 dark:border-slate-700 dark:text-slate-200 dark:hover:bg-slate-800'
-            }`}
+            className="chip"
           >
             {sc.title}
           </button>
@@ -252,18 +246,18 @@ export default function RedisView() {
           </Panel>
           <Panel title="Chaos">
             <div className="flex flex-wrap gap-2">
-              <button className={smallBtn} onClick={() => send({ type: 'flushAll' })}>
+              <button className="btn btn-xs" onClick={() => send({ type: 'flushAll' })}>
                 FLUSHALL
               </button>
-              <button className={smallBtn} onClick={() => send({ type: 'hotKey', key: 150, seconds: 15 })}>
+              <button className="btn btn-xs" onClick={() => send({ type: 'hotKey', key: 150, seconds: 15 })}>
                 Hot key (#150, 15s)
               </button>
-              <button className={smallBtn} onClick={() => send({ type: 'warmup' })}>
+              <button className="btn btn-xs" onClick={() => send({ type: 'warmup' })}>
                 Keshni isitish
               </button>
             </div>
           </Panel>
-          <div className={`${card} p-3`}>
+          <div className={`card p-3`}>
             <h3 className="mb-2 text-sm font-semibold">Hodisalar</h3>
             <EventLog entries={engine.log} limit={30} />
           </div>

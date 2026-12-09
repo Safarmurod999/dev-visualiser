@@ -2,11 +2,10 @@ import type { SimulationEngine } from '@/engine'
 import { Panel, Select, Slider, Stepper } from '@/ui/controls'
 import { queueUnacked, type AckMode, type ExchangeType, type RabbitConfig, type RabbitInput, type RabbitState } from '../model'
 import type { RabbitSelection } from './graph'
+import { SelectBox } from '@/ui/Select'
 
 type Engine = SimulationEngine<RabbitState, RabbitConfig, RabbitInput>
 
-const smallBtn =
-  'rounded border border-slate-200 px-2 py-0.5 text-xs hover:bg-slate-100 disabled:opacity-40 dark:border-slate-700 dark:hover:bg-slate-800'
 const EXCHANGES: { value: ExchangeType; label: string }[] = [
   { value: 'direct', label: 'direct — aniq kalit' },
   { value: 'fanout', label: 'fanout — hammaga' },
@@ -41,7 +40,7 @@ export function RabbitControls({ engine, selection, onSelect }: { engine: Engine
               key={p.routingKeys.join(',')}
               defaultValue={p.routingKeys.join(', ')}
               aria-label="Routing key’lar"
-              className="rounded-md border border-slate-200 bg-white px-2 py-1 font-mono dark:border-slate-700 dark:bg-slate-900"
+              className="field h-7 font-mono text-xs"
               onBlur={(e) => {
                 const keys = e.target.value.split(',').map((k) => k.trim()).filter(Boolean)
                 if (keys.length > 0 && keys.join(',') !== p.routingKeys.join(',')) send({ type: 'setProducer', name: p.name, patch: { routingKeys: keys } })
@@ -60,16 +59,13 @@ export function RabbitControls({ engine, selection, onSelect }: { engine: Engine
           }
           actions={
             s.config.queues.length > 1 && (
-              <select
+              <SelectBox
+                size="xs"
                 aria-label="Navbatni tanlash"
-                className="rounded border border-slate-200 bg-white px-1 py-0.5 text-xs dark:border-slate-700 dark:bg-slate-900"
                 value={q.setting.name}
-                onChange={(e) => onSelect({ kind: 'queue', name: e.target.value })}
-              >
-                {s.config.queues.map((x) => (
-                  <option key={x.name}>{x.name}</option>
-                ))}
-              </select>
+                options={s.config.queues.map((x) => ({ value: x.name, label: x.name }))}
+                onChange={(name) => onSelect({ kind: 'queue', name })}
+              />
             )
           }
         >
@@ -140,20 +136,20 @@ export function RabbitControls({ engine, selection, onSelect }: { engine: Engine
 
       <Panel title="Chaos">
         <div className="flex flex-wrap gap-2">
-          <button className={smallBtn} disabled={!consumer?.alive} onClick={() => consumer && send({ type: 'killConsumer', id: consumer.id })}>
+          <button className="btn btn-xs" disabled={!consumer?.alive} onClick={() => consumer && send({ type: 'killConsumer', id: consumer.id })}>
             {consumer ? `Consumer #${consumer.id} ni yiqitish` : 'Consumer’ni tanlang (grafda bosing)'}
           </button>
-          <button className={smallBtn} onClick={() => send({ type: 'burst', count: 200, key: null })}>
+          <button className="btn btn-xs" onClick={() => send({ type: 'burst', count: 200, key: null })}>
             Trafik portlashi (+200)
           </button>
           <button
-            className={smallBtn}
+            className="btn btn-xs"
             onClick={() => send({ type: 'poison', key: s.config.producers[0]?.routingKeys[0] ?? '' })}
             title="Qayta ishlash doim xato bilan tugaydigan xabar"
           >
             Poison xabar
           </button>
-          <button className={smallBtn} onClick={() => send({ type: 'purgeDlq' })}>
+          <button className="btn btn-xs" onClick={() => send({ type: 'purgeDlq' })}>
             DLQ ro‘yxatini tozalash
           </button>
         </div>

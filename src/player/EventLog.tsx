@@ -9,7 +9,7 @@ const LEVEL: Record<LogEntry['level'], string> = {
 export function EventLog({ entries, limit = 50 }: { entries: readonly LogEntry[]; limit?: number }) {
   const shown = entries.slice(-limit).reverse()
   return (
-    <div className="h-64 overflow-auto rounded-xl border border-slate-200 bg-white p-3 font-mono text-xs dark:border-slate-800 dark:bg-slate-900">
+    <div className="h-64 overflow-auto card p-3 font-mono text-xs">
       {shown.length === 0 && <p className="text-slate-400">Hali hodisa yo‘q</p>}
       {shown.map((e) => (
         <div key={e.id} className={`flex gap-2 ${LEVEL[e.level]}`}>

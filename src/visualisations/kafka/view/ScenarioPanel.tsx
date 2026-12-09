@@ -1,4 +1,5 @@
 import { useRef, useState } from 'react'
+import { IconX } from '@/ui/icons'
 import type { SimulationEngine } from '@/engine'
 import { DEFAULT_KAFKA_CONFIG, type KafkaConfig, type KafkaInput, type KafkaState } from '../model'
 import {
@@ -20,8 +21,6 @@ const LEVEL_STYLE: Record<string, string> = {
   murakkab: 'bg-rose-100 text-rose-800 dark:bg-rose-900/50 dark:text-rose-200',
 }
 
-const btn =
-  'rounded border border-slate-200 px-2 py-1 text-xs hover:bg-slate-100 dark:border-slate-700 dark:hover:bg-slate-800'
 
 export function ScenarioPanel({
   engine,
@@ -92,10 +91,10 @@ export function ScenarioPanel({
             onChange={(e) => setName(e.target.value)}
             placeholder="Ssenariy nomi"
             aria-label="Ssenariy nomi"
-            className="min-w-0 flex-1 rounded border border-slate-200 bg-white px-2 py-1 text-xs dark:border-slate-700 dark:bg-slate-900"
+            className="field h-7 min-w-0 flex-1 text-xs"
           />
           <button
-            className={btn}
+            className="btn btn-sm"
             onClick={() => {
               const sc = snapshotScenario(engine, current, name.trim() || current?.title || 'Mening ssenariym')
               setSaved(saveScenario(sc))
@@ -106,10 +105,10 @@ export function ScenarioPanel({
           </button>
         </div>
         <div className="flex flex-wrap gap-1.5">
-          <button className={btn} onClick={() => downloadScenario(snapshotScenario(engine, current, name.trim() || current?.title || 'scenario'))}>
+          <button className="btn btn-sm" onClick={() => downloadScenario(snapshotScenario(engine, current, name.trim() || current?.title || 'scenario'))}>
             ⬇ JSON eksport
           </button>
-          <button className={btn} onClick={() => fileRef.current?.click()}>
+          <button className="btn btn-sm" onClick={() => fileRef.current?.click()}>
             ⬆ JSON import
           </button>
           <input
@@ -134,8 +133,8 @@ export function ScenarioPanel({
                 <button className="truncate text-left text-sky-700 hover:underline dark:text-sky-300" onClick={() => onLoad(sc)}>
                   {sc.title}
                 </button>
-                <button className="text-slate-400 hover:text-rose-500" aria-label={`${sc.title} ni o‘chirish`} onClick={() => setSaved(deleteSavedScenario(sc.id))}>
-                  ✕
+                <button className="btn btn-ghost btn-xs btn-icon text-slate-400 hover:text-rose-500" aria-label={`${sc.title} ni o‘chirish`} onClick={() => setSaved(deleteSavedScenario(sc.id))}>
+                  <IconX size={13} />
                 </button>
               </li>
             ))}

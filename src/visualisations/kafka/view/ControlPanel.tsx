@@ -20,8 +20,6 @@ const ASSIGNORS: { value: AssignorName; label: string }[] = [
 ]
 
 const seconds = (ticks: number) => `${((ticks * TICK_MS) / 1000).toFixed(1)} s`
-const smallBtn =
-  'rounded border border-slate-200 px-2 py-0.5 text-xs hover:bg-slate-100 dark:border-slate-700 dark:hover:bg-slate-800'
 
 /** Jonli boshqaruv: har o'zgarish dvigatelga input sifatida yoziladi (replay'da takrorlanadi). */
 export function ControlPanel({ engine }: { engine: Engine }) {
@@ -41,7 +39,7 @@ export function ControlPanel({ engine }: { engine: Engine }) {
           title={<span className="text-violet-600 dark:text-violet-300">{p.config.id}</span>}
           actions={
             producers.length > 1 && (
-              <button className={smallBtn} onClick={() => send({ type: 'removeProducer', id: p.config.id })}>
+              <button className="btn btn-xs" onClick={() => send({ type: 'removeProducer', id: p.config.id })}>
                 O‘chirish
               </button>
             )
@@ -90,7 +88,7 @@ export function ControlPanel({ engine }: { engine: Engine }) {
         </Panel>
       ))}
       <button
-        className={smallBtn}
+        className="btn btn-xs"
         onClick={() => {
           const topic = Object.keys(s.topics)[0]
           let n = producers.length + 1
