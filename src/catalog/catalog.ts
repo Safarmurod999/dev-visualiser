@@ -214,7 +214,7 @@ export const VISUALISATIONS: VisualisationMeta[] = [
     summary:
       "3-way handshake, TLS 1.3, keep-alive, HTTP/1.1 va HTTP/2 multiplexing farqi.",
     category: 'system',
-    status: 'planned',
+    status: 'available',
     roadmapStep: 20,
     section: 'network',
     tags: ['tcp', 'tls', 'http/2'],

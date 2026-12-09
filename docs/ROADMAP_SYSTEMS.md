@@ -202,6 +202,7 @@ va foizlik (percentile) metrikalar. Ularni bir marta yozamiz.
   resurs HTTP/1.1 vs HTTP/2, yuqori RTT (mobil tarmoq), paket yo'qolishi.
 - **Qabul mezonlari:** RTT soni testlarda (TCP 1, TLS 1.3 1, TLS 1.2 2); HTTP/2 waterfall'i
   HTTP/1.1 dan qisqa bo'lishi ssenariyda.
+- **Holat:** tayyor (5 ssenariy, 5 qadamli dars), batafsil: [HTTP.md](HTTP.md).
 
 ## 21-qadam. DNS resolution — `/viz/dns`
 
