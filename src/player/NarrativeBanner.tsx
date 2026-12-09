@@ -1,5 +1,4 @@
-import { currentNote } from '@/engine'
-import type { KafkaScenario } from '../scenarios'
+import { currentNote, type NarrativeNote } from '@/engine'
 
 /** Ssenariy izohi: joriy tick uchun tushuntirish va izohlar bo'ylab sakrash. */
 export function NarrativeBanner({
@@ -7,7 +6,7 @@ export function NarrativeBanner({
   tick,
   onSeek,
 }: {
-  scenario: KafkaScenario | null
+  scenario: { title: string; narrative: readonly NarrativeNote[] } | null
   tick: number
   onSeek: (tick: number) => void
 }) {

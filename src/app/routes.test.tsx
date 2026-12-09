@@ -65,3 +65,27 @@ describe('code graph page', () => {
     expect(screen.getByText(/O‘rnatilgan funksiyalarni/)).toBeInTheDocument()
   })
 })
+
+describe('step 9 pages', () => {
+  it('event loop runs the default sample to the end', async () => {
+    renderAt('/viz/event-loop')
+    expect(await screen.findByLabelText('Namuna')).toBeInTheDocument()
+    expect(screen.getByText('Microtask navbati')).toBeInTheDocument()
+    fireEvent.click(screen.getByTitle('Bir qadam oldinga'))
+    expect(await screen.findByText(/^1 \/ \d+ qadam$/)).toBeInTheDocument()
+  })
+
+  it('rabbitmq renders scenarios and controls', async () => {
+    renderAt('/viz/rabbitmq')
+    expect(await screen.findByRole('button', { name: /Topic: naqsh/ })).toBeInTheDocument()
+    expect(screen.getByRole('combobox', { name: 'Turi' })).toHaveValue('direct')
+    fireEvent.click(screen.getByRole('button', { name: /Topic: naqsh/ }))
+    expect(screen.getByRole('combobox', { name: 'Turi' })).toHaveValue('topic')
+  })
+
+  it('redis renders the keyspace and charts', async () => {
+    renderAt('/viz/redis')
+    expect(await screen.findByRole('img', { name: 'Kesh holati' })).toBeInTheDocument()
+    expect(screen.getByText('maxmemory-policy')).toBeInTheDocument()
+  })
+})

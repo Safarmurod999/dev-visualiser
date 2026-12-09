@@ -3,7 +3,7 @@ import { SimulationEngine } from '@/engine'
 import { DEFAULT_KAFKA_CONFIG, kafkaModel } from '../model'
 import { getKafkaScenario, parseKafkaScenario, snapshotScenario } from '../scenarios'
 import { ChaosPanel } from './ChaosPanel'
-import { NarrativeBanner } from './NarrativeBanner'
+import { NarrativeBanner } from '@/player/NarrativeBanner'
 import { ScenarioPanel } from './ScenarioPanel'
 
 const make = () => new SimulationEngine(kafkaModel, DEFAULT_KAFKA_CONFIG, { seed: 'ui' })
