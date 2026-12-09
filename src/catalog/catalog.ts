@@ -66,7 +66,7 @@ export const VISUALISATIONS: VisualisationMeta[] = [
     title: 'Kod → diagramma',
     summary: 'Koddan avtomatik flowchart va call graph yaratish.',
     category: 'code',
-    status: 'planned',
+    status: 'available',
     roadmapStep: 8,
     tags: ['ast', 'flowchart', 'call graph'],
   },

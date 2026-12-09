@@ -78,7 +78,7 @@ export default function KafkaView() {
             nodeTypes={nodeTypes}
             edgeTypes={edgeTypes}
             fitView
-            fitViewOptions={{ padding: 0.08 }}
+            fitViewOptions={{ padding: '5%' }}
             nodesDraggable={false}
             nodesConnectable={false}
             onPaneClick={() => setSelection(null)}
