@@ -181,7 +181,7 @@ export const VISUALISATIONS: VisualisationMeta[] = [
     summary:
       "Leader/follower, sinxron va asinxron replikatsiya, kechikish, failover va split-brain.",
     category: 'system',
-    status: 'planned',
+    status: 'available',
     roadmapStep: 17,
     section: 'database',
     tags: ['replication', 'failover', 'wal'],

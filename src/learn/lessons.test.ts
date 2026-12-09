@@ -10,6 +10,7 @@ import { RESILIENCE_SCENARIOS } from '@/visualisations/resilience/presets'
 import { RATE_LIMITER_SCENARIOS } from '@/visualisations/rate-limiter/presets'
 import { PG_SCENARIOS } from '@/visualisations/postgres-tx/presets'
 import { BT_SCENARIOS } from '@/visualisations/btree/presets'
+import { REPLICATION_SCENARIOS } from '@/visualisations/replication/presets'
 import { VISUALISATION_COMPONENTS } from '@/visualisations/registry'
 import { answerKey, useLearnStore } from './learnStore'
 import { LESSONS } from './lessons'
@@ -24,6 +25,7 @@ const SCENARIO_IDS: Record<string, string[]> = {
   'rate-limiter': RATE_LIMITER_SCENARIOS.map((s) => s.id),
   'postgres-tx': PG_SCENARIOS.map((s) => s.id),
   btree: BT_SCENARIOS.map((s) => s.id),
+  replication: REPLICATION_SCENARIOS.map((s) => s.id),
 }
 const SAMPLE_IDS: Record<string, string[]> = {
   'js-stepper': SAMPLES.map((s) => s.id),

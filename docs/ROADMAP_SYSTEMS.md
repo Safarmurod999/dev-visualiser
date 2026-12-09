@@ -160,6 +160,7 @@ va foizlik (percentile) metrikalar. Ularni bir marta yozamiz.
   split-brain, og'ir analitik so'rov follower'ni orqada qoldiradi.
 - **Qabul mezonlari:** sinxron rejimda tasdiqlangan yozuv failover'dan keyin yo'qolmasligi testda;
   asinxron rejimda yo'qolishi mumkinligi ssenariyda ko'rinadi.
+- **Holat:** tayyor (6 ssenariy, 5 qadamli dars), batafsil: [REPLICATION.md](REPLICATION.md).
 
 ## 18-qadam. Sharding va consistent hashing — `/viz/sharding`
 

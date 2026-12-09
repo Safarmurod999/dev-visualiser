@@ -151,6 +151,15 @@ describe('step 9 pages', () => {
     await waitFor(() => expect(screen.getAllByText('INSERT 7').length).toBeGreaterThan(0))
     expect(screen.getByRole('region', { name: 'Seq scan va index scan' })).toBeInTheDocument()
   })
+
+  it('replication renders the cluster and switches commit mode', async () => {
+    renderAt('/viz/replication')
+    expect(await screen.findByText('WAL pozitsiyalari (LSN)')).toBeInTheDocument()
+    expect(screen.getAllByText('LIDER').length).toBeGreaterThan(0)
+    fireEvent.click(screen.getByRole('radio', { name: 'Kvorum' }))
+    await waitFor(() => expect(screen.getByRole('radio', { name: 'Kvorum' })).toHaveAttribute('aria-checked', 'true'))
+    expect(screen.getByRole('slider', { name: 'Kvorum (ANY k)' })).toBeInTheDocument()
+  })
 })
 
 describe('learning and sharing', () => {

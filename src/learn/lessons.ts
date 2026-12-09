@@ -685,6 +685,69 @@ export const LESSONS: Lesson[] = [
       },
     ],
   },
+  {
+    id: 'replication-failover',
+    vizId: 'replication',
+    title: 'Replikatsiya: lag, sync/async va failover',
+    summary: 'Eskirgan o‘qish, sinxron commit narxi, async’da yo‘qolgan yozuvlar va split-brain.',
+    level: 'o‘rta',
+    minutes: 12,
+    steps: [
+      {
+        title: 'Eskirgan o‘qish',
+        body: 'Async replikatsiyada follower lider ortidan biroz kechikib keladi. Klient yozib, darhol followerdan o‘qisa — o‘z yozuvini ko‘rmasligi mumkin. “Klient ma’lumotlari” jadvalidagi sariq kataklarga qarang.',
+        state: { sc: 'async-stale-read', play: true },
+        question: {
+          kind: 'quiz',
+          question: 'Read-your-writes kafolatini qaysi usul beradi?',
+          options: ['Followerlar sonini oshirish', 'Yozuv LSN’ini eslab, faqat uni qo‘llagan replikadan (yoki liderdan) o‘qish', 'O‘qishni tasodifiy replikaga yuborish', 'Yozish tezligini kamaytirish'],
+          answer: 1,
+          explain: 'Klient o‘z yozuvining LSN’ini biladi. Router faqat replay LSN’i shundan katta yoki teng replikani tanlaydi — bo‘lmasa liderga yuboradi.',
+        },
+      },
+      {
+        title: 'Sinxron commit narxi',
+        body: 'Sync rejimda commit standby WAL’ni diskka yozib javob qaytarguncha kutadi. Uzoq regiondagi standby har commit’ga to‘liq aylanish vaqtini qo‘shadi.',
+        state: { sc: 'sync-latency' },
+        question: {
+          kind: 'what-if',
+          question: 'Standby 120 ms uzoqlikda. Sync rejimda commit kechikishi taxminan qancha bo‘ladi?',
+          options: ['~2 ms', '~120 ms', '~240 ms va undan ko‘p', 'O‘zgarmaydi'],
+          answer: 2,
+          explain: 'WAL standby’ga yetib borishi (120 ms) va tasdiq qaytishi (120 ms) — kamida bitta to‘liq aylanish. Kvorum ANY 1 bilan eng yaqin follower javob beradi.',
+        },
+      },
+      {
+        title: 'Sync standby o‘lsa',
+        body: 'Yagona sync standby ishdan chiqsa, lider ishlayotgan bo‘lsa ham hech bir commit tasdiqlanmaydi.',
+        state: { sc: 'sync-blocked' },
+      },
+      {
+        title: 'Async failover va yo‘qolgan yozuvlar',
+        body: 'Lider o‘ldi. Unda followerlarga yetib bormagan, lekin klientga “OK” deyilgan yozuvlar qoldi. Failover’dan keyin “Yo‘qolgan yozuvlar” ko‘rsatkichiga qarang.',
+        state: { sc: 'leader-crash-async' },
+        question: {
+          kind: 'quiz',
+          question: 'Failover’da hech bir tasdiqlangan yozuv yo‘qolmasligi (RPO = 0) uchun nima kerak?',
+          options: ['Followerlarni ko‘paytirish', 'Sync yoki kvorum commit va eng yangi replikani ko‘tarish', 'Failover’ni tezlashtirish', 'Liderni kuchliroq serverga qo‘yish'],
+          answer: 1,
+          explain: 'Har tasdiqlangan yozuv kamida bitta boshqa tugunda diskda bo‘lsa va o‘sha tugun (eng ko‘p WAL olgan) ko‘tarilsa — yozuv saqlanadi.',
+        },
+      },
+      {
+        title: 'Split-brain va fencing',
+        body: 'Tarmoqdan ajralgan eski lider o‘zini hali ham lider deb biladi va unga yeta oladigan klientlardan yozuv qabul qiladi.',
+        state: { sc: 'split-brain' },
+        question: {
+          kind: 'what-if',
+          question: 'Fencing o‘chirilgan, async rejim. Tarmoq tiklanganda eski liderning bo‘linish paytidagi yozuvlari nima bo‘ladi?',
+          options: ['Yangi liderga qo‘shiladi', 'Rewind’da kesiladi — tasdiqlanganlari yo‘qoladi', 'Ikki lider birlashadi', 'Ular avtomatik qayta yuboriladi'],
+          answer: 1,
+          explain: 'Yangi lider yuqoriroq term’da. Eski lider follower bo‘lib qaytadi va liderda yo‘q yozuvlarini kesadi (pg_rewind). Shuning uchun failover har doim fencing bilan birga bo‘lishi kerak.',
+        },
+      },
+    ],
+  },
 ]
 
 export function lessonsFor(vizId: string): Lesson[] {
