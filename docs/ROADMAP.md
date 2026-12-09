@@ -87,6 +87,13 @@ CodeMirror (kod muharriri), acorn (JS parser), Vitest (testlar).
 
 ---
 
+## Davomi: yangi tizim simulyatsiyalari (11–25-qadamlar)
+
+Nginx, circuit breaker, rate limiter, PostgreSQL, replikatsiya, sharding, Raft, HTTP/TLS, DNS,
+CDN, Docker va Kubernetes: [ROADMAP_SYSTEMS.md](ROADMAP_SYSTEMS.md)
+
+---
+
 ## Keyinroq (backend kerak bo'lganda)
 - AI tushuntirish (Claude API): serverless proxy orqali
 - Foydalanuvchilar va ssenariylarni ulashish: Supabase (auth + DB)
