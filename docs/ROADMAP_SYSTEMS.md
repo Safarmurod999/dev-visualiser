@@ -254,6 +254,7 @@ va foizlik (percentile) metrikalar. Ularni bir marta yozamiz.
   readiness probe'siz deploy → xatolar, buzuq versiya → CrashLoopBackOff va rollback, node yiqilishi.
 - **Qabul mezonlari:** scheduler pod'ni resurs yetmaydigan node'ga qo'ymaydi (test); rolling deploy
   `maxUnavailable` ni buzmaydi (test); HPA replikalarni chegaralar ichida o'zgartiradi.
+- **Holat:** tayyor (7 ssenariy, 6 qadamli dars), batafsil: [KUBERNETES.md](KUBERNETES.md).
 
 ## 25-qadam. O'quv yo'llari va yakuniy sayqal
 

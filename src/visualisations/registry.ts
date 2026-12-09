@@ -21,4 +21,5 @@ export const VISUALISATION_COMPONENTS: Partial<Record<string, LazyExoticComponen
   dns: lazy(() => import('./dns/view/DnsView')),
   cdn: lazy(() => import('./cdn/view/CdnView')),
   docker: lazy(() => import('./docker/view/DockerView')),
+  kubernetes: lazy(() => import('./kubernetes/view/K8sView')),
 }

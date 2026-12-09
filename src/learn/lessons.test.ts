@@ -17,6 +17,7 @@ import { HTTP_SCENARIOS } from '@/visualisations/http/presets'
 import { DNS_SCENARIOS } from '@/visualisations/dns/presets'
 import { CDN_SCENARIOS } from '@/visualisations/cdn/presets'
 import { DOCKER_SCENARIOS } from '@/visualisations/docker/presets'
+import { K8S_SCENARIOS } from '@/visualisations/kubernetes/presets'
 import { VISUALISATION_COMPONENTS } from '@/visualisations/registry'
 import { answerKey, useLearnStore } from './learnStore'
 import { LESSONS } from './lessons'
@@ -38,6 +39,7 @@ const SCENARIO_IDS: Record<string, string[]> = {
   dns: DNS_SCENARIOS.map((s) => s.id),
   cdn: CDN_SCENARIOS.map((s) => s.id),
   docker: DOCKER_SCENARIOS.map((s) => s.id),
+  kubernetes: K8S_SCENARIOS.map((s) => s.id),
 }
 const SAMPLE_IDS: Record<string, string[]> = {
   'js-stepper': SAMPLES.map((s) => s.id),

@@ -1086,6 +1086,74 @@ export const LESSONS: Lesson[] = [
       },
     ],
   },
+  {
+    id: 'kubernetes-basics',
+    vizId: 'kubernetes',
+    title: 'Kubernetes: scheduler, HPA va rolling deploy',
+    summary: 'Pod qayerga joylashadi, qachon ko‘payadi va yangi versiya qanday xavfsiz chiqariladi.',
+    level: 'o‘rta',
+    minutes: 12,
+    steps: [
+      {
+        title: 'Pending pod',
+        body: 'Replikalar 8 taga oshirildi, ikkitasi Pending. Pod’ni bosib sababini o‘qing.',
+        state: { sc: 'pending', play: true },
+        question: {
+          kind: 'quiz',
+          question: 'Uch node’da jami 1800m bo‘sh CPU bor, pod 700m so‘raydi. Nega joylashmadi?',
+          options: ['Scheduler haqiqiy CPU ishlatilishiga qaraydi', 'Pod bitta node’ga sig‘ishi kerak: har node’da atigi 600m bo‘sh', 'Xotira yetmaydi', 'Replikalar soni limitdan oshdi'],
+          answer: 1,
+          explain: 'Scheduler requests bo‘yicha filtrlaydi va pod bo‘linmaydi. Jami joy emas, bitta node’dagi bo‘sh joy muhim.',
+        },
+      },
+      {
+        title: 'HPA',
+        body: 'Trafik keskin o‘sadi. Replikalar va CPU grafiklarini kuzating.',
+        state: { sc: 'hpa' },
+        question: {
+          kind: 'what-if',
+          question: '10 pod, CPU 15%, maqsad 60%, stabilizatsiya oynasi 15 s. Trafik tushgandan keyin darhol nima bo‘ladi?',
+          options: ['Darhol 3 taga kamayadi', '15 s davomida 10 ta qoladi, keyin kamayadi', 'Hech qachon kamaymaydi', 'Ko‘payadi'],
+          answer: 1,
+          explain: 'Kamaytirishda HPA oyna ichidagi eng katta tavsiyani oladi — trafik tebransa pod’lar behuda o‘chirilib-yoqilmaydi.',
+        },
+      },
+      {
+        title: 'Rolling deploy',
+        body: 'maxSurge 1, maxUnavailable 1. Xatolar grafigiga qarang.',
+        state: { sc: 'rolling' },
+        question: {
+          kind: 'quiz',
+          question: '6 replika, maxSurge 1, maxUnavailable 1. Rollout paytida kamida nechta pod tayyor bo‘ladi?',
+          options: ['6', '5', '7', '0'],
+          answer: 1,
+          explain: 'desired − maxUnavailable = 5. Jami esa desired + maxSurge = 7 dan oshmaydi.',
+        },
+      },
+      {
+        title: 'Readiness probe’siz',
+        body: 'Xuddi shu deploy, lekin readiness probe yo‘q.',
+        state: { sc: 'no-readiness' },
+      },
+      {
+        title: 'CrashLoopBackOff',
+        body: 'Buzuq versiya: restart’lar orasidagi kutish qanday o‘sishini kuzating.',
+        state: { sc: 'crashloop' },
+        question: {
+          kind: 'quiz',
+          question: 'Nega buzuq deploy foydalanuvchilarga xato ko‘rsatmadi?',
+          options: ['Kubernetes buzuq image’ni yuklamaydi', 'Yangi pod’lar readiness’dan o‘tmadi, shuning uchun eski pod’lar o‘chirilmadi va trafik ularda qoldi', 'HPA yangi pod qo‘shdi', 'Rollback avtomatik bo‘ldi'],
+          answer: 1,
+          explain: 'Rollout tayyor pod’lar sonini maxUnavailable’dan pastga tushirmaydi. Tayyor bo‘lmagan yangi pod’lar Service’ga kirmaydi.',
+        },
+      },
+      {
+        title: 'Node yiqilishi',
+        body: 'Node yiqiladi: xatolar qancha davom etadi va pod’lar qayerga ko‘chadi?',
+        state: { sc: 'node-failure' },
+      },
+    ],
+  },
 ]
 
 export function lessonsFor(vizId: string): Lesson[] {
