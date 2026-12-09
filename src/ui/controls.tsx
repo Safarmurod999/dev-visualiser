@@ -1,4 +1,5 @@
-import { useEffect, useRef, useState, type ReactNode } from 'react'
+import { useEffect, useId, useRef, useState, type CSSProperties, type ReactNode } from 'react'
+import { SelectBox, type SelectOption } from './Select'
 
 /**
  * Slider: harakatlantirilayotganda faqat ko'rinish yangilanadi, qiymat esa
@@ -52,7 +53,8 @@ export function Slider(props: {
         step={props.step ?? 1}
         value={local}
         onChange={(e) => change(Number(e.target.value))}
-        className="accent-sky-600"
+        className="w-full"
+        style={{ '--progress': `${((local - props.min) / Math.max(props.max - props.min, 1e-9)) * 100}%` } as CSSProperties}
         aria-label={props.label}
       />
     </label>
@@ -62,28 +64,24 @@ export function Slider(props: {
 export function Select<T extends string | number>(props: {
   label: string
   value: T
-  options: readonly { value: T; label: string }[]
+  options: readonly SelectOption<T>[]
   onChange: (v: T) => void
 }) {
+  const labelId = useId()
   return (
-    <label className="flex items-center justify-between gap-2 text-xs">
-      <span className="text-slate-600 dark:text-slate-300">{props.label}</span>
-      <select
-        value={String(props.value)}
-        onChange={(e) => {
-          const opt = props.options.find((o) => String(o.value) === e.target.value)
-          if (opt) props.onChange(opt.value)
-        }}
-        className="rounded-md border border-slate-200 bg-white px-2 py-1 dark:border-slate-700 dark:bg-slate-900"
-        aria-label={props.label}
-      >
-        {props.options.map((o) => (
-          <option key={String(o.value)} value={String(o.value)}>
-            {o.label}
-          </option>
-        ))}
-      </select>
-    </label>
+    <div className="flex items-center justify-between gap-3 text-xs">
+      <span id={labelId} className="shrink-0 text-slate-600 dark:text-slate-300">
+        {props.label}
+      </span>
+      <SelectBox
+        size="sm"
+        aria-labelledby={labelId}
+        value={props.value}
+        options={props.options}
+        onChange={props.onChange}
+        className="min-w-0"
+      />
+    </div>
   )
 }
 
@@ -96,8 +94,7 @@ export function Stepper(props: {
   onInc?: () => void
   hint?: string
 }) {
-  const btn =
-    'h-6 w-6 rounded border border-slate-200 text-sm leading-none hover:bg-slate-100 disabled:opacity-30 dark:border-slate-700 dark:hover:bg-slate-800'
+  const btn = 'btn btn-xs btn-icon text-sm leading-none'
   return (
     <div className="flex items-center justify-between gap-2 text-xs">
       <span className="text-slate-600 dark:text-slate-300" title={props.hint}>
@@ -112,7 +109,7 @@ export function Stepper(props: {
         >
           −
         </button>
-        <span className="w-6 text-center font-mono tabular-nums">{props.value}</span>
+        <span className="min-w-7 text-center font-mono font-medium tabular-nums">{props.value}</span>
         <button
           className={btn}
           onClick={props.onInc}
@@ -128,9 +125,9 @@ export function Stepper(props: {
 
 export function Panel({ title, children, actions }: { title: ReactNode; children: ReactNode; actions?: ReactNode }) {
   return (
-    <section className="rounded-lg border border-slate-200 p-3 dark:border-slate-700">
-      <div className="mb-2 flex items-center justify-between gap-2">
-        <h3 className="text-sm font-semibold">{title}</h3>
+    <section className="rounded-xl border border-slate-200 bg-white p-3.5 dark:border-slate-800 dark:bg-slate-900/40">
+      <div className="mb-3 flex items-center justify-between gap-2">
+        <h3 className="text-sm font-semibold tracking-tight">{title}</h3>
         {actions}
       </div>
       <div className="flex flex-col gap-2.5">{children}</div>

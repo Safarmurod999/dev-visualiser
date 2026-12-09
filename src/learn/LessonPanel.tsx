@@ -3,9 +3,8 @@ import { lessonScore } from './score'
 import { QuestionCard } from './QuestionCard'
 import { RichText } from './RichText'
 import type { Lesson } from './types'
+import { IconX } from '@/ui/icons'
 
-const btn =
-  'rounded-md border border-slate-200 px-3 py-1.5 text-sm hover:bg-slate-100 disabled:opacity-40 dark:border-slate-700 dark:hover:bg-slate-800'
 
 export function LessonPanel({
   lesson,
@@ -34,16 +33,16 @@ export function LessonPanel({
   return (
     <section
       aria-label="Dars"
-      className="mb-4 rounded-xl border border-sky-200 bg-sky-50/70 p-4 dark:border-sky-900 dark:bg-sky-950/30"
+      className="mb-4 rounded-xl border border-sky-200 bg-gradient-to-br from-sky-50 to-white p-4 shadow-card sm:p-5 dark:border-sky-500/25 dark:from-sky-500/10 dark:to-slate-900/40 dark:shadow-none"
     >
       <div className="mb-2 flex flex-wrap items-center gap-2">
-        <span className="text-xs font-semibold tracking-wide text-sky-700 uppercase dark:text-sky-300">Dars</span>
+        <span className="rounded-md bg-sky-600 px-1.5 py-0.5 text-[10px] font-semibold tracking-wider text-white uppercase dark:bg-sky-500 dark:text-slate-950">Dars</span>
         <h2 className="font-semibold">{lesson.title}</h2>
-        <span className="ml-auto text-xs text-slate-500">
+        <span className="ml-auto text-xs text-slate-500 tabular-nums dark:text-slate-400">
           {`${score.total > 0 ? `Savollar: ${score.correct}/${score.total} · ` : ''}${step + 1}/${lesson.steps.length} qadam`}
         </span>
-        <button className="rounded px-1.5 text-slate-500 hover:bg-slate-200 dark:hover:bg-slate-800" aria-label="Darsni yopish" onClick={onClose}>
-          ✕
+        <button className="btn btn-ghost btn-sm btn-icon text-slate-500" aria-label="Darsni yopish" onClick={onClose}>
+          <IconX size={15} />
         </button>
       </div>
 
@@ -85,16 +84,16 @@ export function LessonPanel({
       </div>
 
       <div className="mt-3 flex flex-wrap items-center gap-2">
-        <button className={btn} disabled={step === 0} onClick={() => onStep(step - 1)}>
+        <button className="btn" disabled={step === 0} onClick={() => onStep(step - 1)}>
           ← Oldingi
         </button>
         {!last ? (
-          <button className={`${btn} !border-sky-600 !bg-sky-600 !text-white hover:!bg-sky-700`} onClick={() => onStep(step + 1)}>
+          <button className="btn btn-primary" onClick={() => onStep(step + 1)}>
             Keyingi →
           </button>
         ) : (
           <button
-            className={`${btn} !border-emerald-600 !bg-emerald-600 !text-white hover:!bg-emerald-700`}
+            className="btn btn-primary !border-emerald-600 !bg-emerald-600 hover:!bg-emerald-700 dark:!text-white"
             onClick={() => complete(lesson.id)}
             disabled={completed}
           >

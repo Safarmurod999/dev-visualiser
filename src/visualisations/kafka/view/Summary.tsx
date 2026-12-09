@@ -34,7 +34,7 @@ export function Summary({ state: s }: { state: KafkaState }) {
   ] as const
 
   return (
-    <div className="rounded-xl border border-slate-200 bg-white p-4 dark:border-slate-800 dark:bg-slate-900">
+    <div className="card p-4">
       <dl className="grid grid-cols-2 gap-3 sm:grid-cols-4 lg:grid-cols-7">
         {stats.map(([k, v]) => (
           <div key={k}>

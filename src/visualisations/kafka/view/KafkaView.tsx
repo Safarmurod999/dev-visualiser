@@ -88,7 +88,7 @@ export default function KafkaView() {
       <Summary state={state} />
 
       <div className="grid gap-4 xl:grid-cols-[1fr_320px]">
-        <div className="h-[640px] overflow-hidden rounded-xl border border-slate-200 bg-slate-50 dark:border-slate-800 dark:bg-slate-950">
+        <div className="h-[640px] overflow-hidden rounded-xl border border-slate-200/80 bg-slate-50/60 shadow-card dark:border-slate-800 dark:bg-slate-900/30 dark:shadow-none">
           <ReactFlow
             nodes={graph.nodes}
             edges={graph.edges}
@@ -106,19 +106,15 @@ export default function KafkaView() {
             <Controls showInteractive={false} />
           </ReactFlow>
         </div>
-        <aside className="flex max-h-[640px] flex-col overflow-hidden rounded-xl border border-slate-200 bg-white dark:border-slate-800 dark:bg-slate-900">
-          <div role="tablist" className="flex border-b border-slate-200 dark:border-slate-800">
+        <aside className="flex max-h-[640px] flex-col overflow-hidden card">
+          <div role="tablist" className="segmented m-2 mb-0 flex">
             {TABS.map(([id, label]) => (
               <button
                 key={id}
                 role="tab"
                 aria-selected={tab === id}
                 onClick={() => setTab(id)}
-                className={`flex-1 px-2 py-2 text-xs font-medium sm:text-sm ${
-                  tab === id
-                    ? 'border-b-2 border-sky-600 text-sky-700 dark:text-sky-300'
-                    : 'text-slate-500 hover:text-slate-800 dark:hover:text-slate-200'
-                }`}
+                className="flex-1 !px-1.5 !py-1.5"
               >
                 {label}
               </button>

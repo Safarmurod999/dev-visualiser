@@ -8,10 +8,9 @@ import { compileProgram } from './compile'
 import type { EventLoopState, Phase, Task } from './model'
 import { emptyRunner, makeEngine } from './run'
 import { LOOP_SAMPLES } from './samples'
+import { SampleSelect } from '@/ui/Select'
+import { IconPlay } from '@/ui/icons'
 
-const card = 'rounded-xl border border-slate-200 bg-white dark:border-slate-800 dark:bg-slate-900'
-const btn =
-  'rounded-md border border-slate-200 px-3 py-1.5 text-sm hover:bg-slate-100 disabled:opacity-40 dark:border-slate-700 dark:hover:bg-slate-800'
 
 const PHASES: { id: Phase; label: string; tone: string }[] = [
   { id: 'stack', label: 'Call stack', tone: 'bg-sky-600' },
@@ -23,7 +22,7 @@ const PHASES: { id: Phase; label: string; tone: string }[] = [
 
 function Column({ title, hint, tone, children, empty }: { title: string; hint: string; tone: string; children: ReactNode[]; empty: string }) {
   return (
-    <section className={`${card} flex min-h-28 flex-col p-3`}>
+    <section className={`card flex min-h-28 flex-col p-3`}>
       <header className="mb-2">
         <h3 className={`text-[11px] font-semibold tracking-wide uppercase ${tone}`}>{title}</h3>
         <p className="text-[10px] text-slate-400">{hint}</p>
@@ -94,30 +93,20 @@ export default function EventLoopView() {
     <div className="flex flex-col gap-4">
       <style>{'@keyframes fadein{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}'}</style>
       <div className="flex flex-wrap items-center gap-2">
-        <label className="flex items-center gap-2 text-sm">
-          Namuna
-          <select
-            aria-label="Namuna"
-            className="rounded-md border border-slate-200 bg-white px-2 py-1.5 text-sm dark:border-slate-700 dark:bg-slate-900"
-            value={sampleId}
-            onChange={(e) => {
-              const sample = LOOP_SAMPLES.find((x) => x.id === e.target.value)
+        <SampleSelect
+          samples={LOOP_SAMPLES}
+          value={sampleId}
+          onChange={(id) => {
+              const sample = LOOP_SAMPLES.find((x) => x.id === id)
               if (!sample) return
               setSampleId(sample.id)
               setCode(sample.code)
               run(sample.code)
             }}
-          >
-            {sampleId === '' && <option value="">Ulashilgan kod</option>}
-            {LOOP_SAMPLES.map((x) => (
-              <option key={x.id} value={x.id}>
-                {x.title}
-              </option>
-            ))}
-          </select>
-        </label>
-        <button className={`${btn} !border-sky-600 !bg-sky-600 font-medium !text-white hover:!bg-sky-700`} onClick={() => run()}>
-          ⚙ Kodni ishga tushirish
+        />
+        <button className="btn btn-primary" onClick={() => run()}>
+          <IconPlay size={13} />
+          Kodni ishga tushirish
         </button>
         {stale && <span className="text-xs text-amber-600 dark:text-amber-400">Kod o‘zgardi: qayta ishga tushiring</span>}
       </div>
@@ -126,10 +115,10 @@ export default function EventLoopView() {
 
       <div className="grid gap-4 xl:grid-cols-[minmax(0,4fr)_minmax(0,7fr)]">
         <div className="flex flex-col gap-4">
-          <div className={`${card} h-[380px] overflow-hidden`}>
+          <div className={`card h-[380px] overflow-hidden`}>
             <CodeEditor value={code} onChange={setCode} activeLine={stale ? null : s.line} errorLine={error?.line ?? null} />
           </div>
-          <div className={`${card} p-3`}>
+          <div className={`card p-3`}>
             <h3 className="mb-1 text-[11px] font-semibold tracking-wide text-slate-400 uppercase">Konsol</h3>
             <ol className="max-h-48 min-h-16 overflow-auto font-mono text-xs">
               {s.console.map((c, i) => (
@@ -154,7 +143,7 @@ export default function EventLoopView() {
         </div>
 
         <div className="flex flex-col gap-3">
-          <div className={`${card} flex flex-wrap items-center gap-3 p-3`}>
+          <div className={`card flex flex-wrap items-center gap-3 p-3`}>
             <div className="flex flex-wrap gap-1" aria-label="Event loop bosqichi">
               {PHASES.map((p) => (
                 <span
@@ -222,7 +211,7 @@ export default function EventLoopView() {
                 <TaskChip key={t.id} t={t} tone="border-emerald-400 bg-emerald-50 text-emerald-900 dark:bg-emerald-950 dark:text-emerald-100" />
               ))}
             </Column>
-            <section className={`${card} p-3 text-[11px] text-slate-500`}>
+            <section className={`card p-3 text-[11px] text-slate-500`}>
               <h3 className="mb-1 font-semibold tracking-wide uppercase">Qoida</h3>
               <ol className="list-decimal space-y-0.5 pl-4">
                 <li>Stack bo‘shamaguncha boshqa hech narsa ishlamaydi.</li>

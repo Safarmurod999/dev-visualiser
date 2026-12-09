@@ -29,7 +29,7 @@ const TOOLTIP = {
 
 function Card({ title, subtitle, children }: { title: string; subtitle?: string; children: ReactNode }) {
   return (
-    <figure className="rounded-xl border border-slate-200 bg-white p-4 dark:border-slate-800 dark:bg-slate-900">
+    <figure className="card p-4">
       <figcaption className="mb-2">
         <span className="text-sm font-semibold">{title}</span>
         {subtitle && <span className="ml-2 text-xs text-slate-500">{subtitle}</span>}

@@ -8,14 +8,9 @@ import type { CodeAnalysis } from './analysis/types'
 import { GRAPH_SAMPLES } from './samples'
 import { callElements, flowElements } from './view/elements'
 import { edgeTypes, nodeTypes } from './view/types'
+import { SampleSelect } from '@/ui/Select'
 
-const card = 'rounded-xl border border-slate-200 bg-white dark:border-slate-800 dark:bg-slate-900'
-const chip = (active: boolean) =>
-  `rounded-full border px-3 py-1 text-xs font-medium ${
-    active
-      ? 'border-sky-600 bg-sky-600 text-white'
-      : 'border-slate-200 text-slate-700 hover:bg-slate-100 dark:border-slate-700 dark:text-slate-200 dark:hover:bg-slate-800'
-  }`
+const chip = (active: boolean) => `chip ${active ? 'chip-active' : ''}`
 
 type Tab = 'flow' | 'calls'
 type Highlight = { from: number; to: number } | null
@@ -120,23 +115,12 @@ export default function CodeGraph() {
   return (
     <div className="flex flex-col gap-4">
       <div className="flex flex-wrap items-center gap-2">
-        <label className="flex items-center gap-2 text-sm">
-          Namuna
-          <select
-            aria-label="Namuna"
-            className="rounded-md border border-slate-200 bg-white px-2 py-1.5 text-sm dark:border-slate-700 dark:bg-slate-900"
-            value={sampleId}
-            onChange={(e) => loadSample(e.target.value)}
-          >
-            {sampleId === '' && <option value="">Ulashilgan kod</option>}
-            {GRAPH_SAMPLES.map((s) => (
-              <option key={s.id} value={s.id}>
-                {s.title}
-              </option>
-            ))}
-          </select>
-        </label>
-        <div className="ml-auto flex rounded-lg border border-slate-200 p-0.5 dark:border-slate-700" role="tablist">
+        <SampleSelect
+          samples={GRAPH_SAMPLES}
+          value={sampleId}
+          onChange={loadSample}
+        />
+        <div className="segmented ml-auto" role="tablist">
           {(
             [
               ['flow', 'Flowchart'],
@@ -151,7 +135,7 @@ export default function CodeGraph() {
                 setTab(id)
                 setSelected(null)
               }}
-              className={`rounded-md px-3 py-1 text-sm ${tab === id ? 'bg-sky-600 text-white' : 'text-slate-600 dark:text-slate-300'}`}
+              className="!text-sm"
             >
               {label}
             </button>
@@ -161,7 +145,7 @@ export default function CodeGraph() {
 
       <div className="grid gap-4 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
         <div className="flex flex-col gap-2">
-          <div className={`${card} h-[640px] overflow-hidden`}>
+          <div className={`card h-[640px] overflow-hidden`}>
             <CodeEditor
               value={code}
               onChange={(v) => {
@@ -210,7 +194,7 @@ export default function CodeGraph() {
               )}
             </div>
           )}
-          <div className={`${card} relative h-[640px] overflow-hidden`}>
+          <div className={`card relative h-[640px] overflow-hidden`}>
             <ReactFlowProvider>
               <ReactFlow
                 nodes={elements.nodes}

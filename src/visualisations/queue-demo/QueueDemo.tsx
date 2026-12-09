@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useState, type CSSProperties } from 'react'
 import { SimulationEngine } from '@/engine'
 import { EventLog } from '@/player/EventLog'
 import { PlayerControls } from '@/player/PlayerControls'
@@ -8,7 +8,6 @@ import { useVizAdapter } from '@/share/bridge'
 import { applyEngine, captureEngine } from '@/share/engineShare'
 import { DEFAULT_QUEUE_CONFIG, queueModel, type QueueState } from './model'
 
-const card = 'rounded-xl border border-slate-200 bg-white p-4 dark:border-slate-800 dark:bg-slate-900'
 
 export default function QueueDemo() {
   const [engine] = useState(() => new SimulationEngine(queueModel, DEFAULT_QUEUE_CONFIG, { seed: 'demo' }))
@@ -29,10 +28,10 @@ export default function QueueDemo() {
       <PlayerControls engine={engine} player={player} />
 
       <div className="grid gap-4 lg:grid-cols-[1fr_280px]">
-        <div className={card}>
+        <div className="card p-4">
           <Diagram s={s} />
         </div>
-        <div className={`${card} flex flex-col gap-4`}>
+        <div className={`card p-4 flex flex-col gap-4`}>
           <h2 className="font-semibold">Parametrlar</h2>
           <Slider
             label="Kelish ehtimoli (har tick)"
@@ -65,7 +64,7 @@ export default function QueueDemo() {
       </div>
 
       <div className="grid gap-4 lg:grid-cols-[1fr_1fr]">
-        <div className={card}>
+        <div className="card p-4">
           <Stats s={s} />
           <Sparkline values={s.history} max={s.config.capacity} />
         </div>
@@ -185,7 +184,8 @@ function Slider(props: {
         step={props.step}
         value={props.value}
         onChange={(e) => props.onChange(Number(e.target.value))}
-        className="accent-sky-600"
+        className="w-full"
+        style={{ '--progress': `${((props.value - props.min) / Math.max(props.max - props.min, 1e-9)) * 100}%` } as CSSProperties}
       />
     </label>
   )

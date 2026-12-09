@@ -1,6 +1,6 @@
 import { Suspense, useEffect, useMemo, useRef, useState } from 'react'
 import { Link, useParams, useSearchParams } from 'react-router'
-import { getVisualisation, STATUS_LABELS } from '@/catalog/catalog'
+import { CATEGORY_LABELS, getVisualisation, STATUS_LABELS } from '@/catalog/catalog'
 import { getLesson, lessonsFor } from '@/learn/lessons'
 import { LessonPanel } from '@/learn/LessonPanel'
 import { useLearnStore } from '@/learn/learnStore'
@@ -8,10 +8,10 @@ import { NotFoundPage } from '@/pages/NotFoundPage'
 import { isRecord, VizBridgeContext, type VizAdapter, type VizBridge } from '@/share/bridge'
 import { buildShareUrl, decodeShare, encodeShare, readShareHash } from '@/share/codec'
 import { exportPng } from '@/share/exportPng'
+import { IconArrowLeft, IconCheck, IconGraduation, IconImage, IconLink, IconX } from '@/ui/icons'
+import { PageHeader } from '@/ui/PageHeader'
 import { VISUALISATION_COMPONENTS } from '@/visualisations/registry'
 
-const toolBtn =
-  'rounded-md border border-slate-200 px-3 py-1.5 text-sm hover:bg-slate-100 disabled:opacity-40 dark:border-slate-700 dark:hover:bg-slate-800'
 
 const errorText = (e: unknown) => (e instanceof Error ? e.message : String(e))
 
@@ -152,34 +152,42 @@ function VisualisationPageInner({ id }: { id: string }) {
 
   return (
     <div className={`mx-auto ${Component ? 'max-w-7xl' : 'max-w-4xl'}`}>
-      <Link
-        to={viz.category === 'system' ? '/systems' : '/code'}
-        className="text-sm text-sky-700 hover:underline dark:text-sky-300"
-      >
-        ← Orqaga
-      </Link>
-      <div className="mt-2 mb-2 flex flex-wrap items-center gap-2">
-        <h1 className="mr-auto text-2xl font-bold">{viz.title}</h1>
-        {Component && (
-          <div className="flex gap-2" role="toolbar" aria-label="Ulashish va eksport">
-            <button className={toolBtn} onClick={share} disabled={!adapter || busy !== null}>
-              {busy === 'share' ? 'Yaratilmoqda…' : '🔗 Ulashish'}
-            </button>
-            <button className={toolBtn} onClick={png} disabled={busy !== null}>
-              {busy === 'png' ? 'Tayyorlanmoqda…' : '🖼 PNG'}
-            </button>
-          </div>
-        )}
-      </div>
-      <p className="mb-4 text-slate-600 dark:text-slate-400">{viz.summary}</p>
+      <PageHeader
+        className="mb-6"
+        eyebrow={
+          <Link
+            to={viz.category === 'system' ? '/systems' : '/code'}
+            className="group inline-flex items-center gap-1.5 font-medium text-slate-500 hover:text-sky-700 dark:text-slate-400 dark:hover:text-sky-300"
+          >
+            <IconArrowLeft size={14} className="transition-transform group-hover:-translate-x-0.5" />
+            {CATEGORY_LABELS[viz.category]}
+          </Link>
+        }
+        title={viz.title}
+        description={viz.summary}
+        actions={
+          Component && (
+            <div className="flex gap-2" role="toolbar" aria-label="Ulashish va eksport">
+              <button className="btn" onClick={share} disabled={!adapter || busy !== null}>
+                <IconLink size={15} />
+                {busy === 'share' ? 'Yaratilmoqda…' : 'Ulashish'}
+              </button>
+              <button className="btn" onClick={png} disabled={busy !== null}>
+                <IconImage size={15} />
+                {busy === 'png' ? 'Tayyorlanmoqda…' : 'PNG'}
+              </button>
+            </div>
+          )
+        }
+      />
 
       {notice && (
         <div
           role={notice.tone === 'error' ? 'alert' : 'status'}
-          className={`mb-4 flex flex-wrap items-center gap-2 rounded-lg border px-3 py-2 text-sm ${
+          className={`mb-4 flex animate-fade-in flex-wrap items-center gap-2 rounded-xl border px-3.5 py-2.5 text-sm ${
             notice.tone === 'error'
               ? 'border-rose-300 bg-rose-50 text-rose-800 dark:border-rose-900 dark:bg-rose-950/40 dark:text-rose-200'
-              : 'border-emerald-300 bg-emerald-50 text-emerald-900 dark:border-emerald-900 dark:bg-emerald-950/40 dark:text-emerald-200'
+              : 'border-emerald-200 bg-emerald-50 text-emerald-900 dark:border-emerald-900/70 dark:bg-emerald-950/40 dark:text-emerald-200'
           }`}
         >
           <span>{notice.text}</span>
@@ -189,11 +197,11 @@ function VisualisationPageInner({ id }: { id: string }) {
               aria-label="Ulashish havolasi"
               value={notice.link}
               onFocus={(e) => e.currentTarget.select()}
-              className="min-w-0 flex-1 rounded border border-slate-300 bg-white px-2 py-1 font-mono text-xs text-slate-700 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200"
+              className="field h-7 min-w-0 flex-1 font-mono text-xs"
             />
           )}
-          <button className="ml-auto rounded px-1.5 hover:bg-black/5" aria-label="Yopish" onClick={() => setNotice(null)}>
-            ✕
+          <button className="btn btn-ghost btn-xs btn-icon ml-auto text-current" aria-label="Yopish" onClick={() => setNotice(null)}>
+            <IconX size={14} />
           </button>
         </div>
       )}
@@ -210,14 +218,16 @@ function VisualisationPageInner({ id }: { id: string }) {
         lessons.length > 0 &&
         Component && (
           <div className="mb-4 flex flex-wrap items-center gap-2 text-sm">
-            <span className="text-slate-500">🎓 Darslar:</span>
+            <span className="inline-flex items-center gap-1.5 text-slate-500 dark:text-slate-400">
+              <IconGraduation size={16} /> Darslar:
+            </span>
             {lessons.map((l) => (
               <button
                 key={l.id}
                 onClick={() => openLesson(l.id)}
-                className="rounded-full border border-sky-200 bg-sky-50 px-3 py-1 text-sky-800 hover:bg-sky-100 dark:border-sky-900 dark:bg-sky-950/40 dark:text-sky-200"
+                className="inline-flex items-center gap-1 rounded-full border border-sky-200 bg-sky-50 px-3 py-1 font-medium text-sky-800 transition-colors hover:border-sky-300 hover:bg-sky-100 dark:border-sky-500/30 dark:bg-sky-500/10 dark:text-sky-200 dark:hover:bg-sky-500/20"
               >
-                {completed[l.id] ? '✓ ' : ''}
+                {completed[l.id] && <IconCheck size={13} />}
                 {l.title}
               </button>
             ))}
@@ -228,13 +238,20 @@ function VisualisationPageInner({ id }: { id: string }) {
       {Component ? (
         <VizBridgeContext.Provider value={bridge}>
           <div ref={exportRef}>
-            <Suspense fallback={<p className="text-slate-500">Yuklanmoqda…</p>}>
+            <Suspense
+              fallback={
+                <div className="card flex h-64 items-center justify-center gap-3 text-sm text-slate-500">
+                  <span className="h-4 w-4 animate-spin rounded-full border-2 border-slate-300 border-t-sky-500" />
+                  Yuklanmoqda…
+                </div>
+              }
+            >
               <Component />
             </Suspense>
           </div>
         </VizBridgeContext.Provider>
       ) : (
-        <div className="flex h-80 flex-col items-center justify-center rounded-xl border-2 border-dashed border-slate-300 text-center text-slate-500 dark:border-slate-700">
+        <div className="flex h-80 flex-col items-center justify-center gap-1 rounded-xl border-2 border-dashed border-slate-300 text-center text-slate-500 dark:border-slate-700">
           <p className="text-lg font-medium">{STATUS_LABELS[viz.status]}</p>
           <p className="text-sm">Bu vizualizatsiya roadmap’ning {viz.roadmapStep}-qadamida qo‘shiladi.</p>
         </div>
