@@ -30,14 +30,14 @@ describe('routes', () => {
   })
 
   it('shows a placeholder for a planned simulation', () => {
-    renderAt('/viz/http')
-    expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('TCP, TLS va HTTP')
-    expect(screen.getByText(/20-qadamida/)).toBeInTheDocument()
+    renderAt('/viz/dns')
+    expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('DNS resolution')
+    expect(screen.getByText(/21-qadamida/)).toBeInTheDocument()
   })
 
   it('keeps planned simulations off the home page', () => {
     renderAt('/')
-    expect(screen.queryByRole('heading', { name: 'TCP, TLS va HTTP' })).not.toBeInTheDocument()
+    expect(screen.queryByRole('heading', { name: 'DNS resolution' })).not.toBeInTheDocument()
     expect(screen.getByText(/ta simulyatsiya rejada/)).toBeInTheDocument()
   })
 
@@ -176,6 +176,15 @@ describe('step 9 pages', () => {
     expect(screen.getByRole('region', { name: 'Loglar' })).toBeInTheDocument()
     fireEvent.click(screen.getByRole('tab', { name: 'S2' }))
     await waitFor(() => expect(screen.getByRole('tab', { name: 'S2' })).toHaveAttribute('aria-selected', 'true'))
+  })
+
+  it('http renders the packets and the waterfall', async () => {
+    renderAt('/viz/http')
+    expect(await screen.findByRole('region', { name: 'Waterfall' })).toBeInTheDocument()
+    expect(screen.getByRole('img', { name: 'Brauzer va server orasidagi paketlar' })).toBeInTheDocument()
+    fireEvent.click(screen.getByRole('radio', { name: 'HTTP/2' }))
+    await waitFor(() => expect(screen.getByRole('radio', { name: 'HTTP/2' })).toHaveAttribute('aria-checked', 'true'))
+    expect(screen.getByText('/index.html')).toBeInTheDocument()
   })
 })
 

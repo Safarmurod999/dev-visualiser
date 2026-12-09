@@ -13,6 +13,7 @@ import { BT_SCENARIOS } from '@/visualisations/btree/presets'
 import { REPLICATION_SCENARIOS } from '@/visualisations/replication/presets'
 import { SHARDING_SCENARIOS } from '@/visualisations/sharding/presets'
 import { RAFT_SCENARIOS } from '@/visualisations/raft/presets'
+import { HTTP_SCENARIOS } from '@/visualisations/http/presets'
 import { VISUALISATION_COMPONENTS } from '@/visualisations/registry'
 import { answerKey, useLearnStore } from './learnStore'
 import { LESSONS } from './lessons'
@@ -30,6 +31,7 @@ const SCENARIO_IDS: Record<string, string[]> = {
   replication: REPLICATION_SCENARIOS.map((s) => s.id),
   sharding: SHARDING_SCENARIOS.map((s) => s.id),
   raft: RAFT_SCENARIOS.map((s) => s.id),
+  http: HTTP_SCENARIOS.map((s) => s.id),
 }
 const SAMPLE_IDS: Record<string, string[]> = {
   'js-stepper': SAMPLES.map((s) => s.id),

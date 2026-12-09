@@ -31,11 +31,13 @@ export interface SequenceDiagramProps {
   /** Joriy qadamdan keyingi xabarlar: xira yoki umuman ko'rinmaydi. */
   future?: 'dim' | 'hide'
   onSelect?: (index: number) => void
+  /** Ustun kengligi (uzun yorliqlar uchun kengroq). Sukut bo'yicha 170. */
+  colWidth?: number
   /** Ekran o'quvchilar uchun qisqa nom. */
   title: string
 }
 
-const COL = 170
+const DEFAULT_COL = 170
 const PAD_X = 24
 const HEAD_H = 46
 const ROW = 46
@@ -48,7 +50,8 @@ const STROKE: Record<SeqKind, string> = {
   note: 'stroke-amber-500',
 }
 
-export function SequenceDiagram({ participants, messages, current, future = 'dim', onSelect, title }: SequenceDiagramProps) {
+export function SequenceDiagram({ participants, messages, current, future = 'dim', onSelect, colWidth = DEFAULT_COL, title }: SequenceDiagramProps) {
+  const COL = colWidth
   const index = new Map(participants.map((p, i) => [p.id, i]))
   const x = (id: string) => PAD_X + (index.get(id) ?? 0) * COL + COL / 2
   const width = PAD_X * 2 + participants.length * COL
@@ -122,7 +125,7 @@ export function SequenceDiagram({ participants, messages, current, future = 'dim
                 <rect
                   x={Math.min(x1, x2) - 10}
                   y={y - 13}
-                  width={Math.max(Math.abs(x2 - x1) + 20, 140)}
+                  width={Math.max(Math.abs(x2 - x1) + 20, 140, m.label.length * 6.6 + 16)}
                   height={26}
                   rx={5}
                   className="fill-amber-50 stroke-amber-400 dark:fill-amber-500/10 dark:stroke-amber-500/50"

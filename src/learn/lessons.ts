@@ -855,6 +855,69 @@ export const LESSONS: Lesson[] = [
       },
     ],
   },
+  {
+    id: 'http-handshakes',
+    vizId: 'http',
+    title: 'TCP, TLS va HTTP: sahifa nega sekin ochiladi',
+    summary: 'Handshake’lar qancha RTT turadi, keep-alive va HTTP/2 nimani tejaydi, paket yo‘qolsa nima bo‘ladi.',
+    level: 'o‘rta',
+    minutes: 12,
+    steps: [
+      {
+        title: 'Birinchi ulanish',
+        body: 'Brauzer GET yuborishdan oldin TCP va TLS handshake qiladi. Paketlarni qadamlab kuzating va RTT’larni sanang.',
+        state: { sc: 'first-connection', play: true },
+        question: {
+          kind: 'quiz',
+          question: 'TLS 1.3 bilan HTTPS sahifaning HTML’i (yangi ulanishda) eng kamida necha RTT’da keladi?',
+          options: ['1 RTT', '2 RTT', '3 RTT', '4 RTT'],
+          answer: 2,
+          explain: 'TCP 1 RTT + TLS 1.3 1 RTT + so‘rov va javob 1 RTT = 3 RTT. TLS 1.2 bilan 4 RTT bo‘lardi.',
+        },
+      },
+      {
+        title: 'Keep-alive',
+        body: 'Bitta ulanishda bir nechta so‘rov. Ikkinchi so‘rovdan boshlab handshake yo‘q.',
+        state: { sc: 'keep-alive' },
+        question: {
+          kind: 'what-if',
+          question: 'Keep-alive o‘chirilsa (har javobdan keyin ulanish yopilsa), 5 ta so‘rov qancha vaqt oladi?',
+          options: ['Deyarli o‘zgarmaydi', 'Har so‘rov yana TCP + TLS to‘laydi: taxminan 3 barobar sekin', 'Tezlashadi, chunki ulanishlar bo‘shaydi', 'Faqat birinchi so‘rov sekinlashadi'],
+          answer: 1,
+          explain: 'Har yangi ulanish 2 RTT handshake talab qiladi. Taqqoslash panelida “Keep-alive o‘chiq” variantini ko‘ring.',
+        },
+      },
+      {
+        title: 'HTTP/1.1 va HTTP/2',
+        body: '30 ta kichik resurs. HTTP/1.1 6 ta ulanish ochadi va har birida bittadan so‘rov kutadi. Keyin HTTP/2 ni tanlang.',
+        state: { sc: 'h1-vs-h2' },
+        question: {
+          kind: 'quiz',
+          question: 'HTTP/2 bu sahifani nega tezroq yuklaydi?',
+          options: ['Ma’lumotni siqadi', 'Bitta ulanishda barcha so‘rovlarni bir vaqtda yuboradi (multiplexing) va qo‘shimcha handshake’lar yo‘q', 'UDP ishlatadi', 'Server tezroq ishlaydi'],
+          answer: 1,
+          explain: 'HTTP/1.1 da bitta ulanishda bir vaqtda bitta so‘rov: 30 ta resurs 6 ulanishda ~5 to‘lqin. HTTP/2 hammasini bitta RTT ichida so‘raydi.',
+        },
+      },
+      {
+        title: 'Yuqori RTT',
+        body: 'Mobil tarmoq: RTT 300 ms. Waterfall’da vaqt qayerga ketayotganini ko‘ring.',
+        state: { sc: 'mobile' },
+        question: {
+          kind: 'what-if',
+          question: 'Bu sahifani tezlashtirish uchun nima ko‘proq yordam beradi?',
+          options: ['Tezlikni (Mbit/s) 2 barobar oshirish', 'RTT’ni 2 barobar kamaytirish (CDN, yaqinroq server)', 'Server ishlov berishini 10 ms ga qisqartirish', 'Resurslarni kattaroq qilish'],
+          answer: 1,
+          explain: 'Kichik resurslar uchun vaqtni round-trip’lar belgilaydi. Taqqoslash panelida “RTT 150 ms” va “Tezlik ×2” ni solishtiring.',
+        },
+      },
+      {
+        title: 'Paket yo‘qolishi',
+        body: 'SYN yo‘qoldi — 1 soniya kutish. Keyin bitta ma’lumot paketi yo‘qoladi va HTTP/2 ning boshqa oqimlari ham uni kutadi.',
+        state: { sc: 'packet-loss' },
+      },
+    ],
+  },
 ]
 
 export function lessonsFor(vizId: string): Lesson[] {
