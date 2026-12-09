@@ -57,7 +57,7 @@ export const VISUALISATIONS: VisualisationMeta[] = [
     summary:
       "Kodni qatorma-qator bajarish: o'zgaruvchilar, call stack va heap jonli ko'rinadi.",
     category: 'code',
-    status: 'planned',
+    status: 'available',
     roadmapStep: 7,
     tags: ['javascript', 'debugger', 'call stack'],
   },

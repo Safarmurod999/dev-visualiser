@@ -4,4 +4,5 @@ import { lazy, type ComponentType, type LazyExoticComponent } from 'react'
 export const VISUALISATION_COMPONENTS: Partial<Record<string, LazyExoticComponent<ComponentType>>> = {
   'queue-demo': lazy(() => import('./queue-demo/QueueDemo')),
   kafka: lazy(() => import('./kafka/view/KafkaView')),
+  'js-stepper': lazy(() => import('./js-stepper/JsStepper')),
 }

@@ -3,7 +3,7 @@
 Kod va tizimlar (Kafka va boshqalar) qanday ishlashini jonli vizualizatsiya va
 simulyatsiya orqali o'rganish uchun web vosita. To'liq frontend, backend talab qilinmaydi.
 
-Reja: [docs/ROADMAP.md](docs/ROADMAP.md) · Dvigatel: [docs/ENGINE.md](docs/ENGINE.md) · Kafka modeli: [docs/KAFKA_MODEL.md](docs/KAFKA_MODEL.md)
+Reja: [docs/ROADMAP.md](docs/ROADMAP.md) · Dvigatel: [docs/ENGINE.md](docs/ENGINE.md) · Kafka modeli: [docs/KAFKA_MODEL.md](docs/KAFKA_MODEL.md) · JS stepper: [docs/JS_STEPPER.md](docs/JS_STEPPER.md)
 
 ## Ishga tushirish
 
@@ -38,4 +38,5 @@ src/
 
 ## Stek
 
-React 19, TypeScript, Vite, React Router, Zustand, Tailwind CSS, Vitest.
+React 19, TypeScript, Vite, React Router, Zustand, Tailwind CSS, Vitest,
+React Flow, Recharts, acorn, CodeMirror.

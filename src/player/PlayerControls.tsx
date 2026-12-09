@@ -1,16 +1,19 @@
-import type { SimulationEngine } from '@/engine'
+import type { Playable } from './playable'
 import { useEngine } from './useEngine'
 import { SPEEDS, type Player } from './usePlayer'
 
 const btn =
   'rounded-md border border-slate-200 bg-white px-3 py-1.5 text-sm font-medium hover:bg-slate-100 disabled:opacity-40 dark:border-slate-700 dark:bg-slate-900 dark:hover:bg-slate-800'
 
-export function PlayerControls<S, C, I>({
+export function PlayerControls({
   engine,
   player,
+  unit = 'tick',
 }: {
-  engine: SimulationEngine<S, C, I>
+  engine: Playable
   player: Player
+  /** Timeline birligi (masalan, 'tick' yoki 'qadam'). */
+  unit?: string
 }) {
   useEngine(engine)
   const { tick, maxTick } = engine
@@ -31,7 +34,12 @@ export function PlayerControls<S, C, I>({
         >
           {player.playing ? '⏸ Pauza' : '▶ Ijro'}
         </button>
-        <button className={btn} onClick={player.stepForward} title="Bir qadam oldinga">
+        <button
+          className={btn}
+          onClick={player.stepForward}
+          title="Bir qadam oldinga"
+          disabled={engine.finite === true && tick >= maxTick}
+        >
           ▶|
         </button>
       </div>
@@ -51,7 +59,7 @@ export function PlayerControls<S, C, I>({
           aria-label="Timeline"
         />
         <span className="w-28 text-right font-mono text-xs tabular-nums text-slate-500">
-          {tick} / {maxTick} tick
+          {tick} / {maxTick} {unit}
         </span>
       </label>
 

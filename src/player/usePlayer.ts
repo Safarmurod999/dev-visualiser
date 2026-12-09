@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
-import type { SimulationEngine } from '@/engine'
+import type { Playable } from './playable'
 
 export const SPEEDS = [0.25, 0.5, 1, 2, 4, 8] as const
 
@@ -22,7 +22,7 @@ export interface Player {
 }
 
 /** requestAnimationFrame asosidagi pleyer: real vaqtni tick'larga aylantiradi. */
-export function usePlayer<S, C, I>(engine: SimulationEngine<S, C, I>, options: PlayerOptions = {}): Player {
+export function usePlayer(engine: Playable, options: PlayerOptions = {}): Player {
   const ticksPerSecond = options.ticksPerSecond ?? 10
   const [playing, setPlaying] = useState(false)
   const [speed, setSpeed] = useState(1)
@@ -40,6 +40,10 @@ export function usePlayer<S, C, I>(engine: SimulationEngine<S, C, I>, options: P
         acc.current -= n
         try {
           engine.step(Math.min(n, 1000))
+          if (engine.finite && engine.tick >= engine.maxTick) {
+            setPlaying(false)
+            return
+          }
         } catch (err) {
           console.error(err)
           setPlaying(false)
@@ -57,9 +61,15 @@ export function usePlayer<S, C, I>(engine: SimulationEngine<S, C, I>, options: P
   return {
     playing,
     speed,
-    play: () => setPlaying(true),
+    play: () => {
+      if (engine.finite && engine.tick >= engine.maxTick) engine.seek(0)
+      setPlaying(true)
+    },
     pause,
-    toggle: () => setPlaying((p) => !p),
+    toggle: () => {
+      if (!playing && engine.finite && engine.tick >= engine.maxTick) engine.seek(0)
+      setPlaying((p) => !p)
+    },
     setSpeed,
     stepForward: () => {
       pause()
