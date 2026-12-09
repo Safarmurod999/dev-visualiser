@@ -1,4 +1,4 @@
-import { render, screen } from '@testing-library/react'
+import { fireEvent, render, screen } from '@testing-library/react'
 import { createMemoryRouter, RouterProvider } from 'react-router'
 import { routes } from '@/app/routes'
 
@@ -51,5 +51,17 @@ describe('js stepper page', () => {
     expect(screen.getAllByText('Call stack', { exact: false }).length).toBeGreaterThan(0)
     screen.getByTitle('Bir qadam oldinga').click()
     expect(await screen.findByText(/^1 \/ \d+ qadam$/)).toBeInTheDocument()
+  })
+})
+
+describe('code graph page', () => {
+  it('renders the flowchart, function chips and the call graph tab', async () => {
+    renderAt('/viz/code-graph')
+    const select = await screen.findByLabelText('Namuna')
+    fireEvent.change(select, { target: { value: 'binary-search' } })
+    expect(await screen.findByRole('button', { name: 'ƒ binarySearch' })).toBeInTheDocument()
+    fireEvent.click(screen.getByRole('tab', { name: 'Call graph' }))
+    expect(screen.getByRole('tab', { name: 'Call graph' })).toHaveAttribute('aria-selected', 'true')
+    expect(screen.getByText(/O‘rnatilgan funksiyalarni/)).toBeInTheDocument()
   })
 })

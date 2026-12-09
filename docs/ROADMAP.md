@@ -69,7 +69,7 @@ CodeMirror (kod muharriri), acorn (JS parser), Vitest (testlar).
 
 ## 8-qadam. Kod → diagramma
 - AST'dan flowchart (if/loop/return) va call graph
-- Avtomatik joylashtirish (elkjs/dagre), React Flow'da ko'rsatish
+- Avtomatik joylashtirish (dagre; sikl qaytishlari alohida o'ng yo'lakda), React Flow'da ko'rsatish
 - Diagramma tugunini bosganda koddagi qator belgilanadi
 - **Natija:** kod tuzilishini grafik ko'rinishda tushunish
 
