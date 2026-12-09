@@ -119,6 +119,13 @@ describe('step 9 pages', () => {
     await waitFor(() => expect(screen.getByRole('combobox', { name: 'Algoritm' })).toHaveAttribute('data-value', 'ip-hash'))
     expect(screen.getByText('Taqsimot')).toBeInTheDocument()
   })
+
+  it('resilience renders the breaker diagram and policy controls', async () => {
+    renderAt('/viz/resilience')
+    expect(await screen.findByText('Circuit breaker: B→C')).toBeInTheDocument()
+    fireEvent.click(screen.getByRole('button', { name: 'Circuit breaker C ni himoya qiladi' }))
+    await waitFor(() => expect(screen.getByRole('slider', { name: 'Xato chegarasi' })).toBeInTheDocument())
+  })
 })
 
 describe('learning and sharing', () => {

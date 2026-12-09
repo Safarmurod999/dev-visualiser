@@ -137,7 +137,7 @@ export const VISUALISATIONS: VisualisationMeta[] = [
     summary:
       "Timeout, retry, eksponensial backoff va jitter, circuit breaker holatlari, kaskadli yiqilish.",
     category: 'system',
-    status: 'planned',
+    status: 'available',
     roadmapStep: 13,
     section: 'distributed',
     tags: ['resilience', 'retry', 'circuit breaker'],
