@@ -189,6 +189,7 @@ va foizlik (percentile) metrikalar. Ularni bir marta yozamiz.
   replikatsiyasi.
 - **Qabul mezonlari:** xavfsizlik testlari ko'p seed'da: bir term'da ikki leader yo'q, commit
   qilingan yozuv yo'qolmaydi, log'lar mos keladi (Log Matching). Kafka KRaft'ga havola.
+- **Holat:** tayyor (6 ssenariy, 5 qadamli dars), batafsil: [RAFT.md](RAFT.md).
 
 ## 20-qadam. TCP, TLS va HTTP — `/viz/http`
 

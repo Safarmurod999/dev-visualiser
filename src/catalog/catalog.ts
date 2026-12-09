@@ -203,7 +203,7 @@ export const VISUALISATIONS: VisualisationMeta[] = [
     summary:
       "Leader saylovi, log replikatsiyasi, term'lar va network partition.",
     category: 'system',
-    status: 'planned',
+    status: 'available',
     roadmapStep: 19,
     section: 'distributed',
     tags: ['consensus', 'raft', 'kraft'],

@@ -30,14 +30,14 @@ describe('routes', () => {
   })
 
   it('shows a placeholder for a planned simulation', () => {
-    renderAt('/viz/raft')
-    expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('Raft consensus')
-    expect(screen.getByText(/19-qadamida/)).toBeInTheDocument()
+    renderAt('/viz/http')
+    expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('TCP, TLS va HTTP')
+    expect(screen.getByText(/20-qadamida/)).toBeInTheDocument()
   })
 
   it('keeps planned simulations off the home page', () => {
     renderAt('/')
-    expect(screen.queryByRole('heading', { name: 'Raft consensus' })).not.toBeInTheDocument()
+    expect(screen.queryByRole('heading', { name: 'TCP, TLS va HTTP' })).not.toBeInTheDocument()
     expect(screen.getByText(/ta simulyatsiya rejada/)).toBeInTheDocument()
   })
 
@@ -168,6 +168,14 @@ describe('step 9 pages', () => {
     await waitFor(() => expect(screen.getAllByText(/E qo‘shildi/).length).toBeGreaterThan(0))
     fireEvent.click(screen.getByRole('radio', { name: 'Diapazon (range)' }))
     await waitFor(() => expect(screen.getByRole('figure', { name: 'ID diapazonlari' })).toBeInTheDocument())
+  })
+
+  it('raft renders the cluster and the logs', async () => {
+    renderAt('/viz/raft')
+    expect(await screen.findByRole('figure', { name: 'Raft klasteri' })).toBeInTheDocument()
+    expect(screen.getByRole('region', { name: 'Loglar' })).toBeInTheDocument()
+    fireEvent.click(screen.getByRole('tab', { name: 'S2' }))
+    await waitFor(() => expect(screen.getByRole('tab', { name: 'S2' })).toHaveAttribute('aria-selected', 'true'))
   })
 })
 

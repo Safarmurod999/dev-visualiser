@@ -799,6 +799,62 @@ export const LESSONS: Lesson[] = [
       },
     ],
   },
+  {
+    id: 'raft-consensus',
+    vizId: 'raft',
+    title: 'Raft: saylov, replikatsiya va partition',
+    summary: 'Lider qanday saylanadi, yozuv qachon commit bo‘ladi va partition’da nima bo‘ladi.',
+    level: 'o‘rta',
+    minutes: 12,
+    steps: [
+      {
+        title: 'Saylov',
+        body: 'Hamma follower. Timeout’i birinchi tugagan tugun nomzod bo‘ladi va RequestVote yuboradi. Xabarlarni kuzating.',
+        state: { sc: 'election', play: true },
+        question: {
+          kind: 'quiz',
+          question: 'Nega saylov timeout’i tasodifiy (masalan 1.5–3 s)?',
+          options: ['Tarmoq yukini kamaytirish uchun', 'Bir vaqtda bir nechta nomzod chiqib, ovozlar bo‘linishini kamaytirish uchun', 'Liderni tasodifiy tanlash uchun', 'Heartbeat’ni tejash uchun'],
+          answer: 1,
+          explain: 'Timeout’lar har xil bo‘lsa, odatda bitta tugun boshqalardan oldin nomzod bo‘ladi va ovozlarni oladi. Bir xil bo‘lsa, split vote takrorlanaverardi.',
+        },
+      },
+      {
+        title: 'Split vote',
+        body: '4 tugunda ikki nomzod bir vaqtda chiqdi. Har biri 2 ovoz oldi — ko‘pchilik (3) yo‘q.',
+        state: { sc: 'split-vote' },
+      },
+      {
+        title: 'Commit',
+        body: 'Yozuv liderdan followerlarga tarqaladi. Ko‘pchilik tasdiqlagach lider commit index’ni suradi.',
+        state: { sc: 'replication' },
+        question: {
+          kind: 'what-if',
+          question: '5 tugunli klasterda 2 tugun yiqildi. Yozuvlar commit bo‘ladimi?',
+          options: ['Yo‘q, hamma tugun kerak', 'Ha, 3 tasi — ko‘pchilik — ishlayapti', 'Faqat lider yiqilmagan bo‘lsa ham yo‘q', 'Faqat o‘qish mumkin'],
+          answer: 1,
+          explain: '5 tugunda ko‘pchilik — 3. Lider va 2 follower ishlasa yozuvlar commit bo‘ladi. 3 tasi yiqilsa — to‘xtaydi.',
+        },
+      },
+      {
+        title: 'Partition',
+        body: 'Lider ozchilikda qoldi. U yozuvlarni qabul qiladi, lekin commit qila olmaydi; ko‘pchilik yangi lider saylaydi.',
+        state: { sc: 'partition-minority' },
+        question: {
+          kind: 'quiz',
+          question: 'Partition’da ikki tugun o‘zini lider deb biladi. Bu Raft xavfsizligini buzadimi?',
+          options: ['Ha, ikkalasi ham commit qiladi', 'Yo‘q: ular har xil term’da va faqat ko‘pchilikdagisi commit qila oladi', 'Ha, loglar abadiy ajraladi', 'Yo‘q, chunki ozchilikdagi lider darhol o‘chadi'],
+          answer: 1,
+          explain: 'Bir term’da faqat bitta lider bo‘lishi mumkin. Eski lider eski term’da qoladi va ko‘pchilik tasdig‘ini ololmaydi, shuning uchun uning yozuvlari commit bo‘lmaydi.',
+        },
+      },
+      {
+        title: 'Log moslashuvi',
+        body: 'Tarmoq tiklanganda eski lider tushadi, uning commit bo‘lmagan yozuvlari yangi lider logi bilan almashtiriladi.',
+        state: { sc: 'partition-heal' },
+      },
+    ],
+  },
 ]
 
 export function lessonsFor(vizId: string): Lesson[] {

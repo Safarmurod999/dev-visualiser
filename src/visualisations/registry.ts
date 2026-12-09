@@ -16,4 +16,5 @@ export const VISUALISATION_COMPONENTS: Partial<Record<string, LazyExoticComponen
   btree: lazy(() => import('./btree/view/BtView')),
   replication: lazy(() => import('./replication/view/ReplicationView')),
   sharding: lazy(() => import('./sharding/view/ShardingView')),
+  raft: lazy(() => import('./raft/view/RaftView')),
 }
