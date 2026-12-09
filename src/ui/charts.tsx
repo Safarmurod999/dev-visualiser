@@ -34,6 +34,8 @@ export function MetricChart<T extends { t: number }>({
   yDomain = [0, 'auto'],
 }: MetricChartProps<T>) {
   const last = data.slice(-5)
+  // Recharts ma'lumotni muzlatadi (immer): simulyatsiya holatidagi massivni o'zgarmas qilib qo'ymasligi uchun nusxa
+  const chartData = data.map((p) => ({ ...p }))
   return (
     <figure className="card p-4">
       <figcaption className="mb-2 text-sm font-semibold">
@@ -42,7 +44,7 @@ export function MetricChart<T extends { t: number }>({
       </figcaption>
       <div style={{ height }}>
         <ResponsiveContainer width="100%" height="100%">
-          <LineChart data={data as T[]} margin={{ top: 8, right: 24, bottom: 0, left: -12 }}>
+          <LineChart data={chartData} margin={{ top: 8, right: 24, bottom: 0, left: -12 }}>
             <CartesianGrid stroke="var(--chart-grid)" vertical={false} />
             <XAxis dataKey="t" {...CHART_AXIS} type="number" domain={['dataMin', 'dataMax']} tickFormatter={xFormat} />
             <YAxis {...CHART_AXIS} domain={yDomain} tickFormatter={format} />

@@ -351,8 +351,82 @@ export const LESSONS: Lesson[] = [
       },
     ],
   },
+  {
+    id: 'load-balancer-basics',
+    vizId: 'load-balancer',
+    title: 'Nginx: load balancing va health check',
+    summary: 'Algoritmlar, sekin va osilib qolgan serverlar, slow start va limit_req.',
+    level: 'o‘rta',
+    minutes: 10,
+    steps: [
+      {
+        title: 'Round-robin va sekin server',
+        body:
+          'Nginx so‘rovlarni `upstream` dagi serverlarga taqsimlaydi. **Round-robin** navbat bilan beradi va serverlar tezligini hisobga olmaydi.\n\n' +
+          'O‘ynating: 3-soniyada web-3 sekinlashadi. Taqsimot va p99 grafigini kuzating.',
+        state: { sc: 'rr-vs-least-conn' },
+        question: {
+          kind: 'what-if',
+          question: 'web-3 besh baravar sekin. Round-robin unga qancha trafik yuboradi?',
+          options: ['Umuman yubormaydi', 'Kamroq (~10%)', 'Hamon teng ulush (25%)', 'Ko‘proq, chunki navbati bor'],
+          answer: 2,
+          explain: 'Round-robin faqat navbatni biladi: har serverga teng ulush. Sekin serverda navbat o‘sadi va p99 ko‘tariladi. 20-soniyada least_conn yoqilganda uning ulushi keskin kamayadi.',
+        },
+      },
+      {
+        title: 'Osilib qolgan server',
+        body:
+          'Server ulanishni qabul qiladi, lekin javob bermaydi — eng yomon holat: har so‘rov timeout’gacha kutadi.\n\n' +
+          '**Passive** tekshiruv (`max_fails`, `fail_timeout`) serverni faqat xatolardan keyin chiqaradi va vaqti-vaqti bilan yana sinaydi. **Active** tekshiruv o‘zi so‘rov yuborib tekshiradi.',
+        state: { sc: 'hung-backend' },
+        question: {
+          kind: 'quiz',
+          question: 'Passive health check yoqilgan bo‘lsa ham nega 504’lar vaqti-vaqti bilan qaytadi?',
+          options: [
+            'Nginx serverni butunlay unutadi',
+            'fail_timeout tugagach Nginx serverni yana sinaydi va yangi so‘rovlar timeout bo‘ladi',
+            'Klientlar qayta urinadi',
+            'limit_req ularni kechiktiradi',
+          ],
+          answer: 1,
+          explain: 'Passive tekshiruvda “sinov” haqiqiy foydalanuvchi so‘rovlari bilan bo‘ladi. Active health check buni oldini oladi: sog‘ emas server trafik olmaydi.',
+        },
+      },
+      {
+        title: 'Yiqilish va slow start',
+        body:
+          'Yiqilgan server “connection refused” qaytaradi — Nginx so‘rovni darhol keyingi serverga yuboradi (`proxy_next_upstream`), shuning uchun klient xatoni sezmaydi.\n\n' +
+          'Server qaytganda **slow start** uning og‘irligini asta-sekin oshiradi.',
+        state: { sc: 'crash-and-slow-start' },
+        question: {
+          kind: 'what-if',
+          question: 'Nima bo‘ladi agar slow start bo‘lmasa va algoritm least_conn bo‘lsa?',
+          options: [
+            'Qaytgan server bir muddat trafik olmaydi',
+            'Qaytgan server ulanishlari 0 bo‘lgani uchun birdan juda ko‘p so‘rov oladi',
+            'Trafik teng bo‘linadi',
+            'Nginx xato beradi',
+          ],
+          answer: 1,
+          explain: 'least_conn eng kam ulanishli serverni tanlaydi — yangi qaytgan serverda ulanish yo‘q. Keshi “sovuq” serverga birdan katta yuk tushadi.',
+        },
+      },
+      {
+        title: 'limit_req',
+        body:
+          '`limit_req` — leaky bucket: so‘rovlar doimiy tezlikda o‘tadi, ortiqchasi `burst` gacha navbatda kutadi, undan ko‘pi **503** oladi. `nodelay` bilan burst ichidagilar kutmaydi.',
+        state: { sc: 'limit-req-burst' },
+        question: {
+          kind: 'quiz',
+          question: '`nodelay` nimani o‘zgartiradi?',
+          options: ['Limitni o‘chiradi', 'burst ichidagi so‘rovlar kechiktirilmasdan o‘tadi', 'burst’ni nolga tenglaydi', '503 o‘rniga 429 qaytaradi'],
+          answer: 1,
+          explain: 'Limit va burst hajmi o‘zgarmaydi, faqat burst ichidagi so‘rovlar navbatda kutmaydi — kechikish o‘smaydi, backend’ga yuk esa birdan tushadi.',
+        },
+      },
+    ],
+  },
 ]
-
 export function lessonsFor(vizId: string): Lesson[] {
   return LESSONS.filter((l) => l.vizId === vizId)
 }

@@ -110,6 +110,15 @@ describe('step 9 pages', () => {
     expect(await screen.findByRole('img', { name: 'Kesh holati' })).toBeInTheDocument()
     expect(screen.getByText('maxmemory-policy')).toBeInTheDocument()
   })
+
+  it('load balancer renders controls and switches the algorithm', async () => {
+    renderAt('/viz/load-balancer')
+    const algo = await screen.findByRole('combobox', { name: 'Algoritm' })
+    expect(algo).toHaveAttribute('data-value', 'round-robin')
+    fireEvent.click(screen.getByRole('button', { name: 'ip_hash va issiq klient' }))
+    await waitFor(() => expect(screen.getByRole('combobox', { name: 'Algoritm' })).toHaveAttribute('data-value', 'ip-hash'))
+    expect(screen.getByText('Taqsimot')).toBeInTheDocument()
+  })
 })
 
 describe('learning and sharing', () => {

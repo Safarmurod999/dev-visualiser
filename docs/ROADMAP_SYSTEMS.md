@@ -80,6 +80,7 @@ va foizlik (percentile) metrikalar. Ularni bir marta yozamiz.
 - **Qabul mezonlari:** har algoritm uchun taqsimot testlari (masalan round-robin teng, least-conn
   sekin serverga kamroq); yiqilgan backend'ga `fail_timeout` davomida so'rov yuborilmaydi;
   seed bir xil → natija bir xil; kamida 1 dars.
+- **Holat:** tayyor (7 ssenariy, 4 qadamli dars), batafsil: [LOAD_BALANCER.md](LOAD_BALANCER.md).
 
 ## 13-qadam. Circuit breaker, retry va backoff — `/viz/resilience`
 
