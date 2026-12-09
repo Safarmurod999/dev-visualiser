@@ -126,6 +126,13 @@ describe('step 9 pages', () => {
     fireEvent.click(screen.getByRole('button', { name: 'Circuit breaker C ni himoya qiladi' }))
     await waitFor(() => expect(screen.getByRole('slider', { name: 'Xato chegarasi' })).toBeInTheDocument())
   })
+
+  it('rate limiter renders lanes and switches scenarios', async () => {
+    renderAt('/viz/rate-limiter')
+    expect(await screen.findByRole('region', { name: '1-yo‘lak: Fixed window' })).toBeInTheDocument()
+    fireEvent.click(screen.getByRole('button', { name: 'Taqsimlangan limit: lokal hisoblagich' }))
+    await waitFor(() => expect(screen.getByText('Hisoblagich')).toBeInTheDocument())
+  })
 })
 
 describe('learning and sharing', () => {

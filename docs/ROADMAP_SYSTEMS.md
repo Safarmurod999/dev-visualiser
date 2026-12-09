@@ -112,6 +112,7 @@ va foizlik (percentile) metrikalar. Ularni bir marta yozamiz.
   lokal hisoblagichlar bilan taqsimlangan limit buzilishi.
 - **Qabul mezonlari:** har algoritm uchun aniq testlar (chegara holatlari, oyna o'tishi); taqqoslash
   rejimida bir xil kirish oqimi ishlatilishi tasdiqlangan.
+- **Holat:** tayyor (5 ssenariy, 4 qadamli dars), batafsil: [RATE_LIMITER.md](RATE_LIMITER.md).
 
 ## 15-qadam. PostgreSQL tranzaksiyalari — `/viz/postgres-tx`
 

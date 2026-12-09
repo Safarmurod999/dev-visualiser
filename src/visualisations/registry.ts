@@ -11,4 +11,5 @@ export const VISUALISATION_COMPONENTS: Partial<Record<string, LazyExoticComponen
   redis: lazy(() => import('./redis/view/RedisView')),
   'load-balancer': lazy(() => import('./load-balancer/view/LoadBalancerView')),
   resilience: lazy(() => import('./resilience/view/ResilienceView')),
+  'rate-limiter': lazy(() => import('./rate-limiter/view/RateLimiterView')),
 }
