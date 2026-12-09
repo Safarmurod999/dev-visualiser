@@ -4,6 +4,8 @@ import { routes } from '@/app/routes'
 import { useLearnStore } from '@/learn/learnStore'
 import { encodeShare } from '@/share/codec'
 
+const DOCKER_TITLE = 'Docker qatlamlari'
+
 function renderAt(path: string) {
   const router = createMemoryRouter(routes, { initialEntries: [path] })
   return render(<RouterProvider router={router} />)
@@ -30,14 +32,14 @@ describe('routes', () => {
   })
 
   it('shows a placeholder for a planned simulation', () => {
-    renderAt('/viz/cdn')
-    expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('CDN')
-    expect(screen.getByText(/22-qadamida/)).toBeInTheDocument()
+    renderAt('/viz/docker')
+    expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent(DOCKER_TITLE)
+    expect(screen.getByText(/23-qadamida/)).toBeInTheDocument()
   })
 
   it('keeps planned simulations off the home page', () => {
     renderAt('/')
-    expect(screen.queryByRole('heading', { name: 'CDN' })).not.toBeInTheDocument()
+    expect(screen.queryByRole('heading', { name: DOCKER_TITLE })).not.toBeInTheDocument()
     expect(screen.getByText(/ta simulyatsiya rejada/)).toBeInTheDocument()
   })
 
@@ -193,6 +195,14 @@ describe('step 9 pages', () => {
     expect(screen.getByRole('img', { name: 'DNS so‘rovlari zanjiri' })).toBeInTheDocument()
     fireEvent.click(screen.getByRole('button', { name: 'Qo‘shish' }))
     await waitFor(() => expect(screen.getByRole('region', { name: 'So‘rovlar tarixi' })).toHaveTextContent('www.example.uz'))
+  })
+
+  it('cdn renders the regions and toggles the shield', async () => {
+    renderAt('/viz/cdn')
+    expect(await screen.findByRole('figure', { name: 'CDN sxemasi' })).toBeInTheDocument()
+    expect(screen.getByRole('group', { name: 'Toshkent edge' })).toBeInTheDocument()
+    fireEvent.click(screen.getByRole('checkbox', { name: 'Origin shield' }))
+    await waitFor(() => expect(screen.getByRole('group', { name: 'Origin shield' })).toBeInTheDocument())
   })
 })
 

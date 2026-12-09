@@ -236,7 +236,7 @@ export const VISUALISATIONS: VisualisationMeta[] = [
     summary:
       "Edge kesh, cache hit va miss, origin shield, purge va origin'ga tushadigan yuk.",
     category: 'system',
-    status: 'planned',
+    status: 'available',
     roadmapStep: 22,
     section: 'network',
     tags: ['cdn', 'edge', 'cache'],

@@ -224,6 +224,7 @@ va foizlik (percentile) metrikalar. Ularni bir marta yozamiz.
   origin'ga to'lqin, `no-store` noto'g'ri sozlangan (hammasi origin'ga), virusli kontent (hot object).
 - **Qabul mezonlari:** hit ratio va origin yuki testlarda; shield yoqilganda bitta obyekt uchun origin'ga
   keladigan miss'lar mintaqalar sonidan bittaga tushadi.
+- **Holat:** tayyor (5 ssenariy, 5 qadamli dars), batafsil: [CDN.md](CDN.md).
 
 ## 23-qadam. Docker image qatlamlari va build kesh — `/viz/docker`
 

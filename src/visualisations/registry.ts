@@ -19,4 +19,5 @@ export const VISUALISATION_COMPONENTS: Partial<Record<string, LazyExoticComponen
   raft: lazy(() => import('./raft/view/RaftView')),
   http: lazy(() => import('./http/view/HttpView')),
   dns: lazy(() => import('./dns/view/DnsView')),
+  cdn: lazy(() => import('./cdn/view/CdnView')),
 }
