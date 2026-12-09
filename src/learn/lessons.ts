@@ -570,6 +570,70 @@ export const LESSONS: Lesson[] = [
       },
     ],
   },
+  {
+    id: 'postgres-isolation',
+    vizId: 'postgres-tx',
+    title: 'PostgreSQL: MVCC va izolyatsiya darajalari',
+    summary: 'Snapshot, non-repeatable read, lost update, write skew va deadlock — qadamma-qadam.',
+    level: 'o‘rta',
+    minutes: 12,
+    steps: [
+      {
+        title: 'MVCC: qatorning versiyalari',
+        body:
+          'PostgreSQL qatorni joyida o‘zgartirmaydi: har UPDATE **yangi versiya** yaratadi. `xmin` — versiyani yaratgan, `xmax` — o‘chirgan tranzaksiya.\n\n' +
+          '→ tugmasi bilan qadamma-qadam yuring va “Jadval versiyalari”ni kuzating. Read Committed har buyruqda yangi snapshot oladi.',
+        state: { sc: 'non-repeatable-read' },
+        question: {
+          kind: 'quiz',
+          question: 'T2 qatorni yangiladi, lekin commit qilmadi. T1 (Read Committed) nima ko‘radi?',
+          options: ['Yangi qiymatni (dirty read)', 'Eski qiymatni', 'Xato oladi', 'T2 commit qilguncha kutadi'],
+          answer: 1,
+          explain: 'Commit qilinmagan versiya boshqa tranzaksiyalarga ko‘rinmaydi va o‘qish qulf kutmaydi. PostgreSQL’da dirty read umuman yo‘q.',
+        },
+      },
+      {
+        title: 'Lost update',
+        body:
+          'Ilova qiymatni o‘qiydi, hisoblaydi va yozadi. Ikki tranzaksiya bir vaqtda shunday qilsa, birining o‘zgarishi yo‘qolishi mumkin.\n\n' +
+          'Oxirgi qadamdagi balansni ko‘ring, keyin darajani **Repeatable Read** ga o‘tkazib solishtiring.',
+        state: { sc: 'lost-update' },
+        question: {
+          kind: 'what-if',
+          question: 'Nima bo‘ladi agar daraja Repeatable Read bo‘lsa?',
+          options: ['Natija baribir 1050', 'T2 kutadi va 1150 yozadi', 'T2 “could not serialize access” xatosini oladi', 'T1 bekor qilinadi'],
+          answer: 2,
+          explain: 'Repeatable Read’da tranzaksiya o‘z snapshot’idan keyin boshqa tranzaksiya yangilagan qatorni yangilay olmaydi: xato oladi va ilova butun tranzaksiyani qayta urinadi.',
+        },
+      },
+      {
+        title: 'Write skew va Serializable',
+        body:
+          'Ikki shifokor har biri “navbatchilar 2 ta” deb ko‘rib, o‘z qatorini o‘zgartiradi. Qatorlar har xil — qulf to‘qnashuvi yo‘q.\n\n' +
+          'Repeatable Read’da qoida buziladi. **Serializable** ni tanlab, ikkinchi COMMIT nima bo‘lishini ko‘ring.',
+        state: { sc: 'write-skew' },
+        question: {
+          kind: 'quiz',
+          question: 'Serializable write skew’ni qanday ushlaydi?',
+          options: ['Hamma qatorlarni qulflaydi', 'O‘qish-yozish bog‘liqliklarini kuzatib, halqa hosil bo‘lsa bittasini bekor qiladi', 'Tranzaksiyalarni navbat bilan bajaradi', 'Ushlamaydi'],
+          answer: 1,
+          explain: 'SSI (Serializable Snapshot Isolation) qulfsiz ishlaydi: “T1 o‘qidi, T2 yozdi” bog‘liqliklarini yig‘adi va xavfli tuzilma paydo bo‘lsa, commit’da xato beradi.',
+        },
+      },
+      {
+        title: 'Deadlock',
+        body: 'Ikki tranzaksiya qulflarni teskari tartibda oladi. Kutish grafida halqa paydo bo‘ladi va PostgreSQL bittasini bekor qiladi.',
+        state: { sc: 'deadlock' },
+        question: {
+          kind: 'quiz',
+          question: 'Deadlock’ning eng oddiy oldini olish usuli?',
+          options: ['Timeout’ni oshirish', 'Qulflarni doim bir xil tartibda olish', 'Serializable ishlatish', 'Indeks qo‘shish'],
+          answer: 1,
+          explain: 'Hamma tranzaksiyalar qatorlarni bir xil tartibda (masalan, id o‘sishi bo‘yicha) qulflasa, halqa hosil bo‘lmaydi.',
+        },
+      },
+    ],
+  },
 ]
 
 export function lessonsFor(vizId: string): Lesson[] {

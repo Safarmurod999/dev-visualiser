@@ -12,4 +12,5 @@ export const VISUALISATION_COMPONENTS: Partial<Record<string, LazyExoticComponen
   'load-balancer': lazy(() => import('./load-balancer/view/LoadBalancerView')),
   resilience: lazy(() => import('./resilience/view/ResilienceView')),
   'rate-limiter': lazy(() => import('./rate-limiter/view/RateLimiterView')),
+  'postgres-tx': lazy(() => import('./postgres-tx/view/PgView')),
 }

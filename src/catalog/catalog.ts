@@ -159,7 +159,7 @@ export const VISUALISATIONS: VisualisationMeta[] = [
     summary:
       "MVCC, izolyatsiya darajalari, anomaliyalar (phantom, lost update, write skew) va deadlock.",
     category: 'system',
-    status: 'planned',
+    status: 'available',
     roadmapStep: 15,
     section: 'database',
     tags: ['postgresql', 'mvcc', 'isolation'],
