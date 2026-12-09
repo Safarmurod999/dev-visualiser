@@ -6,4 +6,7 @@ export const VISUALISATION_COMPONENTS: Partial<Record<string, LazyExoticComponen
   kafka: lazy(() => import('./kafka/view/KafkaView')),
   'js-stepper': lazy(() => import('./js-stepper/JsStepper')),
   'code-graph': lazy(() => import('./code-graph/CodeGraph')),
+  'event-loop': lazy(() => import('./event-loop/EventLoopView')),
+  rabbitmq: lazy(() => import('./rabbitmq/view/RabbitView')),
+  redis: lazy(() => import('./redis/view/RedisView')),
 }

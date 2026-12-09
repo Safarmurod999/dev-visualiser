@@ -74,7 +74,8 @@ CodeMirror (kod muharriri), acorn (JS parser), Vitest (testlar).
 - **Natija:** kod tuzilishini grafik ko'rinishda tushunish
 
 ## 9-qadam. Qo'shimcha tizimlar
-- JS Event Loop, RabbitMQ, Redis (kesh/TTL/eviction), HTTP/TCP handshake va boshqalar
+- JS Event Loop, RabbitMQ, Redis (kesh/TTL/eviction) — tayyor, batafsil: [SYSTEMS.md](SYSTEMS.md)
+- Keyinroq: Redis pub/sub, HTTP/TCP handshake va boshqalar
 - Hammasi 2-qadamdagi dvigatel va 6-qadamdagi ssenariy formatidan foydalanadi
 - **Natija:** dvigatel qayta ishlatilishi isbotlanadi, kontent boyiydi
 
