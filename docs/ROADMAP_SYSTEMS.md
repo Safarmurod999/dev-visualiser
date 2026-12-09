@@ -97,6 +97,7 @@ va foizlik (percentile) metrikalar. Ularni bir marta yozamiz.
 - **Qabul mezonlari:** holat mashinasi uchun to'liq testlar (har o'tish); retry yukni
   `1 + retries` martagacha oshirishi testda; jitter tiklanish vaqtidagi cho'qqini kamaytirishi
   ssenariyda ko'rinadi.
+- **Holat:** tayyor (6 ssenariy, 4 qadamli dars), batafsil: [RESILIENCE.md](RESILIENCE.md).
 
 ## 14-qadam. Rate limiter algoritmlari — `/viz/rate-limiter`
 

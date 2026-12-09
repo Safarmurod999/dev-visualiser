@@ -426,7 +426,83 @@ export const LESSONS: Lesson[] = [
       },
     ],
   },
+  {
+    id: 'resilience-patterns',
+    vizId: 'resilience',
+    title: 'Ishonchlilik: retry, timeout va circuit breaker',
+    summary: 'Retry yukni qanday oshiradi, kaskadli yiqilish, jitter, circuit breaker va fallback.',
+    level: 'o‘rta',
+    minutes: 12,
+    steps: [
+      {
+        title: 'Retry: foyda va narx',
+        body:
+          'Xizmatlar zanjiri: foydalanuvchi → A → B → C. B C ni **sinxron** chaqiradi: javob kelguncha worker band.\n\n' +
+          'O‘ynating: 5-soniyada C ning yarim javobi xato bo‘ladi, 15-soniyada B→C ga 3 ta retry yoqiladi. “C ga yuk” grafigini kuzating.',
+        state: { sc: 'retry-amplifies' },
+        question: {
+          kind: 'quiz',
+          question: 'C butunlay ishlamasa va B 3 ta retry qilsa, C ga yuk necha baravar oshadi?',
+          options: ['O‘zgarmaydi', '2 baravar', '4 baravar (1 + 3)', '8 baravar'],
+          answer: 2,
+          explain: 'Har foydalanuvchi so‘rovi uchun 1 ta asosiy va 3 ta qo‘shimcha urinish. Retry ikki qavatda bo‘lsa, ko‘paytmalar ko‘payadi: 4 × 4 = 16.',
+        },
+      },
+      {
+        title: 'Retry storm',
+        body:
+          'Retry A→B va B→C ikkalasida. C faqat sekinlashadi — lekin worker’lar kutib qotib qoladi va xato yuqoriga ko‘tariladi: **kaskadli yiqilish**.',
+        state: { sc: 'retry-storm' },
+        question: {
+          kind: 'what-if',
+          question: 'C to‘liq quvvatda ishlayapti, lekin foydalanuvchilar deyarli javob olmayapti. Nega?',
+          options: [
+            'C xato qaytaryapti',
+            'C bajarayotgan ishlarning ko‘pi allaqachon timeout bilan voz kechilgan so‘rovlar uchun',
+            'A o‘chib qolgan',
+            'Tarmoq uzilgan',
+          ],
+          answer: 1,
+          explain: 'Timeout’dan keyin chaqiruvchi ketadi, lekin C ishni davom ettiradi. Navbat eski so‘rovlar bilan to‘la: C “behuda ish” bilan band.',
+        },
+      },
+      {
+        title: 'Thundering herd va jitter',
+        body:
+          'Bir vaqtda xato olgan so‘rovlar bir xil backoff bilan bir vaqtda qaytadi. **Jitter** kutish vaqtini tasodifiy qiladi va to‘dani tarqatadi.\n\n' +
+          '“C ga cho‘qqi yuk” grafigida ikki yiqilishdan keyingi cho‘qqilarni solishtiring.',
+        state: { sc: 'thundering-herd' },
+        question: {
+          kind: 'quiz',
+          question: '“Full jitter” nima?',
+          options: [
+            'Kutish vaqtiga doimiy 100 ms qo‘shish',
+            'Kutish vaqti [0, delay] oralig‘ida tasodifiy tanlanadi',
+            'Retry sonini tasodifiy tanlash',
+            'Timeout’ni tasodifiy qilish',
+          ],
+          answer: 1,
+          explain: 'Eksponensial delay hisoblanadi, keyin undan [0, delay] oralig‘ida tasodifiy qiymat olinadi. Klientlar turli paytda qaytadi.',
+        },
+      },
+      {
+        title: 'Circuit breaker va fallback',
+        body:
+          'Xatolar chegaradan oshsa breaker **ochiladi**: chaqiruvlar darhol rad etiladi, C nafas oladi, B ning worker’lari bo‘sh qoladi. Vaqt o‘tib **half-open**da bir nechta sinov yuboriladi.\n\n' +
+          '**Fallback** bilan foydalanuvchi xato o‘rniga zaxira javob oladi.',
+        state: { sc: 'breaker-protects' },
+        question: {
+          kind: 'what-if',
+          question: 'Breaker half-open holatida va sinov chaqiruvi xato bilan tugadi. Nima bo‘ladi?',
+          options: ['Breaker yopiladi', 'Breaker yana Open bo‘ladi va kutish qaytadan boshlanadi', 'Barcha so‘rovlar C ga yuboriladi', 'Retry soni oshadi'],
+          answer: 1,
+          explain: 'Half-open — ehtiyotkor sinov. Bitta xato ham C hali tayyor emasligini bildiradi: breaker yana Open’ga qaytadi.',
+        },
+      },
+    ],
+  },
 ]
+
 export function lessonsFor(vizId: string): Lesson[] {
   return LESSONS.filter((l) => l.vizId === vizId)
 }
