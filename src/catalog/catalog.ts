@@ -192,7 +192,7 @@ export const VISUALISATIONS: VisualisationMeta[] = [
     summary:
       "hash % N va consistent hashing, virtual tugunlar, node qo'shilganda kalitlar ko'chishi.",
     category: 'system',
-    status: 'planned',
+    status: 'available',
     roadmapStep: 18,
     section: 'database',
     tags: ['sharding', 'consistent hashing'],

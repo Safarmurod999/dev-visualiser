@@ -160,6 +160,15 @@ describe('step 9 pages', () => {
     await waitFor(() => expect(screen.getByRole('radio', { name: 'Kvorum' })).toHaveAttribute('aria-checked', 'true'))
     expect(screen.getByRole('slider', { name: 'Kvorum (ANY k)' })).toBeInTheDocument()
   })
+
+  it('sharding renders the ring and adds a node', async () => {
+    renderAt('/viz/sharding')
+    expect(await screen.findByRole('figure', { name: 'Hash halqasi' })).toBeInTheDocument()
+    fireEvent.click(screen.getByRole('button', { name: 'Tugun qo‘shish' }))
+    await waitFor(() => expect(screen.getAllByText(/E qo‘shildi/).length).toBeGreaterThan(0))
+    fireEvent.click(screen.getByRole('radio', { name: 'Diapazon (range)' }))
+    await waitFor(() => expect(screen.getByRole('figure', { name: 'ID diapazonlari' })).toBeInTheDocument())
+  })
 })
 
 describe('learning and sharing', () => {

@@ -15,4 +15,5 @@ export const VISUALISATION_COMPONENTS: Partial<Record<string, LazyExoticComponen
   'postgres-tx': lazy(() => import('./postgres-tx/view/PgView')),
   btree: lazy(() => import('./btree/view/BtView')),
   replication: lazy(() => import('./replication/view/ReplicationView')),
+  sharding: lazy(() => import('./sharding/view/ShardingView')),
 }
