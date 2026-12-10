@@ -266,6 +266,11 @@ va foizlik (percentile) metrikalar. Ularni bir marta yozamiz.
   (yangi sahifalar lazy-load).
 - ROADMAP.md va katalogdagi holatlar yangilanadi.
 - **Natija:** 14 ta yangi simulyatsiya bir tizim sifatida ishlaydi.
+- **Holat:** tayyor. `/learn` da 5 ta o'quv yo'li (4 ta rejadagi + "JavaScript va navbatlar"; har dars
+  bitta yo'lda), dars oxirida yo'ldagi keyingi darsga havola, har vizualizatsiya sahifasida "Bog'liq mavzular"
+  (`src/catalog/related.ts`). Mobil (390 px) va qorong'i rejim tekshirildi, PWA barcha chunk'larni avtomatik
+  keshlaydi (`build/pwa.ts`), simulyatsiyalar lazy-load. Kirish chunk'i ~130 KB gzip (darslar matni bilan).
+  Batafsil: [LEARNING.md](LEARNING.md#oquv-yollari).
 
 ---
 

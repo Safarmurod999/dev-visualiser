@@ -1,9 +1,9 @@
 # Dev Visualiser
 
-Kod va tizimlar (Kafka va boshqalar) qanday ishlashini jonli vizualizatsiya va
+Kod va tizimlar (Kafka, PostgreSQL, Raft, DNS, CDN, Kubernetes va boshqalar) qanday ishlashini jonli vizualizatsiya va
 simulyatsiya orqali o'rganish uchun web vosita. To'liq frontend, backend talab qilinmaydi.
 
-Reja: [docs/ROADMAP.md](docs/ROADMAP.md) · Dvigatel: [docs/ENGINE.md](docs/ENGINE.md) · Kafka modeli: [docs/KAFKA_MODEL.md](docs/KAFKA_MODEL.md) · JS stepper: [docs/JS_STEPPER.md](docs/JS_STEPPER.md) · Kod → diagramma: [docs/CODE_GRAPH.md](docs/CODE_GRAPH.md) · Event Loop, RabbitMQ, Redis: [docs/SYSTEMS.md](docs/SYSTEMS.md) · Darslar va ulashish: [docs/LEARNING.md](docs/LEARNING.md) · Deploy va PWA: [docs/DEPLOY.md](docs/DEPLOY.md)
+Reja: [docs/ROADMAP.md](docs/ROADMAP.md) · Dvigatel: [docs/ENGINE.md](docs/ENGINE.md) · Kafka modeli: [docs/KAFKA_MODEL.md](docs/KAFKA_MODEL.md) · JS stepper: [docs/JS_STEPPER.md](docs/JS_STEPPER.md) · Kod → diagramma: [docs/CODE_GRAPH.md](docs/CODE_GRAPH.md) · Event Loop, RabbitMQ, Redis: [docs/SYSTEMS.md](docs/SYSTEMS.md) · Darslar va ulashish: [docs/LEARNING.md](docs/LEARNING.md) · Deploy va PWA: [docs/DEPLOY.md](docs/DEPLOY.md) · Tizim simulyatsiyalari (11–25): [docs/ROADMAP_SYSTEMS.md](docs/ROADMAP_SYSTEMS.md)
 
 ## Ishga tushirish
 

@@ -3,7 +3,9 @@ import { lessonScore } from './score'
 import { QuestionCard } from './QuestionCard'
 import { RichText } from './RichText'
 import type { Lesson } from './types'
-import { IconX } from '@/ui/icons'
+import { Link } from 'react-router'
+import { nextInPath, pathsFor } from './paths'
+import { IconArrowRight, IconX } from '@/ui/icons'
 
 
 export function LessonPanel({
@@ -29,6 +31,9 @@ export function LessonPanel({
   const s = lesson.steps[step]
   const last = step === lesson.steps.length - 1
   const score = lessonScore(lesson, answers)
+  const nexts = pathsFor(lesson.id)
+    .map((p) => ({ path: p, next: nextInPath(p, lesson.id) }))
+    .filter((x) => x.next)
 
   return (
     <section
@@ -100,6 +105,13 @@ export function LessonPanel({
             {completed ? 'Dars yakunlandi ✓' : 'Darsni yakunlash'}
           </button>
         )}
+        {last &&
+          completed &&
+          nexts.map(({ path, next }) => (
+            <Link key={path.id} to={`/viz/${next!.vizId}?lesson=${next!.id}`} className="btn btn-primary" title={`“${path.title}” yo‘lidagi keyingi dars`}>
+              Keyingi dars: {next!.title} <IconArrowRight size={14} />
+            </Link>
+          ))}
         {(completed || score.answered > 0) && (
           <button className="ml-auto text-xs text-slate-500 hover:underline" onClick={() => resetLesson(lesson.id)}>
             Javoblarni tozalash

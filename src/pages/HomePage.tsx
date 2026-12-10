@@ -53,8 +53,8 @@ export function HomePage() {
             ko‘ring
           </h1>
           <p className="max-w-xl text-[15px] leading-relaxed text-slate-600 dark:text-slate-400">
-            Kafka, RabbitMQ va Redis kabi tizimlarni jonli simulyatsiya qiling, turli holatlarni (lag, rebalance, broker
-            yiqilishi) sinab ko‘ring va JavaScript kodini qadamma-qadam kuzating.
+            Kafka, PostgreSQL, Raft, CDN va Kubernetes kabi tizimlarni jonli simulyatsiya qiling, nosozliklarni (lag, node
+            yiqilishi, kesh bo‘shashi) sinab ko‘ring va JavaScript kodini qadamma-qadam kuzating.
           </p>
           <div className="mt-7 flex flex-wrap gap-3">
             <Link to="/learn" className="btn btn-primary h-10 px-4">

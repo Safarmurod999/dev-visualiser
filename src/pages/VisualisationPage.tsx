@@ -1,6 +1,7 @@
 import { Suspense, useEffect, useMemo, useRef, useState } from 'react'
 import { Link, useParams, useSearchParams } from 'react-router'
 import { CATEGORY_LABELS, getVisualisation, STATUS_LABELS } from '@/catalog/catalog'
+import { RELATED } from '@/catalog/related'
 import { getLesson, lessonsFor } from '@/learn/lessons'
 import { LessonPanel } from '@/learn/LessonPanel'
 import { useLearnStore } from '@/learn/learnStore'
@@ -8,7 +9,7 @@ import { NotFoundPage } from '@/pages/NotFoundPage'
 import { isRecord, VizBridgeContext, type VizAdapter, type VizBridge } from '@/share/bridge'
 import { buildShareUrl, decodeShare, encodeShare, readShareHash } from '@/share/codec'
 import { exportPng } from '@/share/exportPng'
-import { IconArrowLeft, IconCheck, IconGraduation, IconImage, IconLink, IconX } from '@/ui/icons'
+import { IconArrowLeft, IconArrowRight, IconCheck, IconGraduation, IconImage, IconLink, IconX } from '@/ui/icons'
 import { PageHeader } from '@/ui/PageHeader'
 import { VISUALISATION_COMPONENTS } from '@/visualisations/registry'
 
@@ -255,6 +256,31 @@ function VisualisationPageInner({ id }: { id: string }) {
           <p className="text-lg font-medium">{STATUS_LABELS[viz.status]}</p>
           <p className="text-sm">Bu vizualizatsiya roadmap’ning {viz.roadmapStep}-qadamida qo‘shiladi.</p>
         </div>
+      )}
+
+      {Component && (RELATED[viz.id]?.length ?? 0) > 0 && (
+        <section className="mt-8" aria-label="Bog‘liq mavzular">
+          <h2 className="mb-3 text-sm font-semibold tracking-tight">Bog‘liq mavzular</h2>
+          <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+            {RELATED[viz.id].map((r) => {
+              const target = getVisualisation(r.id)
+              if (!target) return null
+              return (
+                <Link
+                  key={r.id}
+                  to={`/viz/${r.id}`}
+                  className="card group flex flex-col gap-1 p-4 transition hover:border-sky-300 dark:hover:border-sky-500/40"
+                >
+                  <span className="flex items-center gap-1.5 text-sm font-semibold group-hover:text-sky-700 dark:group-hover:text-sky-300">
+                    {target.title}
+                    <IconArrowRight size={14} className="transition-transform group-hover:translate-x-0.5" />
+                  </span>
+                  <span className="text-xs leading-relaxed text-slate-600 dark:text-slate-400">{r.why}</span>
+                </Link>
+              )
+            })}
+          </div>
+        </section>
       )}
     </div>
   )
