@@ -4,8 +4,6 @@ import { routes } from '@/app/routes'
 import { useLearnStore } from '@/learn/learnStore'
 import { encodeShare } from '@/share/codec'
 
-const K8S_TITLE = 'Kubernetes'
-
 function renderAt(path: string) {
   const router = createMemoryRouter(routes, { initialEntries: [path] })
   return render(<RouterProvider router={router} />)
@@ -31,16 +29,10 @@ describe('routes', () => {
     expect(screen.getByRole('heading', { name: 'Nginx / load balancer' })).toBeInTheDocument()
   })
 
-  it('shows a placeholder for a planned simulation', () => {
-    renderAt('/viz/kubernetes')
-    expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent(K8S_TITLE)
-    expect(screen.getByText(/24-qadamida/)).toBeInTheDocument()
-  })
-
-  it('keeps planned simulations off the home page', () => {
+  it('shows every system simulation on the home page once nothing is planned', () => {
     renderAt('/')
-    expect(screen.queryByRole('heading', { name: K8S_TITLE })).not.toBeInTheDocument()
-    expect(screen.getByText(/ta simulyatsiya rejada/)).toBeInTheDocument()
+    expect(screen.getByRole('heading', { name: 'Kubernetes' })).toBeInTheDocument()
+    expect(screen.queryByText(/ta simulyatsiya rejada/)).not.toBeInTheDocument()
   })
 
   it('renders 404 for unknown visualisation', () => {
@@ -211,6 +203,14 @@ describe('step 9 pages', () => {
     expect(screen.getByRole('region', { name: 'Dockerfile' })).toBeInTheDocument()
     fireEvent.click(screen.getByRole('button', { name: 'Build qo‘shish' }))
     await waitFor(() => expect(screen.getByRole('region', { name: 'Build’lar' })).toHaveTextContent('2'))
+  })
+
+  it('kubernetes renders the nodes and opens pod details', async () => {
+    renderAt('/viz/kubernetes')
+    expect(await screen.findByRole('figure', { name: 'Klaster' })).toBeInTheDocument()
+    expect(screen.getByRole('group', { name: 'node-1' })).toBeInTheDocument()
+    fireEvent.click(screen.getAllByRole('button', { name: /v1-1/ })[0])
+    await waitFor(() => expect(screen.getByRole('region', { name: 'Pod tafsiloti' })).toHaveTextContent('node-1'))
   })
 })
 

@@ -258,7 +258,7 @@ export const VISUALISATIONS: VisualisationMeta[] = [
     summary:
       "Pod scheduling, HPA autoscaling, rolling deploy va probe'lar.",
     category: 'system',
-    status: 'planned',
+    status: 'available',
     roadmapStep: 24,
     section: 'infra',
     tags: ['kubernetes', 'autoscaling', 'deploy'],

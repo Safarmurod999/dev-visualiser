@@ -18,6 +18,8 @@ export interface MetricChartProps<T extends { t: number }> {
   xFormat?: (t: number) => string
   height?: number
   yDomain?: [number | 'auto', number | 'auto']
+  /** Y o'qida faqat butun sonlar (masalan, pod'lar soni). */
+  integer?: boolean
 }
 
 const defaultX = (t: number) => `${Math.round(t)}s`
@@ -32,6 +34,7 @@ export function MetricChart<T extends { t: number }>({
   xFormat = defaultX,
   height = 192,
   yDomain = [0, 'auto'],
+  integer = false,
 }: MetricChartProps<T>) {
   const last = data.slice(-5)
   // Recharts ma'lumotni muzlatadi (immer): simulyatsiya holatidagi massivni o'zgarmas qilib qo'ymasligi uchun nusxa
@@ -47,7 +50,7 @@ export function MetricChart<T extends { t: number }>({
           <LineChart data={chartData} margin={{ top: 8, right: 24, bottom: 0, left: -12 }}>
             <CartesianGrid stroke="var(--chart-grid)" vertical={false} />
             <XAxis dataKey="t" {...CHART_AXIS} type="number" domain={['dataMin', 'dataMax']} tickFormatter={xFormat} />
-            <YAxis {...CHART_AXIS} domain={yDomain} tickFormatter={format} />
+            <YAxis {...CHART_AXIS} domain={yDomain} tickFormatter={format} allowDecimals={!integer} />
             <Tooltip
               contentStyle={CHART_TOOLTIP_STYLE}
               labelFormatter={(v) => xFormat(Number(v))}
