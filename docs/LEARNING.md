@@ -25,6 +25,28 @@ id'lari haqiqatan mavjudligini, to'g'ri javob indeksi chegarada ekanini tekshira
 | js-stepper, event-loop | `{ sample: 'namuna-id' }` yoki `{ code, t }` |
 | code-graph | `{ sample \| code, tab: 'flow' \| 'calls', graph?: 'funksiya-id' }` |
 
+## O'quv yo'llari
+
+`src/learn/paths.ts` — `PATHS`: mavzu bo'yicha darslar tartibi. Har dars aynan bitta yo'lda (test tekshiradi).
+
+| Yo'l | Darslar |
+| --- | --- |
+| Backend asoslari | http, dns, load-balancer, rate-limiter |
+| Ma'lumotlar bazasi | postgres-tx, btree, replication, sharding |
+| Ishonchlilik | resilience, raft, cdn |
+| Infra | docker, kubernetes |
+| JavaScript va navbatlar | event-loop, js-stepper, code-graph, kafka, rabbitmq, redis |
+
+`/learn` sahifasida har yo'l: progress (yakunlangan darslar), darslar ro'yxati va "Davom ettirish" (birinchi
+yakunlanmagan dars). Dars yakunlangach `LessonPanel` yo'ldagi keyingi darsga havola ko'rsatadi.
+Yangi dars qo'shilsa, uni biror yo'lga ham qo'shing.
+
+## Bog'liq mavzular
+
+`src/catalog/related.ts` — `RELATED[vizId]`: “keyin nimani ko'rish kerak” va bir jumlada nega (masalan, DNS → CDN,
+replikatsiya → Raft → Kafka KRaft). Vizualizatsiya sahifasining pastida kartalar bo'lib chiqadi. Har tayyor
+vizualizatsiyada kamida bitta havola bo'lishi kerak (test).
+
 ## Ko'prik (`src/share/bridge.tsx`)
 
 Vizualizatsiya komponenti `useVizAdapter({ capture, apply })` ni chaqiradi. Sahifa

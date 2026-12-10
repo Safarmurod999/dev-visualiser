@@ -90,7 +90,8 @@ CodeMirror (kod muharriri), acorn (JS parser), Vitest (testlar).
 ## Davomi: yangi tizim simulyatsiyalari (11–25-qadamlar)
 
 Nginx, circuit breaker, rate limiter, PostgreSQL, replikatsiya, sharding, Raft, HTTP/TLS, DNS,
-CDN, Docker va Kubernetes: [ROADMAP_SYSTEMS.md](ROADMAP_SYSTEMS.md)
+CDN, Docker va Kubernetes: [ROADMAP_SYSTEMS.md](ROADMAP_SYSTEMS.md). **Holat:** hammasi tayyor
+(14 ta simulyatsiya, 19 ta dars, 5 ta o'quv yo'li).
 
 ---
 

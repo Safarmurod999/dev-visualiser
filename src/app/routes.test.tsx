@@ -1,4 +1,4 @@
-import { fireEvent, render, screen, waitFor } from '@testing-library/react'
+import { fireEvent, render, screen, waitFor, within } from '@testing-library/react'
 import { createMemoryRouter, RouterProvider } from 'react-router'
 import { routes } from '@/app/routes'
 import { useLearnStore } from '@/learn/learnStore'
@@ -205,6 +205,12 @@ describe('step 9 pages', () => {
     await waitFor(() => expect(screen.getByRole('region', { name: 'Build’lar' })).toHaveTextContent('2'))
   })
 
+  it('links to related visualisations', async () => {
+    renderAt('/viz/dns')
+    const related = await screen.findByRole('region', { name: 'Bog‘liq mavzular' })
+    expect(within(related).getByRole('link', { name: /CDN/ })).toHaveAttribute('href', '/viz/cdn')
+  })
+
   it('kubernetes renders the nodes and opens pod details', async () => {
     renderAt('/viz/kubernetes')
     expect(await screen.findByRole('figure', { name: 'Klaster' })).toBeInTheDocument()
@@ -220,10 +226,14 @@ describe('learning and sharing', () => {
     useLearnStore.setState({ answers: {}, completed: {} })
   })
 
-  it('lists lessons on /learn', () => {
+  it('lists learning paths and lessons on /learn', () => {
+    useLearnStore.setState({ completed: { 'docker-layers': true } })
     renderAt('/learn')
     expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('Darslar')
-    expect(screen.getByText('Kafka asoslari: partition, consumer group va lag')).toBeInTheDocument()
+    const infra = screen.getByRole('region', { name: 'Yo‘l: Infra' })
+    expect(infra).toHaveTextContent('1/2 dars')
+    expect(within(infra).getByRole('link', { name: /Davom ettirish/ })).toHaveAttribute('href', '/viz/kubernetes?lesson=kubernetes-basics')
+    expect(screen.getAllByText('Kafka asoslari: partition, consumer group va lag').length).toBeGreaterThan(0)
   })
 
   it('runs a lesson: loads step state, answers a quiz and moves on', async () => {
